@@ -1,8 +1,8 @@
 (function () {
     var PAGE_ORDER = [
         { id: "atelier", file: "index.html", label: "L'Atelier" },
-        { id: "realisations", file: "realisations/index.html", label: "Mes réalisations" },
-        { id: "services", file: "services/index.html", label: "Mes services" },
+        { id: "realisations", file: "realisations/index.html", label: "Réalisations" },
+        { id: "services", file: "services/index.html", label: "Services" },
         { id: "projet", file: "soumission/index.html", label: "Évaluation" },
         { id: "contact", file: "contact/index.html", label: "Contact" }
     ];
