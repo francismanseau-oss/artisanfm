@@ -99,7 +99,7 @@ body.page-atelier.theme-lumineux main#contenu {
     overflow: hidden;
     isolation: isolate;
     /* Teinte proche des bords de l’image (anti-frange coins arrondis) */
-    background-color: rgb(228, 241, 251);
+    background-color: rgb(178, 222, 253);
     border: 1px solid rgba(139, 207, 244, 0.4);
     box-shadow: 0 24px 60px rgba(36, 75, 105, 0.12);
 }

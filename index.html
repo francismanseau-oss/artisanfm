@@ -25,7 +25,7 @@
     <link rel="icon" href="assets/brand/favicon.png?v=logo-hex-1" type="image/png">
     <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png?v=logo-hex-1">
     <link rel="stylesheet" href="css/theme-lumineux.css?v=nav-mobile-1">
-    <link rel="stylesheet" href="css/accueil.css?v=hero-tint-4">
+    <link rel="stylesheet" href="css/accueil.css?v=hero-tint-6">
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -163,13 +163,13 @@
                 <p class="hero-assemble__p"><strong>Résultat : tout fonctionne ensemble, simplement et sans casse-tête.</strong></p>
             </div>
 
-            <div class="assemble-scene" id="assemble-scene" role="img" aria-label="Site et logiciel reliés au serveur par fibre optique ; application mobile communiquant sans fil.">
+            <div class="assemble-scene" id="assemble-scene" role="img" aria-label="Site web et logiciel sur mesure reliés au serveur par fibre optique ; application mobile et tablette communiquant sans fil.">
                 <div class="assemble-scene__glow"></div>
                 <div class="assemble-ref">
                     <img
                         class="assemble-ref__img"
-                        src="assets/accueil/reseau-reference.jpg?v=neo2"
-                        alt="Illustration : site web et logiciel reliés à un serveur par fibre optique, application mobile en communication sans fil."
+                        src="assets/accueil/reseau-reference-v3.jpg?v=neo3"
+                        alt="Illustration : site web et logiciel sur mesure reliés à un serveur par fibre optique, application mobile et tablette en communication sans fil."
                         width="1024"
                         height="682"
                         decoding="async"
@@ -179,11 +179,12 @@
                 <svg class="assemble-overlay" viewBox="0 0 1024 682" preserveAspectRatio="xMidYMid meet" role="presentation">
                     <defs>
                         <!--
-                          Chemins maîtres alignés sur reseau-reference.jpg (1024×682, illustration Néo v2).
-                          Un chemin par fibre — animations aller/retour partagent le même tracé.
+                          Chemins maîtres alignés sur reseau-reference-v3.jpg (1024×682, illustration Néo v3).
+                          Un chemin par fibre, tracé de l'appareil (gauche) vers le serveur (centre).
+                          Amont (rouge) = appareil → serveur ; aval (vert) = serveur → appareil (même tracé, sens inverse).
                         -->
-                        <path id="fiber-site" fill="none" d="M 252 220 C 248 232, 242 242, 228 256 C 220 268, 224 288, 227 306 C 229 318, 242 328, 268 333 L 420 333 C 432 333, 440 330, 445 324" />
-                        <path id="fiber-soft" fill="none" d="M 475 501 L 485 501 L 497 501 L 504 499 L 511 497 L 513 492 L 520 489 L 529 490 L 533 485 L 535 479 L 530 470 L 532 464 L 538 456 L 532 448 L 536 440 L 534 432 L 533 424 L 530 419 L 526 410 L 530 400 L 536 395 L 536 388 L 536 382" />
+                        <path id="fiber-site" fill="none" d="M 315 322 C 315 340, 322 352, 340 358 C 350 361, 362 361, 380 361 L 436 360" />
+                        <path id="fiber-soft" fill="none" d="M 384 504 L 440 503 L 470 502 C 495 500, 515 490, 520 470 C 522 460, 523 448, 523 435" />
                     </defs>
 
                     <g class="fiber-pulses">
@@ -231,10 +232,17 @@
                         </circle>
                     </g>
 
+                    <!-- Wi-Fi : application mobile (815,140) -->
                     <g class="wifi-boost">
-                        <path class="wifi-ring" d="M 588 355 Q 616 300, 644 355" />
-                        <path class="wifi-ring wifi-ring--b" d="M 576 368 Q 616 285, 656 368" />
-                        <path class="wifi-ring" d="M 566 380 Q 616 272, 666 380" />
+                        <path class="wifi-ring" d="M 771 140 Q 815 96, 859 140" />
+                        <path class="wifi-ring wifi-ring--b" d="M 763 140 Q 815 88, 867 140" />
+                        <path class="wifi-ring" d="M 755 140 Q 815 80, 875 140" />
+                    </g>
+                    <!-- Wi-Fi : tablette (825,383) -->
+                    <g class="wifi-boost">
+                        <path class="wifi-ring" d="M 781 383 Q 825 339, 869 383" />
+                        <path class="wifi-ring wifi-ring--b" d="M 773 383 Q 825 331, 877 383" />
+                        <path class="wifi-ring" d="M 765 383 Q 825 323, 885 383" />
                     </g>
                 </svg>
             </div>
