@@ -27,16 +27,45 @@
     }
   }
 
+  function isGenerateLeadEvent(name) {
+    return String(name || "").toLowerCase() === "generate_lead";
+  }
+
   function isFormRelatedEvent(name) {
-    if (!name) return false;
+    if (!name || isGenerateLeadEvent(name)) return false;
     var n = String(name).toLowerCase();
     return (
       n.indexOf("form_") === 0 ||
       n === "form_start" ||
       n === "form_submit" ||
-      n === "generate_lead" ||
       n === "submit" ||
-      n.indexOf("form") !== -1 && (n.indexOf("submit") !== -1 || n.indexOf("start") !== -1)
+      (n.indexOf("form") !== -1 && (n.indexOf("submit") !== -1 || n.indexOf("start") !== -1))
+    );
+  }
+
+  /* generate_lead seul. Aucun champ de formulaire ni renseignement personnel. */
+  function leadParamsAllowed(params) {
+    if (params == null) return true;
+    if (typeof params !== "object") return false;
+    var allowed = { currency: true, value: true };
+    var keys = Object.keys(params);
+    var i;
+    for (i = 0; i < keys.length; i++) {
+      if (!allowed[keys[i]]) return false;
+      if (keys[i] === "value" && typeof params.value !== "number") return false;
+      if (keys[i] === "currency" && typeof params.currency !== "string") return false;
+    }
+    return true;
+  }
+
+  function payloadHasFormFields(payload) {
+    return (
+      payload.form_id != null ||
+      payload.form_name != null ||
+      payload.form_destination != null ||
+      payload.form_fields != null ||
+      payload.field_name != null ||
+      payload.field_value != null
     );
   }
 
@@ -47,21 +76,15 @@
     window.gtag = function () {
       var cmd = arguments[0];
       var name = arguments[1];
+      if (cmd === "event" && isGenerateLeadEvent(name)) {
+        if (!leadParamsAllowed(arguments[2])) return;
+        return original.apply(this, arguments);
+      }
       if (cmd === "event" && isFormRelatedEvent(name)) {
         return;
       }
       if (cmd === "event" && arguments[2] && typeof arguments[2] === "object") {
-        var payload = arguments[2];
-        if (
-          payload.form_id != null ||
-          payload.form_name != null ||
-          payload.form_destination != null ||
-          payload.form_fields != null ||
-          payload.field_name != null ||
-          payload.field_value != null
-        ) {
-          return;
-        }
+        if (payloadHasFormFields(arguments[2])) return;
       }
       return original.apply(this, arguments);
     };

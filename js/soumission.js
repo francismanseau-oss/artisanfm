@@ -744,6 +744,28 @@
         return false;
     }
 
+    function statsConsentAccepted() {
+        try {
+            return localStorage.getItem("afm_stats_consent") === "accepted";
+        } catch (e) {
+            return false;
+        }
+    }
+
+    /* Uniquement après un oui du Worker. Pas d’aperçu, pas de données du formulaire. */
+    function trackConfirmedLead(cfg, result) {
+        var body = (result && result.json) || {};
+        if (!cfg || cfg.provider !== "worker" || body.preview === true) return;
+        if (!resultIsOk(result)) return;
+        if (!statsConsentAccepted()) return;
+        if (typeof window.gtag !== "function") return;
+        try {
+            window.gtag("event", "generate_lead");
+        } catch (e) {
+            /* le formulaire reste indépendant d’Analytics */
+        }
+    }
+
     on("submitBtn", "click", function () {
         if (submitting) return;
 
@@ -801,6 +823,7 @@
         var data = collectPayload();
 
         submitting = true;
+        var leadTracked = false;
         if (btn) {
             btn.disabled = true;
             btn.textContent = "Envoi en cours…";
@@ -809,6 +832,10 @@
         sendRequest(data)
             .then(function (result) {
                 if (resultIsOk(result)) {
+                    if (!leadTracked) {
+                        leadTracked = true;
+                        trackConfirmedLead(cfg, result);
+                    }
                     if (success) {
                         success.hidden = false;
                         if (successText) {
