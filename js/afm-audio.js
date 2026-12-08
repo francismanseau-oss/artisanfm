@@ -212,17 +212,22 @@
             btn.type = "button";
             btn.id = "afm-nav-audio-btn";
             btn.className = "afm-nav-audio";
+            btn.innerHTML = '<span class="afm-nav-audio__icon" aria-hidden="true"></span>';
             btn.addEventListener("click", function (e) {
                 e.preventDefault();
                 e.stopPropagation();
                 toggle();
             });
         }
+        if (!btn.querySelector(".afm-nav-audio__icon")) {
+            btn.textContent = "";
+            btn.innerHTML = '<span class="afm-nav-audio__icon" aria-hidden="true"></span>';
+        }
 
         placeMiniButton(btn);
 
         var playing = audio && !audio.paused;
-        btn.textContent = playing ? "⏸" : "▶";
+        btn.classList.toggle("is-playing", playing);
         btn.setAttribute("aria-label", playing ? "Pause la musique" : "Lecture de la musique");
         btn.setAttribute("title", playing ? "Pause" : "Lecture");
     }

@@ -31,6 +31,27 @@
     outline-offset: 2px;
 }
 
+/* Icônes CSS (pas d'emoji) — couleur = currentColor = bleu du site */
+.afm-nav-audio__icon {
+    display: block;
+    width: 0;
+    height: 0;
+    margin-left: 0.12rem;
+    border-style: solid;
+    border-width: 0.32rem 0 0.32rem 0.52rem;
+    border-color: transparent transparent transparent currentColor;
+}
+
+.afm-nav-audio.is-playing .afm-nav-audio__icon {
+    width: 0.55rem;
+    height: 0.62rem;
+    margin-left: 0;
+    border: 0;
+    background:
+        linear-gradient(currentColor, currentColor) left / 0.18rem 100% no-repeat,
+        linear-gradient(currentColor, currentColor) right / 0.18rem 100% no-repeat;
+}
+
 #afm-audio-host {
     position: absolute;
     width: 1px;
