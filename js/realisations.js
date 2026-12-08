@@ -534,7 +534,7 @@
         onCarrouselNav(e);
     });
 
-    document.addEventListener("keydown", function (e) {
+    function onDocKeydown(e) {
         if (document.body.classList.contains("is-lightbox")) {
             if (e.key === "Escape") {
                 fermerLightbox();
@@ -561,7 +561,8 @@
             setAccordeon(openBtn.getAttribute("data-accordeon-toggle"), false);
             openBtn.focus();
         }
-    });
+    }
+    document.addEventListener("keydown", onDocKeydown);
 
     liste.setAttribute("aria-label", "Liste des réalisations");
     renderListe();
@@ -570,5 +571,14 @@
     var m = hash.match(/^#projet-([a-z0-9-]+)$/i);
     if (m && data.get(m[1])) {
         ouvrir(m[1]);
+    }
+
+    if (window.AFM_CLEANUPS) {
+        window.AFM_CLEANUPS.push(function () {
+            document.removeEventListener("keydown", onDocKeydown);
+            document.body.classList.remove("is-lightbox", "is-detail");
+            var lb = document.querySelector(".real-lightbox");
+            if (lb) lb.remove();
+        });
     }
 })();

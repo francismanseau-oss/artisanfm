@@ -73,4 +73,9 @@
 
     openFromHash();
     window.addEventListener("hashchange", openFromHash);
+    if (window.AFM_CLEANUPS) {
+        window.AFM_CLEANUPS.push(function () {
+            window.removeEventListener("hashchange", openFromHash);
+        });
+    }
 })();

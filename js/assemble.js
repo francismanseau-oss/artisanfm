@@ -65,13 +65,26 @@
 
     fitSceneToCopy();
     window.addEventListener("resize", fitSceneToCopy);
+    var ro = null;
     if (typeof ResizeObserver !== "undefined" && copy) {
-        var ro = new ResizeObserver(fitSceneToCopy);
+        ro = new ResizeObserver(fitSceneToCopy);
         ro.observe(copy);
     }
     if (typeof mqMobile.addEventListener === "function") {
         mqMobile.addEventListener("change", fitSceneToCopy);
     } else if (typeof mqMobile.addListener === "function") {
         mqMobile.addListener(fitSceneToCopy);
+    }
+
+    if (window.AFM_CLEANUPS) {
+        window.AFM_CLEANUPS.push(function () {
+            window.removeEventListener("resize", fitSceneToCopy);
+            if (ro) ro.disconnect();
+            if (typeof mqMobile.removeEventListener === "function") {
+                mqMobile.removeEventListener("change", fitSceneToCopy);
+            } else if (typeof mqMobile.removeListener === "function") {
+                mqMobile.removeListener(fitSceneToCopy);
+            }
+        });
     }
 })();

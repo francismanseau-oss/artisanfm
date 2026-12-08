@@ -1,11 +1,11 @@
 (function () {
     var PAGE_ORDER = [
-        { id: "atelier", file: "index.html", label: "L'Atelier" },
-        { id: "realisations", file: "realisations/index.html", label: "Réalisations" },
-        { id: "services", file: "services/index.html", label: "Services" },
-        { id: "projet", file: "soumission/index.html", label: "Évaluation" },
-        { id: "apropos", file: "a-propos/index.html", label: "À propos" },
-        { id: "contact", file: "contact/index.html", label: "Contact" }
+        { id: "atelier", file: "index.html", label: "L'Atelier", scripts: ["js/assemble.js?v=hero-tint-4", "js/accueil-audio.js?v=audio-persist-3"] },
+        { id: "realisations", file: "realisations/index.html", label: "Réalisations", scripts: ["js/realisations-data.js", "js/realisations.js?v=seo-content-1"] },
+        { id: "services", file: "services/index.html", label: "Services", scripts: ["js/services-accordion.js?v=services-7-2"] },
+        { id: "projet", file: "soumission/index.html", label: "Évaluation", scripts: ["js/soumission-config.js?v=worker-1", "js/soumission-mail-html.js?v=budget-delai-1", "js/soumission.js?v=lead-1"] },
+        { id: "apropos", file: "a-propos/index.html", label: "À propos", scripts: [] },
+        { id: "contact", file: "contact/index.html", label: "Contact", scripts: [] }
     ];
 
     var CHEV_PREV =
@@ -22,35 +22,333 @@
     var active = "";
     var pageIndex = -1;
     var navigating = false;
+    var softNavBound = false;
+    var chromeBound = false;
 
-    if (nav) {
-        root = nav.getAttribute("data-root") || "";
-        active = nav.getAttribute("data-active") || "";
-        nav.innerHTML = PAGE_ORDER.map(function (item) {
-            var current = item.id === active ? ' aria-current="page"' : "";
-            return '<a href="' + root + item.file + '"' + current + ">" + item.label + "</a>";
-        }).join("");
-    }
+    window.AFM_CLEANUPS = window.AFM_CLEANUPS || [];
 
-    for (var i = 0; i < PAGE_ORDER.length; i++) {
-        if (PAGE_ORDER[i].id === active) {
-            pageIndex = i;
-            break;
+    function runCleanups() {
+        var list = window.AFM_CLEANUPS.splice(0, window.AFM_CLEANUPS.length);
+        for (var i = 0; i < list.length; i++) {
+            try {
+                list[i]();
+            } catch (e) {
+                /* ignore */
+            }
         }
     }
 
-    var toggle = document.querySelector(".nav-toggle");
-    if (toggle && nav) {
-        toggle.addEventListener("click", function () {
+    function normalizePath(pathname) {
+        var p = (pathname || "/").replace(/\\/g, "/");
+        if (!p.startsWith("/")) p = "/" + p;
+        if (p.length > 1 && p.endsWith("/")) {
+            /* keep trailing slash folders as-is for matching */
+        }
+        p = p.replace(/\/index\.html$/i, "/");
+        if (p === "/index.html") p = "/";
+        return p;
+    }
+
+    function pathToPageId(pathname) {
+        var p = normalizePath(pathname);
+        if (p === "/" || p === "") return "atelier";
+        /* Match exact page folders only — éviter /realisations/services/ → realisations */
+        var folders = [
+            ["realisations", "realisations"],
+            ["services", "services"],
+            ["soumission", "projet"],
+            ["a-propos", "apropos"],
+            ["contact", "contact"]
+        ];
+        for (var i = 0; i < folders.length; i++) {
+            var folder = "/" + folders[i][0];
+            if (p === folder || p === folder + "/") return folders[i][1];
+        }
+        return null;
+    }
+
+    function pageById(id) {
+        for (var i = 0; i < PAGE_ORDER.length; i++) {
+            if (PAGE_ORDER[i].id === id) return PAGE_ORDER[i];
+        }
+        return null;
+    }
+
+    function pageHref(item) {
+        if (item.id === "atelier") return "/";
+        return "/" + item.file.replace(/index\.html$/, "").replace(/\/$/, "") + "/";
+    }
+
+    function rootForPath(pathname) {
+        var id = pathToPageId(pathname);
+        return id === "atelier" ? "" : "../";
+    }
+
+    function rebuildNav(activeId, pathname) {
+        nav = document.getElementById("site-nav");
+        if (!nav) return;
+        active = activeId || nav.getAttribute("data-active") || "";
+        root = rootForPath(pathname || location.pathname);
+        nav.setAttribute("data-root", root);
+        nav.setAttribute("data-active", active);
+        /* Toujours des URLs absolues : les relatives se cassent après soft-nav */
+        nav.innerHTML = PAGE_ORDER.map(function (item) {
+            var current = item.id === active ? ' aria-current="page"' : "";
+            return '<a href="' + pageHref(item) + '"' + current + ">" + item.label + "</a>";
+        }).join("");
+        pageIndex = -1;
+        for (var i = 0; i < PAGE_ORDER.length; i++) {
+            if (PAGE_ORDER[i].id === active) {
+                pageIndex = i;
+                break;
+            }
+        }
+        var brand = document.querySelector(".site-header .brand");
+        if (brand) brand.setAttribute("href", "/");
+        bindNavToggle();
+        if (window.AFM_AUDIO && typeof window.AFM_AUDIO.syncMiniButton === "function") {
+            window.AFM_AUDIO.syncMiniButton();
+        }
+    }
+
+    function bindNavToggle() {
+        var toggle = document.querySelector(".nav-toggle");
+        nav = document.getElementById("site-nav");
+        if (!toggle || !nav) return;
+        toggle.onclick = function () {
             var open = nav.classList.toggle("is-open");
             toggle.setAttribute("aria-expanded", open ? "true" : "false");
+        };
+    }
+
+    function ensureStyles(doc) {
+        var existing = {};
+        var links = document.querySelectorAll('link[rel="stylesheet"]');
+        for (var i = 0; i < links.length; i++) {
+            try {
+                existing[new URL(links[i].href, location.href).pathname] = true;
+            } catch (e) {
+                /* ignore */
+            }
+        }
+        var incoming = doc.querySelectorAll('link[rel="stylesheet"]');
+        for (var j = 0; j < incoming.length; j++) {
+            var raw = incoming[j].getAttribute("href") || "";
+            if (!raw || raw.indexOf("css/") < 0) continue;
+            var q = raw.indexOf("?") >= 0 ? raw.slice(raw.indexOf("?")) : "";
+            var name = raw.replace(/\?.*$/, "").split("/").pop();
+            var path = "/css/" + name;
+            if (existing[path]) continue;
+            existing[path] = true;
+            var link = document.createElement("link");
+            link.rel = "stylesheet";
+            link.href = path + q;
+            document.head.appendChild(link);
+        }
+    }
+
+    function syncMeta(doc) {
+        var titleEl = doc.querySelector("title");
+        if (titleEl) document.title = titleEl.textContent;
+
+        function copyMeta(selector, attr) {
+            var src = doc.querySelector(selector);
+            if (!src) return;
+            var val = src.getAttribute(attr);
+            if (val == null) return;
+            var dest = document.querySelector(selector);
+            if (!dest && selector.indexOf("meta[") === 0) {
+                dest = document.createElement("meta");
+                var m = selector.match(/meta\[(name|property)="([^"]+)"\]/);
+                if (m) {
+                    dest.setAttribute(m[1], m[2]);
+                    document.head.appendChild(dest);
+                }
+            }
+            if (dest) dest.setAttribute(attr, val);
+        }
+
+        copyMeta('meta[name="description"]', "content");
+        copyMeta('meta[property="og:title"]', "content");
+        copyMeta('meta[property="og:description"]', "content");
+        copyMeta('meta[property="og:url"]', "content");
+        copyMeta('meta[name="twitter:title"]', "content");
+        copyMeta('meta[name="twitter:description"]', "content");
+
+        var canonSrc = doc.querySelector('link[rel="canonical"]');
+        var canonDest = document.querySelector('link[rel="canonical"]');
+        if (canonSrc && canonDest) {
+            canonDest.setAttribute("href", canonSrc.getAttribute("href"));
+        }
+    }
+
+    function loadScripts(scriptPaths) {
+        return scriptPaths.reduce(function (chain, src) {
+            return chain.then(function () {
+                return new Promise(function (resolve) {
+                    var abs = src.charAt(0) === "/" ? src : "/" + src;
+                    var s = document.createElement("script");
+                    var sep = abs.indexOf("?") >= 0 ? "&" : "?";
+                    s.src = abs + sep + "soft=" + Date.now();
+                    s.onload = function () {
+                        resolve();
+                    };
+                    s.onerror = function () {
+                        resolve();
+                    };
+                    document.body.appendChild(s);
+                });
+            });
+        }, Promise.resolve());
+    }
+
+    function remountChrome() {
+        var old = document.getElementById("site-page-chrome");
+        if (old) old.remove();
+        /* Ne pas re-binder wheel/touch/clavier : déjà actifs pour la session */
+        mountPageChrome();
+    }
+
+    function applyPageDom(doc, url, push) {
+        if (window.AFM_AUDIO && typeof window.AFM_AUDIO.beginSoftNav === "function") {
+            window.AFM_AUDIO.beginSoftNav();
+        } else if (window.AFM_AUDIO && typeof window.AFM_AUDIO.ensureHost === "function") {
+            window.AFM_AUDIO.ensureHost();
+        }
+
+        runCleanups();
+
+        var newBody = doc.body;
+        var newHeader = doc.querySelector(".site-header");
+        var newMain = doc.querySelector("main#contenu");
+        var newFooter = doc.querySelector(".site-footer");
+        var curHeader = document.querySelector(".site-header");
+        var curMain = document.querySelector("main#contenu");
+        var curFooter = document.querySelector(".site-footer");
+
+        if (!newHeader || !newMain || !curHeader || !curMain) {
+            throw new Error("soft-nav: structure manquante");
+        }
+
+        /* Garder l'hôte audio hors des zones remplacées */
+        var audioHost = document.getElementById("afm-audio-host");
+        if (audioHost && audioHost.parentNode !== document.body) {
+            document.body.appendChild(audioHost);
+        }
+
+        document.body.className = newBody.className || "";
+        ensureStyles(doc);
+        syncMeta(doc);
+
+        curHeader.replaceWith(document.importNode(newHeader, true));
+        curMain.replaceWith(document.importNode(newMain, true));
+        if (newFooter && curFooter) {
+            curFooter.replaceWith(document.importNode(newFooter, true));
+        } else if (newFooter && !curFooter) {
+            document.body.appendChild(document.importNode(newFooter, true));
+        }
+
+        if (audioHost) {
+            document.body.appendChild(audioHost);
+        }
+
+        var pageId = pathToPageId(url.pathname) || "";
+        /* pushState avant rebuild : sinon les liens relatifs partaient de l'ancienne URL */
+        if (push) {
+            history.pushState({ afmSoft: true }, "", url.pathname + url.search + url.hash);
+        }
+        rebuildNav(pageId, url.pathname);
+        remountChrome();
+
+        window.scrollTo(0, 0);
+        if (url.hash) {
+            var target = document.querySelector(url.hash);
+            if (target) {
+                window.setTimeout(function () {
+                    target.scrollIntoView();
+                }, 40);
+            }
+        }
+
+        var page = pageById(pageId);
+        var scripts = page && page.scripts ? page.scripts.slice() : [];
+        return loadScripts(scripts).then(function () {
+            if (window.AFM_AUDIO && typeof window.AFM_AUDIO.endSoftNav === "function") {
+                window.AFM_AUDIO.endSoftNav();
+            } else if (window.AFM_AUDIO) {
+                if (typeof window.AFM_AUDIO.bindFullPlayer === "function") {
+                    window.AFM_AUDIO.bindFullPlayer();
+                }
+                if (typeof window.AFM_AUDIO.syncUI === "function") {
+                    window.AFM_AUDIO.syncUI();
+                }
+            }
         });
+    }
+
+    function softNavigate(href, push) {
+        if (navigating) return Promise.resolve();
+        var url;
+        try {
+            url = new URL(href, location.href);
+        } catch (e) {
+            location.href = href;
+            return Promise.resolve();
+        }
+        if (url.origin !== location.origin) {
+            location.href = href;
+            return Promise.resolve();
+        }
+        var pageId = pathToPageId(url.pathname);
+        if (!pageId) {
+            location.href = href;
+            return Promise.resolve();
+        }
+
+        /* même page, ancre seulement */
+        if (
+            normalizePath(url.pathname) === normalizePath(location.pathname) &&
+            url.search === location.search &&
+            url.hash &&
+            push !== false
+        ) {
+            location.hash = url.hash;
+            return Promise.resolve();
+        }
+
+        navigating = true;
+
+        var fetchUrl = url.pathname + url.search;
+        return fetch(fetchUrl, { credentials: "same-origin", headers: { Accept: "text/html" } })
+            .then(function (res) {
+                if (!res.ok) throw new Error("HTTP " + res.status);
+                return res.text();
+            })
+            .then(function (html) {
+                var doc = new DOMParser().parseFromString(html, "text/html");
+                return applyPageDom(doc, url, push !== false);
+            })
+            .catch(function (err) {
+                try {
+                    sessionStorage.setItem(
+                        "afm-softnav-error",
+                        String((err && err.message) || err) + " | " + fetchUrl
+                    );
+                } catch (e) {
+                    /* ignore */
+                }
+                /* Fallback sur le pathname absolu, jamais un relatif ambigu */
+                location.href = url.pathname + url.search + url.hash;
+            })
+            .finally(function () {
+                navigating = false;
+            });
     }
 
     function goToIndex(index) {
         if (navigating || index < 0 || index >= PAGE_ORDER.length || index === pageIndex) return;
-        navigating = true;
-        window.location.href = root + PAGE_ORDER[index].file;
+        var item = PAGE_ORDER[index];
+        softNavigate(pageHref(item), true);
     }
 
     function goPrev() {
@@ -65,8 +363,48 @@
         if (!target || !target.closest) return false;
         return !!target.closest(
             "input, textarea, select, option, [contenteditable='true'], " +
-            ".real-carrousel, .real-lightbox, .site-nav, .nav-toggle"
+                ".real-carrousel, .real-lightbox, .site-nav, .nav-toggle, .afm-nav-audio"
         );
+    }
+
+    function isSoftNavLink(anchor) {
+        if (!anchor || anchor.tagName !== "A") return false;
+        if (anchor.target && anchor.target !== "_self") return false;
+        if (anchor.hasAttribute("download")) return false;
+        var href = anchor.getAttribute("href");
+        if (!href || href.charAt(0) === "#" || href.indexOf("mailto:") === 0 || href.indexOf("tel:") === 0) {
+            return false;
+        }
+        try {
+            var url = new URL(anchor.href, location.href);
+            if (url.origin !== location.origin) return false;
+            return !!pathToPageId(url.pathname);
+        } catch (e) {
+            return false;
+        }
+    }
+
+    function bindSoftNav() {
+        if (softNavBound) return;
+        softNavBound = true;
+
+        document.addEventListener(
+            "click",
+            function (e) {
+                if (e.defaultPrevented) return;
+                if (e.button !== 0) return;
+                if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+                var anchor = e.target && e.target.closest ? e.target.closest("a[href]") : null;
+                if (!isSoftNavLink(anchor)) return;
+                e.preventDefault();
+                softNavigate(anchor.href, true);
+            },
+            true
+        );
+
+        window.addEventListener("popstate", function () {
+            softNavigate(location.href, false);
+        });
     }
 
     function mountPageChrome() {
@@ -81,10 +419,26 @@
         chrome.className = "site-page-chrome";
         chrome.innerHTML =
             (prev
-                ? '<a class="site-page-arrow site-page-arrow--prev" href="' + root + prev.file + '" aria-label="Page précédente : ' + prev.label + '" title="' + prev.label + '">' + CHEV_PREV + "</a>"
+                ? '<a class="site-page-arrow site-page-arrow--prev" href="' +
+                  pageHref(prev) +
+                  '" aria-label="Page précédente : ' +
+                  prev.label +
+                  '" title="' +
+                  prev.label +
+                  '">' +
+                  CHEV_PREV +
+                  "</a>"
                 : "") +
             (next
-                ? '<a class="site-page-arrow site-page-arrow--next" href="' + root + next.file + '" aria-label="Page suivante : ' + next.label + '" title="' + next.label + '">' + CHEV_NEXT + "</a>"
+                ? '<a class="site-page-arrow site-page-arrow--next" href="' +
+                  pageHref(next) +
+                  '" aria-label="Page suivante : ' +
+                  next.label +
+                  '" title="' +
+                  next.label +
+                  '">' +
+                  CHEV_NEXT +
+                  "</a>"
                 : "") +
             '<button type="button" class="site-back-top" id="site-back-top" aria-label="Remonter en haut" hidden>↑</button>';
 
@@ -108,8 +462,16 @@
         });
 
         window.addEventListener("scroll", syncBackTop, { passive: true });
+        if (window.AFM_CLEANUPS) {
+            window.AFM_CLEANUPS.push(function () {
+                window.removeEventListener("scroll", syncBackTop);
+            });
+        }
         syncBackTop();
-        bindHorizontalNav();
+        if (!chromeBound) {
+            chromeBound = true;
+            bindHorizontalNav();
+        }
     }
 
     function bindHorizontalNav() {
@@ -123,7 +485,6 @@
                 if (isBlockedTarget(e.target)) return;
                 var dx = e.deltaX;
                 var dy = e.deltaY;
-                /* Trackpad horizontal, ou molette + Shift */
                 if (e.shiftKey && Math.abs(dy) > Math.abs(dx)) {
                     dx = dy;
                 }
@@ -209,9 +570,32 @@
         });
     }
 
+    /* boot */
+    if (nav) {
+        root = nav.getAttribute("data-root") || "";
+        active = nav.getAttribute("data-active") || pathToPageId(location.pathname) || "";
+        rebuildNav(active);
+    } else {
+        active = pathToPageId(location.pathname) || "";
+        for (var i = 0; i < PAGE_ORDER.length; i++) {
+            if (PAGE_ORDER[i].id === active) {
+                pageIndex = i;
+                break;
+            }
+        }
+    }
+
+    bindSoftNav();
+
     if (document.readyState === "loading") {
         document.addEventListener("DOMContentLoaded", mountPageChrome);
     } else {
         mountPageChrome();
     }
+
+    window.AFM_NAV = {
+        softNavigate: softNavigate,
+        rebuildNav: rebuildNav,
+        pageOrder: PAGE_ORDER
+    };
 })();
