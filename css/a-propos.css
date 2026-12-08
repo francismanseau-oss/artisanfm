@@ -1,0 +1,221 @@
+/* Page À propos — Francis Manseau / Artisan FM */
+
+body.page-apropos.theme-lumineux main#contenu {
+    width: min(64rem, 100%);
+    margin: 0 auto;
+    padding: 0.75rem var(--page-inline) 3.5rem;
+    box-sizing: border-box;
+}
+
+.apropos-intro {
+    max-width: 42rem;
+    margin: 0 auto 1.5rem;
+    padding: 1.2rem 1.4rem 1.35rem;
+    text-align: center;
+    border-radius: 1.35rem;
+    background: linear-gradient(155deg, rgba(255, 255, 255, 0.78), rgba(241, 250, 255, 0.48));
+    border: 1px solid rgba(139, 207, 244, 0.28);
+    box-shadow: 0 16px 40px rgba(36, 75, 105, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.apropos-intro h1 {
+    margin: 0 0 0.75rem;
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: clamp(1.65rem, 3.2vw, 2.15rem);
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    color: var(--profond);
+}
+
+.apropos-intro__lead {
+    margin: 0 0 0.75rem;
+    color: var(--profond);
+    font-size: clamp(1.05rem, 2.1vw, 1.18rem);
+    line-height: 1.55;
+}
+
+.apropos-intro__lead strong {
+    font-weight: 700;
+}
+
+.apropos-intro__sub {
+    margin: 0;
+    color: var(--profond-soft);
+    font-size: clamp(0.98rem, 1.9vw, 1.06rem);
+    line-height: 1.65;
+}
+
+.apropos-panel {
+    margin: 0 0 1.15rem;
+    padding: 1.25rem 1.4rem 1.35rem;
+    border-radius: 1.25rem;
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.98), rgba(241, 250, 255, 0.88));
+    border: 1px solid rgba(139, 207, 244, 0.42);
+    box-shadow:
+        0 14px 34px rgba(36, 75, 105, 0.07),
+        0 0 0 1px rgba(255, 255, 255, 0.8) inset;
+    box-sizing: border-box;
+}
+
+.apropos-panel__title {
+    margin: 0 0 0.95rem;
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: clamp(1.15rem, 2.2vw, 1.35rem);
+    line-height: 1.3;
+    color: var(--profond);
+}
+
+.apropos-fondateur__corps {
+    display: grid;
+    gap: 0.85rem;
+}
+
+.apropos-fondateur__corps p,
+.apropos-territoire p,
+.apropos-partenaire p {
+    margin: 0;
+    color: var(--profond-soft);
+    font-size: 1.02rem;
+    line-height: 1.7;
+}
+
+.apropos-emphase {
+    color: var(--profond) !important;
+}
+
+.apropos-emphase strong,
+.apropos-fondateur__corps strong,
+.apropos-territoire strong {
+    font-weight: 700;
+    color: var(--profond);
+}
+
+.apropos-philo {
+    margin: 0 0 1.15rem;
+}
+
+.apropos-philo__heading {
+    margin: 0 0 0.85rem;
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: clamp(1.15rem, 2.2vw, 1.35rem);
+    color: var(--profond);
+    text-align: center;
+}
+
+.apropos-philo__grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+}
+
+.apropos-philo__card {
+    margin: 0;
+    padding: 1.15rem 1.15rem 1.25rem;
+    text-align: center;
+    border-radius: 1.15rem;
+    background: #ffffff;
+    border: 1px solid rgba(139, 207, 244, 0.4);
+    box-shadow:
+        0 12px 28px rgba(36, 75, 105, 0.06),
+        0 0 0 1px rgba(255, 255, 255, 0.85) inset;
+}
+
+.apropos-philo__icon {
+    display: inline-grid;
+    place-items: center;
+    margin: 0 0 0.65rem;
+    color: #3d8eb8;
+}
+
+.apropos-philo__title {
+    margin: 0 0 0.5rem;
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: 1.05rem;
+    line-height: 1.3;
+    color: var(--profond);
+}
+
+.apropos-philo__text {
+    margin: 0;
+    font-size: 0.95rem;
+    line-height: 1.55;
+    color: var(--profond-soft);
+}
+
+.apropos-cta {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    margin: 1.75rem 0 0.5rem;
+    text-align: center;
+}
+
+.apropos-cta__prompt {
+    margin: 0;
+    max-width: 36rem;
+    color: var(--profond);
+    font-size: clamp(1.02rem, 2vw, 1.12rem);
+    line-height: 1.5;
+}
+
+.apropos-cta__btn {
+    text-decoration: none;
+    min-width: min(100%, 16rem);
+    text-align: center;
+}
+
+@media (max-width: 820px) {
+    .apropos-philo__grid {
+        grid-template-columns: 1fr;
+        gap: 0.85rem;
+    }
+
+    .apropos-philo__card {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        grid-template-rows: auto auto;
+        column-gap: 0.85rem;
+        text-align: left;
+        align-items: start;
+    }
+
+    .apropos-philo__icon {
+        grid-row: 1 / span 2;
+        margin: 0.15rem 0 0;
+    }
+}
+
+@media (min-width: 821px) and (max-width: 980px) {
+    .apropos-philo__grid {
+        gap: 0.9rem;
+    }
+
+    .apropos-philo__card {
+        padding: 1.05rem 1rem 1.15rem;
+    }
+}
+
+@media (max-width: 520px) {
+    .apropos-intro,
+    .apropos-panel {
+        padding-inline: 1.1rem;
+    }
+
+    .apropos-philo__card {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+
+    .apropos-philo__icon {
+        grid-row: auto;
+        margin: 0 auto 0.55rem;
+    }
+}

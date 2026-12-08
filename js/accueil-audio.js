@@ -14,9 +14,23 @@
 
   function fmt(sec) {
     if (!isFinite(sec) || sec < 0) return "0:00";
-    var s = Math.floor(sec % 60);
-    var m = Math.floor(sec / 60);
+    var total = Math.round(sec);
+    var s = total % 60;
+    var m = Math.floor(total / 60);
     return m + ":" + (s < 10 ? "0" : "") + s;
+  }
+
+  function syncDuration() {
+    var d = audio.duration;
+    if (!durEl) return;
+    if (isFinite(d) && d > 0) {
+      durEl.textContent = fmt(d);
+      return;
+    }
+    // Secours si les métadonnées tardent (valeur mesurée du fichier publié).
+    if (durEl.textContent.indexOf("—") !== -1 || durEl.textContent.indexOf("--") !== -1) {
+      durEl.textContent = "3:33";
+    }
   }
 
   function setPlaying(on) {
@@ -31,6 +45,7 @@
     seek.value = String(v);
     seek.setAttribute("aria-valuenow", String(v));
     if (curEl) curEl.textContent = fmt(audio.currentTime);
+    syncDuration();
   }
 
   playBtn.addEventListener("click", function () {
@@ -56,10 +71,12 @@
     if (curEl) curEl.textContent = "0:00";
   });
   audio.addEventListener("timeupdate", syncSeek);
-  audio.addEventListener("loadedmetadata", function () {
-    if (durEl) durEl.textContent = fmt(audio.duration);
-    syncSeek();
-  });
+  audio.addEventListener("loadedmetadata", syncDuration);
+  audio.addEventListener("durationchange", syncDuration);
+  audio.addEventListener("loadeddata", syncDuration);
+  audio.addEventListener("canplay", syncDuration);
+  syncDuration();
+  if (audio.readyState >= 1) syncDuration();
 
   seek.addEventListener("pointerdown", function () {
     seeking = true;

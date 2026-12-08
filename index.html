@@ -25,7 +25,7 @@
     <link rel="icon" href="assets/brand/favicon.png?v=logo-hex-1" type="image/png">
     <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png?v=logo-hex-1">
     <link rel="stylesheet" href="css/theme-lumineux.css?v=nav-mobile-1">
-    <link rel="stylesheet" href="css/accueil.css?v=audio-1">
+    <link rel="stylesheet" href="css/accueil.css?v=audio-align-3">
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -149,6 +149,7 @@
             <a href="realisations/index.html">Réalisations</a>
             <a href="services/index.html">Services</a>
             <a href="soumission/index.html">Évaluation</a>
+            <a href="a-propos/index.html">À propos</a>
             <a href="contact/index.html">Contact</a>
         </nav>
     </header>
@@ -176,7 +177,7 @@
                             <span class="accueil-audio__play-icon" aria-hidden="true"></span>
                         </button>
                         <div class="accueil-audio__meta">
-                            <label class="accueil-audio__sr-only" for="afm-audio-seek">Progression de la chanson</label>
+                            <label class="accueil-audio__label" for="afm-audio-seek">Durée</label>
                             <input
                                 id="afm-audio-seek"
                                 class="accueil-audio__seek"
@@ -188,16 +189,15 @@
                                 data-audio-seek
                                 aria-valuemin="0"
                                 aria-valuemax="1000"
-                                aria-valuenow="0"
-                                aria-label="Progression de la chanson">
+                                aria-valuenow="0">
                             <div class="accueil-audio__times" aria-live="off">
                                 <span data-audio-current>0:00</span>
                                 <span aria-hidden="true">/</span>
-                                <span data-audio-duration>—:——</span>
+                                <span data-audio-duration>3:33</span>
                             </div>
                         </div>
                         <div class="accueil-audio__volume">
-                            <label class="accueil-audio__sr-only" for="afm-audio-volume">Volume</label>
+                            <label class="accueil-audio__label" for="afm-audio-volume">Volume</label>
                             <input
                                 id="afm-audio-volume"
                                 class="accueil-audio__vol"
@@ -206,8 +206,7 @@
                                 max="100"
                                 value="85"
                                 step="1"
-                                data-audio-volume
-                                aria-label="Volume">
+                                data-audio-volume>
                         </div>
                     </div>
                 </aside>
@@ -218,7 +217,7 @@
                 <div class="assemble-ref">
                     <img
                         class="assemble-ref__img"
-                        src="assets/accueil/reseau-reference-v3.jpg?v=neo3"
+                        src="assets/accueil/reseau-reference-v3.jpg?v=orig-1"
                         alt="Illustration : site web et logiciel sur mesure reliés à un serveur par fibre optique, application mobile et tablette en communication sans fil."
                         width="1024"
                         height="682"
@@ -302,9 +301,9 @@
         <p>&copy; ArtisanFM 2026</p>
     </footer>
 
-    <script src="js/nav.js?v=services-7-1"></script>
+    <script src="js/nav.js?v=apropos-2"></script>
     <script src="js/assemble.js?v=hero-tint-4"></script>
-    <script src="js/accueil-audio.js?v=audio-1" defer></script>
+    <script src="js/accueil-audio.js?v=audio-2" defer></script>
     <script src="js/consent-analytics.js?v=lead-1" defer></script>
 </body>
 </html>

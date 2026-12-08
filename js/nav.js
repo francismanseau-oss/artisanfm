@@ -4,6 +4,7 @@
         { id: "realisations", file: "realisations/index.html", label: "Réalisations" },
         { id: "services", file: "services/index.html", label: "Services" },
         { id: "projet", file: "soumission/index.html", label: "Évaluation" },
+        { id: "apropos", file: "a-propos/index.html", label: "À propos" },
         { id: "contact", file: "contact/index.html", label: "Contact" }
     ];
 
