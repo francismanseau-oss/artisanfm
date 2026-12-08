@@ -25,7 +25,7 @@
     <link rel="icon" href="assets/brand/favicon.png?v=logo-hex-1" type="image/png">
     <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png?v=logo-hex-1">
     <link rel="stylesheet" href="css/theme-lumineux.css?v=nav-mobile-1">
-    <link rel="stylesheet" href="css/accueil.css?v=hero-tint-6">
+    <link rel="stylesheet" href="css/accueil.css?v=audio-1">
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -161,6 +161,56 @@
                 <p class="hero-assemble__lead">Que vous partiez d'une simple idée ou souhaitiez réunir vos outils existants, je conçois et relie vos sites web, applications, logiciels et serveurs autour d'un noyau central — à distance pour les PME, travailleurs autonomes et professionnels partout au Québec.</p>
 
                 <p class="hero-assemble__p"><strong>Résultat : tout fonctionne ensemble, simplement et sans casse-tête.</strong></p>
+
+                <aside class="accueil-audio" aria-label="Chanson de présentation Artisan FM">
+                    <p class="accueil-audio__intro">Pas envie de tout lire? Découvrez Artisan FM en musique!</p>
+                    <div class="accueil-audio__player" data-afm-audio>
+                        <audio
+                            id="afm-chanson"
+                            preload="metadata"
+                            playsinline
+                            src="assets/audio/l-art-de-trouver-des-solutions-remix.mp3">
+                            Votre navigateur ne prend pas en charge la lecture audio.
+                        </audio>
+                        <button type="button" class="accueil-audio__play" data-audio-play aria-controls="afm-chanson" aria-label="Lecture">
+                            <span class="accueil-audio__play-icon" aria-hidden="true"></span>
+                        </button>
+                        <div class="accueil-audio__meta">
+                            <label class="accueil-audio__sr-only" for="afm-audio-seek">Progression de la chanson</label>
+                            <input
+                                id="afm-audio-seek"
+                                class="accueil-audio__seek"
+                                type="range"
+                                min="0"
+                                max="1000"
+                                value="0"
+                                step="1"
+                                data-audio-seek
+                                aria-valuemin="0"
+                                aria-valuemax="1000"
+                                aria-valuenow="0"
+                                aria-label="Progression de la chanson">
+                            <div class="accueil-audio__times" aria-live="off">
+                                <span data-audio-current>0:00</span>
+                                <span aria-hidden="true">/</span>
+                                <span data-audio-duration>—:——</span>
+                            </div>
+                        </div>
+                        <div class="accueil-audio__volume">
+                            <label class="accueil-audio__sr-only" for="afm-audio-volume">Volume</label>
+                            <input
+                                id="afm-audio-volume"
+                                class="accueil-audio__vol"
+                                type="range"
+                                min="0"
+                                max="100"
+                                value="85"
+                                step="1"
+                                data-audio-volume
+                                aria-label="Volume">
+                        </div>
+                    </div>
+                </aside>
             </div>
 
             <div class="assemble-scene" id="assemble-scene" role="img" aria-label="Site web et logiciel sur mesure reliés au serveur par fibre optique ; application mobile et tablette communiquant sans fil.">
@@ -254,6 +304,7 @@
 
     <script src="js/nav.js?v=services-7-1"></script>
     <script src="js/assemble.js?v=hero-tint-4"></script>
+    <script src="js/accueil-audio.js?v=audio-1" defer></script>
     <script src="js/consent-analytics.js?v=lead-1" defer></script>
 </body>
 </html>
