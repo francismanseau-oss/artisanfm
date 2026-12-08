@@ -157,12 +157,51 @@
         }
     }
 
-    function syncMiniButton() {
-        var nav = document.getElementById("site-nav");
-        if (!nav) return;
+    function isCompactHeader() {
+        return window.matchMedia("(max-width: 820px)").matches;
+    }
 
+    function placeMiniButton(btn) {
+        var nav = document.getElementById("site-nav");
+        var header = document.querySelector(".site-header");
+        var toggle = document.querySelector(".nav-toggle");
+
+        if (isCompactHeader() && header && toggle) {
+            /* Cellulaire / tablette menu replié : à gauche du bouton Menu, hors du panneau */
+            if (btn.parentNode !== header || btn.nextElementSibling !== toggle) {
+                header.insertBefore(btn, toggle);
+            }
+            btn.classList.add("afm-nav-audio--header");
+            btn.classList.remove("afm-nav-audio--nav");
+            return;
+        }
+
+        if (!nav) return;
+        var contact = null;
+        var links = nav.querySelectorAll("a");
+        for (var i = 0; i < links.length; i++) {
+            if ((links[i].textContent || "").trim() === "Contact") {
+                contact = links[i];
+            }
+        }
+        if (contact && contact.parentNode === nav) {
+            if (btn.parentNode !== nav || btn.previousElementSibling !== contact) {
+                if (contact.nextSibling) {
+                    nav.insertBefore(btn, contact.nextSibling);
+                } else {
+                    nav.appendChild(btn);
+                }
+            }
+        } else if (btn.parentNode !== nav) {
+            nav.appendChild(btn);
+        }
+        btn.classList.add("afm-nav-audio--nav");
+        btn.classList.remove("afm-nav-audio--header");
+    }
+
+    function syncMiniButton() {
         var btn = document.getElementById("afm-nav-audio-btn");
-        /* Mini-bouton en haut à droite (après Contact), dès qu'une lecture a commencé — y compris sur l'accueil */
+        /* Un seul mini-bouton, après 1re lecture volontaire */
         if (!hasStarted()) {
             if (btn) btn.remove();
             return;
@@ -178,28 +217,29 @@
                 e.stopPropagation();
                 toggle();
             });
-            var contact = null;
-            var links = nav.querySelectorAll("a");
-            for (var i = 0; i < links.length; i++) {
-                if ((links[i].textContent || "").trim() === "Contact") {
-                    contact = links[i];
-                }
-            }
-            if (contact && contact.parentNode === nav) {
-                if (contact.nextSibling) {
-                    nav.insertBefore(btn, contact.nextSibling);
-                } else {
-                    nav.appendChild(btn);
-                }
-            } else {
-                nav.appendChild(btn);
-            }
         }
+
+        placeMiniButton(btn);
 
         var playing = audio && !audio.paused;
         btn.textContent = playing ? "⏸" : "▶";
         btn.setAttribute("aria-label", playing ? "Pause la musique" : "Lecture de la musique");
         btn.setAttribute("title", playing ? "Pause" : "Lecture");
+    }
+
+    function bindMiniButtonLayout() {
+        if (window._afmAudioLayoutBound) return;
+        window._afmAudioLayoutBound = true;
+        var mq = window.matchMedia("(max-width: 820px)");
+        var onChange = function () {
+            if (hasStarted()) syncMiniButton();
+        };
+        if (typeof mq.addEventListener === "function") {
+            mq.addEventListener("change", onChange);
+        } else if (typeof mq.addListener === "function") {
+            mq.addListener(onChange);
+        }
+        window.addEventListener("resize", onChange);
     }
 
     function toggle() {
@@ -323,6 +363,7 @@
         onAudioEvents();
         restoreIfNeeded();
         bindFullPlayer();
+        bindMiniButtonLayout();
         syncUI();
     }
 

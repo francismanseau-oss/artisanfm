@@ -1,4 +1,4 @@
-/* Mini bouton musique dans la nav (toutes pages, après activation) */
+/* Mini bouton musique — un seul exemplaire ; emplacement selon largeur */
 
 .afm-nav-audio {
     display: inline-flex;
@@ -41,11 +41,30 @@
     white-space: nowrap;
 }
 
+/* Desktop / tablette paysage : dans la nav après Contact */
+@media (min-width: 821px) {
+    body.theme-lumineux .afm-nav-audio--header {
+        display: none;
+    }
+}
+
+/* Cellulaire / tablette menu replié : dans l'en-tête, à gauche du Menu */
 @media (max-width: 820px) {
-    body.theme-lumineux .site-nav .afm-nav-audio {
+    body.theme-lumineux .brand {
+        margin-right: auto;
+    }
+
+    body.theme-lumineux .afm-nav-audio--header {
         width: 2.4rem;
         height: 2.4rem;
-        margin: 0.25rem auto 0.15rem;
+        margin: 0 0.4rem 0 0;
         font-size: 0.9rem;
+        position: relative;
+        z-index: 2;
+    }
+
+    /* Jamais dans le panneau déroulant */
+    body.theme-lumineux .site-nav .afm-nav-audio {
+        display: none !important;
     }
 }
