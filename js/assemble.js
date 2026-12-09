@@ -2,34 +2,34 @@
     var scene = document.getElementById("assemble-scene");
     if (!scene) return;
 
-    var copy = document.querySelector(".hero-assemble__copy");
+    var visual = document.querySelector(".hero-assemble__visual");
     var ASPECT = 1024 / 682;
     var mqMobile = window.matchMedia("(max-width: 980px)");
 
-    function fitSceneToCopy() {
-        if (!copy) return;
-
+    function fitScene() {
         if (mqMobile.matches) {
             scene.style.height = "";
             scene.style.width = "";
             return;
         }
 
-        var copyHeight = copy.getBoundingClientRect().height;
-        if (!copyHeight) return;
+        var availWidth = visual
+            ? visual.getBoundingClientRect().width
+            : 0;
+        if (!availWidth) return;
 
-        // Même hauteur que la boîte texte (exigence visuelle).
-        // Largeur = hauteur × ratio image, plafonnée à la colonne.
-        // Si le plafond réduit la largeur, de minces bandes peuvent apparaître :
-        // le fond CSS (teinte bords image) les absorbe — pas de blanc parasite.
-        var targetWidth = copyHeight * ASPECT;
-        var hero = document.querySelector(".hero-assemble");
-        var availWidth = hero ? hero.getBoundingClientRect().width : targetWidth;
-        var colShare = 1.15 / (0.95 + 1.15);
-        var maxColWidth = Math.max(0, availWidth * colShare);
-        var width = Math.min(targetWidth, maxColWidth);
+        // Largeur de la colonne visuelle, hauteur selon le ratio image.
+        // Plafond viewport pour éviter qu'illustration + noyau dominent la page.
+        var maxHeight = Math.min(window.innerHeight * 0.58, 440);
+        var width = availWidth;
+        var height = width / ASPECT;
 
-        scene.style.height = Math.round(copyHeight * 100) / 100 + "px";
+        if (height > maxHeight) {
+            height = maxHeight;
+            width = height * ASPECT;
+        }
+
+        scene.style.height = Math.round(height * 100) / 100 + "px";
         scene.style.width = Math.round(width * 100) / 100 + "px";
     }
 
@@ -37,53 +37,48 @@
     if (reduce) {
         scene.classList.add("is-ready", "is-assembled", "is-linked", "is-wireless", "is-alive");
     } else {
-        // 1) apparition de la scène / système de référence
         requestAnimationFrame(function () {
             scene.classList.add("is-ready");
         });
 
-        // 2) composition figée
         window.setTimeout(function () {
             scene.classList.add("is-assembled");
         }, 1200);
 
-        // 3) fibres Site / Logiciel → Serveur
         window.setTimeout(function () {
             scene.classList.add("is-linked");
         }, 1600);
 
-        // 4) Wi-Fi App
         window.setTimeout(function () {
             scene.classList.add("is-wireless");
         }, 2600);
 
-        // 5) circulation continue
         window.setTimeout(function () {
             scene.classList.add("is-alive");
         }, 3000);
     }
 
-    fitSceneToCopy();
-    window.addEventListener("resize", fitSceneToCopy);
+    fitScene();
+    window.addEventListener("resize", fitScene);
     var ro = null;
-    if (typeof ResizeObserver !== "undefined" && copy) {
-        ro = new ResizeObserver(fitSceneToCopy);
-        ro.observe(copy);
+    if (typeof ResizeObserver !== "undefined" && visual) {
+        ro = new ResizeObserver(fitScene);
+        ro.observe(visual);
     }
     if (typeof mqMobile.addEventListener === "function") {
-        mqMobile.addEventListener("change", fitSceneToCopy);
+        mqMobile.addEventListener("change", fitScene);
     } else if (typeof mqMobile.addListener === "function") {
-        mqMobile.addListener(fitSceneToCopy);
+        mqMobile.addListener(fitScene);
     }
 
     if (window.AFM_CLEANUPS) {
         window.AFM_CLEANUPS.push(function () {
-            window.removeEventListener("resize", fitSceneToCopy);
+            window.removeEventListener("resize", fitScene);
             if (ro) ro.disconnect();
             if (typeof mqMobile.removeEventListener === "function") {
-                mqMobile.removeEventListener("change", fitSceneToCopy);
+                mqMobile.removeEventListener("change", fitScene);
             } else if (typeof mqMobile.removeListener === "function") {
-                mqMobile.removeListener(fitSceneToCopy);
+                mqMobile.removeListener(fitScene);
             }
         });
     }

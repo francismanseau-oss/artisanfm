@@ -1,0 +1,41 @@
+# Artisan FM
+> Artisan numérique indépendant pour les PME, travailleurs autonomes et professionnels du Québec.
+> Solutions numériques sur mesure, à distance : sites Web, applications, logiciels, interconnexion d'outils, maintenance et dépannage.
+
+Site officiel : https://artisanfm.ca/
+Courriel : contact@artisanfm.ca
+Fondateur : Francis Manseau
+Tarif : 95 $ CA / heure (tous services)
+
+## Pages principales
+
+- [L'Atelier (accueil)](https://artisanfm.ca/) : présentation d'Artisan FM et du noyau numérique.
+- [Services](https://artisanfm.ca/services/) : détail des services numériques offerts.
+- [Réalisations](https://artisanfm.ca/realisations/) : projets (sites, applications, logiciels).
+- [Évaluation](https://artisanfm.ca/soumission/) : tarification horaire et demande d'évaluation.
+- [À propos](https://artisanfm.ca/a-propos/) : parcours de Francis Manseau et philosophie.
+- [Contact](https://artisanfm.ca/contact/) : courriel et Signal pour échanger sur un projet.
+
+## Services
+
+- Dépannage numérique
+- Modifications de sites Web et logiciels
+- Création de sites Web
+- Développement de logiciels sur mesure
+- Développement d'applications sur mesure
+- Interconnexion d'outils numériques
+- Automatisation des processus
+
+## Zone desservie
+
+Québec (Canada), principalement à distance.
+
+## Contact
+
+- Courriel : contact@artisanfm.ca
+- Signal : artisanfm.48 (lien disponible sur la page Contact)
+
+## Fichiers utiles
+
+- Sitemap : https://artisanfm.ca/sitemap.xml
+- robots.txt : https://artisanfm.ca/robots.txt

@@ -38,3 +38,7 @@ assets/realisations/haven-horaire.png
 assets/realisations/hk-partie.png
 assets/realisations/hk-pointage.png
 assets/realisations/hk-support.png
+
+# Local image optimization probes
+assets/_webp-probe/
+
