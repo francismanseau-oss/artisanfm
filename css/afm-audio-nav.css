@@ -18,12 +18,17 @@
     box-shadow: 0 6px 16px rgba(36, 75, 105, 0.08);
     flex: 0 0 auto;
     transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    -webkit-tap-highlight-color: transparent;
 }
 
 .afm-nav-audio:hover {
     background: #ffffff;
     border-color: rgba(62, 142, 184, 0.85);
     color: #1e4460;
+}
+
+.afm-nav-audio:focus:not(:focus-visible) {
+    outline: none;
 }
 
 .afm-nav-audio:focus-visible {

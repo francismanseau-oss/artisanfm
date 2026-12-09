@@ -170,11 +170,16 @@ body.page-atelier.theme-lumineux main#contenu {
     align-self: center;
     box-shadow: 0 8px 20px rgba(62, 142, 184, 0.28);
     transition: transform 0.15s ease, box-shadow 0.15s ease;
+    -webkit-tap-highlight-color: transparent;
 }
 
 .accueil-audio__play:hover {
     transform: translateY(-1px);
     box-shadow: 0 12px 26px rgba(62, 142, 184, 0.34);
+}
+
+.accueil-audio__play:focus:not(:focus-visible) {
+    outline: none;
 }
 
 .accueil-audio__play:focus-visible {
