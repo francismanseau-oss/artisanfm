@@ -1,0 +1,152 @@
+(function () {
+    function currentOffer() {
+        if (window.AFM_PROMOTIONS && typeof window.AFM_PROMOTIONS.publicOffer === "function") {
+            return window.AFM_PROMOTIONS.publicOffer(new Date());
+        }
+        return window.AFM_ACCUEIL_OFFRE;
+    }
+
+    function destination(offre) {
+        if (offre.buttonHref) return offre.buttonHref;
+        var params = new URLSearchParams();
+        params.set("from", "offre");
+        if (offre.orientation) params.set("orientation", offre.orientation);
+        return "/soumission/?" + params.toString() + "#soumissionForm";
+    }
+
+    function render() {
+        var mount = document.getElementById("accueil-offre");
+        if (!mount) return;
+        var offre = currentOffer();
+        var currentId = mount.getAttribute("data-promotion-id") || "";
+        var nextId = offre && offre.enabled === true ? String(offre.promotionId || "") : "";
+        if (currentId === nextId && (nextId || mount.childNodes.length === 0)) return;
+        mount.replaceChildren();
+        mount.setAttribute("data-promotion-id", nextId);
+        window.AFM_ACCUEIL_OFFRE = offre;
+        if (!offre || offre.enabled !== true) return;
+
+        var section = document.createElement("section");
+        section.className = "accueil-offre";
+        section.setAttribute("aria-labelledby", "accueil-offre-titre");
+
+        var label = document.createElement("p");
+        label.className = "accueil-offre__label";
+        label.textContent = offre.title || "Offre en vedette";
+        section.appendChild(label);
+
+        var heading = document.createElement("h2");
+        heading.id = "accueil-offre-titre";
+        heading.className = "accueil-offre__titre";
+        heading.textContent = offre.service || offre.title || "Offre en vedette";
+        section.appendChild(heading);
+
+        if (offre.discount) {
+            var discount = document.createElement("p");
+            discount.className = "accueil-offre__rabais";
+            discount.textContent = offre.discount + " de rabais";
+            section.appendChild(discount);
+        }
+
+        if (offre.text) {
+            var text = document.createElement("p");
+            text.className = "accueil-offre__texte";
+            text.textContent = offre.text;
+            section.appendChild(text);
+        }
+
+        if (offre.validityText) {
+            var validity = document.createElement("p");
+            validity.className = "accueil-offre__date";
+            validity.textContent = offre.validityText;
+            section.appendChild(validity);
+        }
+
+        if (offre.retentionText) {
+            var retention = document.createElement("p");
+            retention.className = "accueil-offre__texte accueil-offre__conditions";
+            retention.textContent = offre.retentionText;
+            section.appendChild(retention);
+        }
+
+        var link = document.createElement("a");
+        link.className = "btn btn-primary";
+        link.href = destination(offre);
+        link.textContent = offre.buttonLabel || "Faire évaluer mon site";
+        section.appendChild(link);
+        mount.appendChild(section);
+        watchPromotion(section, link, offre);
+    }
+
+    function promotionParams(offre) {
+        var id = offre.promotionId || "offre-accueil";
+        var name = offre.title || "Offre en vedette";
+        var service = offre.service || "";
+        return {
+            promotion_id: id,
+            promotion_name: name,
+            creative_name: service,
+            items: [
+                {
+                    item_id: id,
+                    item_name: service || name,
+                    promotion_id: id,
+                    promotion_name: name
+                }
+            ]
+        };
+    }
+
+    function trackPromotion(name, offre) {
+        if (!window.AFM_ANALYTICS || typeof window.AFM_ANALYTICS.track !== "function") return;
+        window.AFM_ANALYTICS.track(name, promotionParams(offre));
+    }
+
+    function watchPromotion(section, link, offre) {
+        var sent = false;
+        function maybeView() {
+            if (sent || !section.isConnected) return;
+            if (!window.AFM_ANALYTICS || typeof window.AFM_ANALYTICS.allowed !== "function") return;
+            if (!window.AFM_ANALYTICS.allowed()) return;
+            var rect = section.getBoundingClientRect();
+            var visible = Math.min(rect.bottom, window.innerHeight) - Math.max(rect.top, 0);
+            if (rect.height <= 0 || visible / rect.height < 0.5) return;
+            sent = true;
+            trackPromotion("view_promotion", offre);
+        }
+        if (typeof IntersectionObserver === "function") {
+            var observer = new IntersectionObserver(function () {
+                maybeView();
+            }, { threshold: [0.5, 0.75, 1] });
+            observer.observe(section);
+        }
+        window.addEventListener("scroll", maybeView, { passive: true });
+        document.addEventListener("click", function (event) {
+            var btn = event.target.closest("[data-afm-consent='accept']");
+            if (!btn) return;
+            window.setTimeout(maybeView, 0);
+        });
+        maybeView();
+        window.setTimeout(maybeView, 400);
+        window.setTimeout(maybeView, 1200);
+        link.addEventListener("click", function () {
+            if (link.getAttribute("data-promo-selected") === "1") return;
+            link.setAttribute("data-promo-selected", "1");
+            trackPromotion("select_promotion", offre);
+        });
+    }
+
+    function scheduleRefresh() {
+        window.setTimeout(function () {
+            render();
+            scheduleRefresh();
+        }, 60000);
+    }
+
+    render();
+    scheduleRefresh();
+    document.addEventListener("visibilitychange", function () {
+        if (document.visibilityState === "visible") render();
+    });
+    window.AFM_ACCUEIL_OFFRE_RENDER = render;
+})();

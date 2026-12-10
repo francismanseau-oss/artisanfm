@@ -1,5 +1,10 @@
 (function () {
     var STORAGE_KEY = "afm-audio-state-v1";
+    var LISTEN_KEY = "afm-music-listen-v1";
+    var TRACK_TITLE = "L'art de trouver des solutions";
+    var userPlayIntent = false;
+    var userPauseIntent = false;
+    var lastProgress = 0;
     var AUDIO_SRC = "/assets/audio/l-art-de-trouver-des-solutions-remix.mp3";
     var DEFAULT_VOLUME = 0.4;
     var host;
@@ -80,6 +85,83 @@
     function markStarted() {
         writeState({ started: true });
         syncMiniButton();
+    }
+
+    function readListen() {
+        try {
+            return JSON.parse(sessionStorage.getItem(LISTEN_KEY) || "{}") || {};
+        } catch (e) {
+            return {};
+        }
+    }
+
+    function writeListen(state) {
+        try {
+            sessionStorage.setItem(LISTEN_KEY, JSON.stringify(state));
+        } catch (e) {
+            /* ignore */
+        }
+    }
+
+    function listenState() {
+        var state = readListen();
+        if (!state.thresholds || typeof state.thresholds !== "object") state.thresholds = {};
+        return state;
+    }
+
+    function musicParams() {
+        var duration = audio && isFinite(audio.duration) ? audio.duration : 0;
+        var position = audio && isFinite(audio.currentTime) ? audio.currentTime : 0;
+        var percent = duration > 0 ? Math.round((position / duration) * 100) : 0;
+        if (percent < 0) percent = 0;
+        if (percent > 100) percent = 100;
+        return {
+            track_title: TRACK_TITLE,
+            music_position: Math.round(position * 10) / 10,
+            music_duration: Math.round(duration * 10) / 10,
+            progress_percent: percent
+        };
+    }
+
+    function trackMusic(name) {
+        if (!window.AFM_ANALYTICS || typeof window.AFM_ANALYTICS.track !== "function") return;
+        window.AFM_ANALYTICS.track(name, musicParams());
+    }
+
+    function resetListen() {
+        writeListen({ thresholds: {}, completed: false, active: true });
+        lastProgress = 0;
+    }
+
+    function markSkippedThresholds(percent) {
+        var state = listenState();
+        [25, 50, 75].forEach(function (seuil) {
+            if (percent >= seuil) state.thresholds[seuil] = true;
+        });
+        writeListen(state);
+    }
+
+    function trackProgress() {
+        if (!audio || !isFinite(audio.duration) || audio.duration <= 0) return;
+        var percent = (audio.currentTime / audio.duration) * 100;
+        var state = listenState();
+        if (seeking) {
+            if (percent + 1 < lastProgress) {
+                lastProgress = percent;
+                return;
+            }
+            markSkippedThresholds(percent);
+            lastProgress = percent;
+            return;
+        }
+        [25, 50, 75].forEach(function (seuil) {
+            if (lastProgress < seuil && percent >= seuil && !state.thresholds[seuil]) {
+                state.thresholds[seuil] = true;
+                writeListen(state);
+                trackMusic("music_progress");
+            }
+        });
+        lastProgress = percent;
     }
 
     function persistNow() {
@@ -251,6 +333,7 @@
         ensureHost();
         if (!audio) return;
         if (audio.paused) {
+            userPlayIntent = true;
             audio.play()
                 .then(function () {
                     markStarted();
@@ -258,9 +341,11 @@
                     syncUI();
                 })
                 .catch(function () {
+                    userPlayIntent = false;
                     syncUI();
                 });
         } else {
+            userPauseIntent = true;
             audio.pause();
             persistNow();
             syncUI();
@@ -332,6 +417,12 @@
         if (!audio || audio._afmEvents) return;
         audio._afmEvents = true;
         audio.addEventListener("play", function () {
+            var state = listenState();
+            if (userPlayIntent) {
+                if (state.completed || audio.currentTime < 0.35) resetListen();
+                trackMusic("music_play");
+            }
+            userPlayIntent = false;
             markStarted();
             syncUI();
             schedulePersist();
@@ -339,18 +430,34 @@
         audio.addEventListener("pause", function () {
             if (softNavGuard) {
                 resumeAfterSoftNav = true;
+                userPauseIntent = false;
                 return;
             }
+            if (userPauseIntent && !audio.ended) {
+                trackMusic("music_pause");
+            }
+            userPauseIntent = false;
             syncUI();
             persistNow();
         });
         audio.addEventListener("ended", function () {
+            var state = listenState();
+            state.completed = true;
+            writeListen(state);
+            trackMusic("music_complete");
+            userPauseIntent = false;
             syncUI();
             persistNow();
         });
         audio.addEventListener("timeupdate", function () {
             if (!seeking) syncFullPlayerUI();
+            trackProgress();
             schedulePersist();
+        });
+        audio.addEventListener("seeked", function () {
+            if (!audio || !isFinite(audio.duration) || audio.duration <= 0) return;
+            markSkippedThresholds((audio.currentTime / audio.duration) * 100);
+            lastProgress = (audio.currentTime / audio.duration) * 100;
         });
         audio.addEventListener("loadedmetadata", syncFullPlayerUI);
         audio.addEventListener("durationchange", syncFullPlayerUI);

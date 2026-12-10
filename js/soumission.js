@@ -29,6 +29,45 @@
     var formError = document.getElementById("formError");
     var submitting = false;
     var turnstileWidgetId = null;
+    var currentStepId = "stepNeeds";
+    var stepLabels = {
+        stepNeeds: "Besoins",
+        stepProject: "Projet",
+        stepExpectations: "Attentes",
+        stepContact: "Contact"
+    };
+
+    /* Pièces jointes images — aucune limite de nombre ; 25 Mo au total (binaire). */
+    var ATTACH_MAX_BYTES = 25 * 1024 * 1024;
+    /* Resend ~40 Mo par courriel ; base64 ≈ ×4/3 → marge sécurité sous le plafond provider. */
+    var ATTACH_ENCODED_SAFE = 38 * 1024 * 1024;
+    var ATTACH_TYPES = {
+        "image/jpeg": true,
+        "image/png": true,
+        "image/webp": true
+    };
+    var ATTACH_EXT = {
+        jpg: "image/jpeg",
+        jpeg: "image/jpeg",
+        png: "image/png",
+        webp: "image/webp"
+    };
+    var attachments = [];
+    var attachSeq = 0;
+    var attachSessionId = (function () {
+        try {
+            if (window.crypto && typeof window.crypto.randomUUID === "function") {
+                return window.crypto.randomUUID();
+            }
+        } catch (e) {
+            /* fallback */
+        }
+        return "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, function (c) {
+            var r = (Math.random() * 16) | 0;
+            var v = c === "x" ? r : (r & 0x3) | 0x8;
+            return v.toString(16);
+        });
+    })();
 
     function getConfig() {
         return window.ARTISAN_SOUMISSION_CONFIG || {};
@@ -151,35 +190,293 @@
             .replace(/"/g, "&quot;");
     }
 
+    function formatMo(bytes) {
+        var mo = bytes / (1024 * 1024);
+        return (
+            mo.toLocaleString("fr-CA", {
+                minimumFractionDigits: 1,
+                maximumFractionDigits: 1
+            }) + " Mo"
+        );
+    }
+
+    function attachTotalBytes() {
+        var total = 0;
+        for (var i = 0; i < attachments.length; i++) {
+            total += attachments[i].size;
+        }
+        return total;
+    }
+
+    /* Taille estimée après encodage base64 (≈ 4/3) pour le transport JSON → Resend. */
+    function attachEncodedEstimate(bytes) {
+        return Math.ceil((bytes || 0) * 4 / 3);
+    }
+
+    function sniffImageType(file) {
+        var type = String(file.type || "").toLowerCase();
+        if (ATTACH_TYPES[type]) return type;
+        var name = String(file.name || "");
+        var dot = name.lastIndexOf(".");
+        if (dot < 0) return "";
+        var ext = name.slice(dot + 1).toLowerCase();
+        return ATTACH_EXT[ext] || "";
+    }
+
+    function setAttachError(message) {
+        var err = field("attachError");
+        if (err) err.textContent = message || "";
+        return !message;
+    }
+
+    function updateUploadNotice() {
+        var note = field("afmCollectUploadNote");
+        if (!note) return;
+        note.hidden = attachments.length === 0;
+    }
+
+    function updateAttachSummary() {
+        var summary = field("attachSummary");
+        var text = field("attachSummaryText");
+        updateUploadNotice();
+        if (!summary || !text) return;
+        var n = attachments.length;
+        var total = attachTotalBytes();
+        if (n === 0) {
+            text.textContent = "Aucune image jointe";
+            summary.hidden = true;
+            return;
+        }
+        text.textContent =
+            n +
+            (n > 1 ? " images" : " image") +
+            " · " +
+            formatMo(total);
+        summary.hidden = currentStepId === "stepNeeds";
+    }
+
+    function renderAttachments() {
+        var list = field("attachThumbs");
+        var meta = field("attachSizeMeta");
+        var total = attachTotalBytes();
+        if (meta) {
+            meta.textContent = formatMo(total) + " / 25 Mo";
+            if (total > ATTACH_MAX_BYTES) {
+                meta.classList.add("is-over");
+            } else {
+                meta.classList.remove("is-over");
+            }
+        }
+        if (!list) return;
+        list.innerHTML = "";
+        attachments.forEach(function (item) {
+            var li = document.createElement("li");
+            li.className = "attach-thumb";
+            li.setAttribute("data-attach-id", String(item.id));
+
+            var img = document.createElement("img");
+            img.src = item.url;
+            img.alt = item.name || "Image jointe";
+            img.loading = "lazy";
+            li.appendChild(img);
+
+            var info = document.createElement("div");
+            info.className = "attach-thumb__info";
+
+            var name = document.createElement("span");
+            name.className = "attach-thumb__name";
+            name.textContent = item.name || "image";
+            name.title = item.name || "image";
+            info.appendChild(name);
+
+            var size = document.createElement("span");
+            size.className = "attach-thumb__size";
+            size.textContent = formatMo(item.size || 0);
+            info.appendChild(size);
+
+            li.appendChild(info);
+
+            var btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "attach-thumb__remove";
+            btn.setAttribute("aria-label", "Retirer " + (item.name || "l’image"));
+            btn.textContent = "×";
+            btn.addEventListener("click", function () {
+                removeAttachment(item.id);
+            });
+            li.appendChild(btn);
+
+            list.appendChild(li);
+        });
+        updateAttachSummary();
+    }
+
+    function removeAttachment(id) {
+        var next = [];
+        for (var i = 0; i < attachments.length; i++) {
+            if (attachments[i].id === id) {
+                try {
+                    URL.revokeObjectURL(attachments[i].url);
+                } catch (e) {
+                    /* ignore */
+                }
+            } else {
+                next.push(attachments[i]);
+            }
+        }
+        attachments = next;
+        setAttachError("");
+        renderAttachments();
+    }
+
+    function clearAttachments() {
+        for (var i = 0; i < attachments.length; i++) {
+            try {
+                URL.revokeObjectURL(attachments[i].url);
+            } catch (e) {
+                /* ignore */
+            }
+        }
+        attachments = [];
+        renderAttachments();
+        setAttachError("");
+    }
+
+    function addAttachmentFiles(fileList) {
+        if (!fileList || !fileList.length) return;
+        var messages = [];
+        var pending = [];
+        var running = attachTotalBytes();
+
+        for (var i = 0; i < fileList.length; i++) {
+            var file = fileList[i];
+            var type = sniffImageType(file);
+            if (!type) {
+                messages.push(
+                    (file.name || "Fichier") + " : format non accepté (JPG, PNG ou WebP)."
+                );
+                continue;
+            }
+            if (running + file.size > ATTACH_MAX_BYTES) {
+                messages.push(
+                    "Impossible d’ajouter " +
+                        (file.name || "cette image") +
+                        " : le total dépasserait 25 Mo."
+                );
+                continue;
+            }
+            running += file.size;
+            pending.push({
+                id: ++attachSeq,
+                file: file,
+                name: file.name || "image-" + attachSeq,
+                type: type,
+                size: file.size,
+                url: URL.createObjectURL(file)
+            });
+        }
+
+        for (var j = 0; j < pending.length; j++) {
+            attachments.push(pending[j]);
+        }
+        renderAttachments();
+        setAttachError(messages.length ? messages.join(" ") : "");
+    }
+
+    function attachmentsOverLimit() {
+        var total = attachTotalBytes();
+        if (total > ATTACH_MAX_BYTES) return true;
+        if (attachEncodedEstimate(total) > ATTACH_ENCODED_SAFE) return true;
+        return false;
+    }
+
+    function attachmentsOverLimitMessage() {
+        var total = attachTotalBytes();
+        if (total > ATTACH_MAX_BYTES) {
+            return (
+                "Le poids total des images (" +
+                formatMo(total) +
+                ") dépasse la limite de 25 Mo. Retirez des images avant d’envoyer."
+            );
+        }
+        if (attachEncodedEstimate(total) > ATTACH_ENCODED_SAFE) {
+            return (
+                "Le volume encodé des images dépasse la capacité d’envoi. Retirez des images pour rester sous 25 Mo au total."
+            );
+        }
+        return "";
+    }
+
     function updateProgress(activeId) {
         var current = stepIndex[activeId] || 1;
+        var label = stepLabels[activeId] || "";
+        var list = field("soumissionProgress");
+        if (list) {
+            list.setAttribute(
+                "aria-label",
+                "Progression du formulaire — étape " +
+                    current +
+                    " sur 4 : " +
+                    label
+            );
+        }
         document.querySelectorAll(".soumission-progress__item").forEach(function (item) {
             var n = Number(item.getAttribute("data-step"));
-            item.classList.toggle("is-current", n === current);
-            item.classList.toggle("is-done", n < current);
+            var isCurrent = n === current;
+            var isDone = n < current;
+            item.classList.toggle("is-current", isCurrent);
+            item.classList.toggle("is-done", isDone);
+            if (isCurrent) {
+                item.setAttribute("aria-current", "step");
+            } else {
+                item.removeAttribute("aria-current");
+            }
         });
     }
 
     function showStep(id) {
+        currentStepId = id;
         steps.forEach(function (stepId) {
             var panel = field(stepId);
-            if (panel) panel.hidden = panel.id !== id;
+            if (!panel) return;
+            var show = panel.id === id;
+            panel.hidden = !show;
+            panel.classList.remove("is-entering");
+            if (show) {
+                /* reflow then enter for soft transition */
+                void panel.offsetWidth;
+                panel.classList.add("is-entering");
+            }
         });
         updateProgress(id);
+        updateAttachSummary();
         if (id === "stepContact") buildReview();
         var panel = field(id);
+        var progress = field("soumissionProgress");
+        if (progress && typeof progress.scrollIntoView === "function") {
+            try {
+                progress.scrollIntoView({ block: "start", behavior: "smooth" });
+            } catch (e) {
+                progress.scrollIntoView(true);
+            }
+        }
         if (panel) {
             var heading = panel.querySelector("h1, h2");
             if (heading) {
                 heading.setAttribute("tabindex", "-1");
-                try {
-                    heading.focus();
-                } catch (e) {
-                    /* ignore */
-                }
+                window.setTimeout(function () {
+                    try {
+                        heading.focus({ preventScroll: true });
+                    } catch (e2) {
+                        try {
+                            heading.focus();
+                        } catch (e3) {
+                            /* ignore */
+                        }
+                    }
+                }, 80);
             }
         }
-        window.scrollTo(0, 0);
     }
 
     function selectedCategories() {
@@ -301,7 +598,7 @@
         var timeline = value("timelineType");
 
         var html = "";
-        html += card("Vos besoins", "<p>" + escapeHtml(value("needDescription")) + "</p>");
+        html += card("Vos besoins", "<p>" + escapeHtml(composedNeed()).replace(/\n/g, "<br>") + "</p>");
 
         if (selections.length) {
             html +=
@@ -344,6 +641,34 @@
                 );
         }
 
+        if (attachments.length) {
+            var thumbs =
+                '<ul class="review-attach-thumbs">' +
+                attachments
+                    .map(function (item) {
+                        return (
+                            "<li><img src=\"" +
+                            escapeHtml(item.url) +
+                            "\" alt=\"" +
+                            escapeHtml(item.name || "Image") +
+                            "\"></li>"
+                        );
+                    })
+                    .join("") +
+                "</ul>";
+            html += card(
+                "Images jointes",
+                "<p>" +
+                    attachments.length +
+                    " image" +
+                    (attachments.length > 1 ? "s" : "") +
+                    " — " +
+                    formatMo(attachTotalBytes()) +
+                    " / 25 Mo</p>" +
+                    thumbs
+            );
+        }
+
         stack.innerHTML = html;
     }
 
@@ -370,7 +695,33 @@
     /* Collecte structurée pour un futur envoi (conservée en mémoire page uniquement). */
     function collectPayload() {
         return {
-            needDescription: value("needDescription"),
+            needDescription: composedNeed(),
+            catalogueServices: catalogueItems.map(function (item) {
+                return {
+                    id: item.id,
+                    title: item.title,
+                    codeProduit: item.codeProduit || "",
+                    identifiantTechnique: item.identifiantTechnique || item.id
+                };
+            }),
+            serviceIds: catalogueItems
+                .map(function (item) {
+                    return String(item.id || "").trim();
+                })
+                .filter(Boolean),
+            productCodes: catalogueItems
+                .map(function (item) {
+                    return String(item.codeProduit || "").trim();
+                })
+                .filter(Boolean),
+            technicalIds: catalogueItems
+                .map(function (item) {
+                    return String(item.identifiantTechnique || item.id || "").trim();
+                })
+                .filter(Boolean),
+            categorie: catalogueCategorie(),
+            demandeOriginale: catalogueDemandeOriginale(),
+            needPrecision: catalogueItems.length ? value("needPrecision") : "",
             selections: gatherSelections(),
             featuresDescription: value("featuresDescription"),
             timelineType: value("timelineType"),
@@ -380,7 +731,9 @@
             clientCompany: value("clientCompany"),
             clientPhone: formatPhoneDisplay(value("clientPhone")),
             clientPoste: value("clientPoste"),
-            clientSignal: value("clientSignal")
+            clientSignal: value("clientSignal"),
+            attachmentCount: attachments.length,
+            attachmentTotalBytes: attachTotalBytes()
         };
     }
 
@@ -398,6 +751,234 @@
 
     bindCounter("needDescription", 5000);
     bindCounter("featuresDescription", 5000);
+
+    var catalogueItems = [];
+
+    function uniqueCatalogueItems(items) {
+        var seen = {};
+        var out = [];
+        (items || []).forEach(function (item) {
+            if (!item) return;
+            var id = String(item.id || "").trim();
+            var title = String(item.title || "").trim();
+            var key = id || title;
+            if (!key || seen[key]) return;
+            seen[key] = true;
+            out.push({
+                id: id,
+                title: title || id,
+                codeProduit: String(item.codeProduit || ""),
+                identifiantTechnique: String(item.identifiantTechnique || id)
+            });
+        });
+        return out;
+    }
+
+    function readCartItems() {
+        try {
+            var raw = localStorage.getItem("afm.catalogueCart");
+            var parsed = raw ? JSON.parse(raw) : [];
+            if (Array.isArray(parsed) && parsed.length) {
+                return parsed
+                    .filter(function (item) {
+                        return item && (item.id || item.title);
+                    })
+                    .map(function (item) {
+                        return {
+                            id: String(item.id || ""),
+                            title: String(item.title || item.id || ""),
+                            codeProduit: String(item.codeProduit || ""),
+                            identifiantTechnique: String(item.identifiantTechnique || item.id || "")
+                        };
+                    });
+            }
+        } catch (storageErr) {}
+        return [];
+    }
+
+    function withoutOfferPlaceholder(items) {
+        return (items || []).filter(function (item) {
+            return item && item.id !== "offre-adaptation-mobile";
+        });
+    }
+
+    function readCatalogueItems() {
+        var params = new URLSearchParams(window.location.search);
+        var fromOffer =
+            params.get("from") === "offre" ||
+            params.get("orientation") === "adaptation-mobile";
+        if (fromOffer) {
+            return uniqueCatalogueItems(withoutOfferPlaceholder(readCartItems()));
+        }
+        var fromCatalogue =
+            params.get("from") === "catalogue" ||
+            params.has("services") ||
+            params.has("serviceNames") ||
+            params.has("service") ||
+            params.has("serviceName");
+        if (!fromCatalogue) return [];
+        var items = [];
+        var idsParam = params.get("services") || "";
+        var namesParam = params.get("serviceNames") || "";
+        if (idsParam) {
+            var ids = idsParam.split(",").map(function (s) {
+                return s.trim();
+            }).filter(Boolean);
+            var names = namesParam ? namesParam.split("||") : [];
+            var codes = (params.get("productCodes") || "").split(",");
+            var technical = (params.get("technicalIds") || "").split(",");
+            items = ids.map(function (id, i) {
+                return {
+                    id: id,
+                    title: String(names[i] || "").trim() || id,
+                    codeProduit: String(codes[i] || "").trim(),
+                    identifiantTechnique: String(technical[i] || id).trim()
+                };
+            });
+            items = withoutOfferPlaceholder(items);
+        }
+        if (!items.length) {
+            items = readCartItems();
+        }
+        if (!items.length) {
+            var name = params.get("serviceName") || "";
+            var id = params.get("service") || "";
+            if (name || id) {
+                items = [{ id: id || "", title: name || id || "" }];
+            }
+        }
+        return uniqueCatalogueItems(items);
+    }
+
+    function composedNeed() {
+        if (!catalogueItems.length) return value("needDescription");
+        var lines = [];
+        lines.push(
+            catalogueItems.length === 1
+                ? "Intervention demandée via le catalogue :"
+                : "Interventions demandées via le catalogue (" + catalogueItems.length + ") :"
+        );
+        var seen = {};
+        catalogueItems.forEach(function (item) {
+            var key = item.id || item.title;
+            if (!key || seen[key]) return;
+            seen[key] = true;
+            var line = "- " + (item.title || item.id);
+            if (item.id) line += " (réf. " + item.id + ")";
+            if (item.codeProduit) line += " [code " + item.codeProduit + "]";
+            if (item.identifiantTechnique) line += " [id " + item.identifiantTechnique + "]";
+            lines.push(line);
+        });
+        var extra = value("needPrecision");
+        if (extra) {
+            lines.push("");
+            lines.push(extra);
+        }
+        return lines.join("\n");
+    }
+
+    function catalogueCategorie() {
+        try {
+            var params = new URLSearchParams(window.location.search);
+            if (params.get("from") === "autre" || params.get("categorie") === "autre") return "autre";
+        } catch (e) {}
+        return catalogueItems.length ? "catalogue" : "";
+    }
+
+    function catalogueDemandeOriginale() {
+        try {
+            if (catalogueCategorie() === "autre") {
+                return String(sessionStorage.getItem("afm.demandeAutre") || value("needDescription") || "");
+            }
+        } catch (e) {}
+        return "";
+    }
+
+    function applyAutreArrival() {
+        var params = new URLSearchParams(window.location.search);
+        if (params.get("from") !== "autre" && params.get("categorie") !== "autre") return;
+        var area = field("needDescription");
+        if (!area) return;
+        var original = "";
+        try { original = sessionStorage.getItem("afm.demandeAutre") || ""; } catch (e) {}
+        if (original && !String(area.value || "").trim()) area.value = original;
+    }
+
+    function applyCatalogueArrival() {
+        applyAutreArrival();
+        catalogueItems = readCatalogueItems();
+        var title = field("needsTitle");
+        var catalogueBox = field("catalogueNeeds");
+        var list = field("catalogueNeedsList");
+        var refs = field("catalogueRefs");
+        var direct = field("needDirectField");
+        var area = field("needDescription");
+        var lead = document.querySelector("#stepNeeds .soumission-lead");
+        if (!catalogueItems.length) {
+            if (catalogueBox) catalogueBox.hidden = true;
+            if (direct) direct.hidden = false;
+            if (area) area.required = true;
+            if (title) title.textContent = "Parlez-moi de votre projet";
+            return;
+        }
+        if (title) {
+            title.textContent =
+                catalogueItems.length === 1
+                    ? "Vous avez sélectionné 1 intervention"
+                    : "Vous avez sélectionné " + catalogueItems.length + " interventions";
+        }
+        if (lead) {
+            lead.hidden = true;
+        }
+        if (list) {
+            list.textContent = "";
+            catalogueItems.forEach(function (item) {
+                var li = document.createElement("li");
+                li.textContent = item.title || item.id;
+                if (item.id) li.setAttribute("data-ref", item.id);
+                list.appendChild(li);
+            });
+        }
+        if (refs) {
+            refs.value = catalogueItems
+                .map(function (item) {
+                    return item.id;
+                })
+                .filter(Boolean)
+                .join(",");
+        }
+        if (catalogueBox) catalogueBox.hidden = false;
+        if (direct) direct.hidden = true;
+        if (area) {
+            area.required = false;
+            if (!(new URLSearchParams(window.location.search).has("offre") && String(area.value || "").trim())) {
+                area.value = "";
+            }
+        }
+    }
+
+    function applyOffreArrival() {
+        var params = new URLSearchParams(window.location.search);
+        var offre = params.get("offre");
+        var fromOffer =
+            params.get("from") === "offre" ||
+            params.get("orientation") === "adaptation-mobile";
+        if (!offre && !fromOffer) return;
+        var note = offre || "Je souhaite une évaluation pour l’adaptation mobile de mon site.";
+        var precision = field("needPrecision");
+        if (precision && !String(precision.value || "").trim() && catalogueItems.length) {
+            precision.value = note;
+        }
+        var description = field("needDescription");
+        if (description && !catalogueItems.length && !String(description.value || "").trim()) {
+            description.value = note;
+        }
+    }
+
+    applyCatalogueArrival();
+    applyOffreArrival();
+    bindCounter("needPrecision", 5000);
+
     clearErrorOnInput("needDescription");
     clearErrorOnInput("featuresDescription");
     clearErrorOnInput("clientName");
@@ -455,9 +1036,14 @@
     }
 
     on("toStep2", "click", function () {
+        if (catalogueItems.length) {
+            setError("needDescription", "");
+            showStep("stepProject");
+            return;
+        }
         var text = value("needDescription");
         if (!text) {
-            setError("needDescription", "Écrivez quelques mots sur votre besoin, puis cliquez sur Suivant.");
+            setError("needDescription", "Décrivez votre projet, puis continuez vers Projet.");
             var area = field("needDescription");
             if (area) {
                 area.focus();
@@ -613,31 +1199,84 @@
         document.head.appendChild(script);
     }
 
-    function sendViaWorker(data) {
-        var cfg = getConfig();
-        var payload = {
-            needDescription: data.needDescription,
-            selections: data.selections,
-            featuresDescription: data.featuresDescription,
-            timelineType: data.timelineType,
-            budgetType: data.budgetType,
-            clientName: data.clientName,
-            clientEmail: data.clientEmail,
-            clientCompany: data.clientCompany,
-            clientPhone: data.clientPhone,
-            clientPoste: data.clientPoste,
-            clientSignal: data.clientSignal,
-            turnstileToken: getTurnstileToken(),
-            website: value("website")
-        };
-
-        return fetch(cfg.workerUrl.replace(/\/$/, "") + "/", {
+    /* Upload binaire en flux vers R2 (Worker Free) — pas de base64 dans le JSON d’envoi. */
+    function uploadOneAttachment(item, workerBase) {
+        return fetch(workerBase + "/upload", {
             method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(payload)
+            headers: {
+                "Content-Type": item.type,
+                "X-AFM-Filename": encodeURIComponent(item.name || "image"),
+                "X-AFM-Size": String(item.size),
+                "X-AFM-Session": attachSessionId
+            },
+            body: item.file
         }).then(function (res) {
             return res.json().then(function (json) {
-                return { status: res.status, json: json || {} };
+                if (!res.ok || !json || json.ok !== true || !json.key) {
+                    var msg =
+                        (json && (json.error || json.message)) ||
+                        "Échec du téléversement d’une image.";
+                    throw new Error(msg);
+                }
+                return {
+                    key: json.key,
+                    filename: json.filename || item.name,
+                    contentType: json.contentType || item.type,
+                    size: typeof json.size === "number" ? json.size : item.size
+                };
+            });
+        });
+    }
+
+    function uploadAllAttachments(workerBase) {
+        var chain = Promise.resolve([]);
+        attachments.forEach(function (item) {
+            chain = chain.then(function (acc) {
+                return uploadOneAttachment(item, workerBase).then(function (ref) {
+                    acc.push(ref);
+                    return acc;
+                });
+            });
+        });
+        return chain;
+    }
+
+    function sendViaWorker(data) {
+        var cfg = getConfig();
+        var base = cfg.workerUrl.replace(/\/$/, "");
+        return uploadAllAttachments(base).then(function (files) {
+            var payload = {
+                needDescription: data.needDescription,
+                serviceIds: data.serviceIds || [],
+                productCodes: data.productCodes || [],
+                technicalIds: data.technicalIds || [],
+                categorie: data.categorie || "",
+                demandeOriginale: data.demandeOriginale || "",
+                catalogueServices: data.catalogueServices || [],
+                selections: data.selections,
+                featuresDescription: data.featuresDescription,
+                timelineType: data.timelineType,
+                budgetType: data.budgetType,
+                clientName: data.clientName,
+                clientEmail: data.clientEmail,
+                clientCompany: data.clientCompany,
+                clientPhone: data.clientPhone,
+                clientPoste: data.clientPoste,
+                clientSignal: data.clientSignal,
+                attachments: files,
+                attachSession: attachSessionId,
+                turnstileToken: getTurnstileToken(),
+                website: value("website")
+            };
+
+            return fetch(base + "/", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(payload)
+            }).then(function (res) {
+                return res.json().then(function (json) {
+                    return { status: res.status, json: json || {} };
+                });
             });
         });
     }
@@ -804,6 +1443,13 @@
         }
         if (formError) formError.textContent = "";
 
+        if (attachmentsOverLimit()) {
+            var overMsg = attachmentsOverLimitMessage();
+            setAttachError(overMsg);
+            if (err) err.textContent = overMsg;
+            return;
+        }
+
         if (!isSendConfigured()) {
             if (err) {
                 err.textContent =
@@ -826,7 +1472,9 @@
         var leadTracked = false;
         if (btn) {
             btn.disabled = true;
-            btn.textContent = "Envoi en cours…";
+            btn.textContent = attachments.length
+                ? "Téléversement des images…"
+                : "Envoi en cours…";
         }
 
         sendRequest(data)
@@ -849,6 +1497,7 @@
                             }
                         }
                     }
+                    clearAttachments();
                     resetTurnstile();
                     return;
                 }
@@ -859,27 +1508,159 @@
                 }
                 resetTurnstile();
             })
-            .catch(function () {
+            .catch(function (e) {
                 if (err) {
                     err.textContent =
+                        (e && e.message) ||
                         "Impossible de joindre le serveur d’envoi. Vérifiez votre connexion, puis réessayez. Vos renseignements sont conservés.";
                 }
+                setAttachError((e && e.message) || "");
                 resetTurnstile();
             })
             .then(function () {
                 submitting = false;
                 if (btn) {
                     btn.disabled = false;
-                    btn.textContent = "Envoyer ma demande";
+                    btn.textContent = "Envoyer ma demande d’évaluation";
                 }
             });
     });
+
+    on("attachInput", "change", function (ev) {
+        var input = ev.target;
+        addAttachmentFiles(input && input.files);
+        if (input) input.value = "";
+    });
+
+    (function bindAttachSummary() {
+        var summary = field("attachSummary");
+        if (!summary) return;
+        summary.addEventListener("click", function () {
+            showStep("stepNeeds");
+            window.setTimeout(function () {
+                var panel = field("attachPanel");
+                if (panel && typeof panel.scrollIntoView === "function") {
+                    panel.scrollIntoView({ block: "center", behavior: "smooth" });
+                }
+                var hit = document.querySelector(".attach-drop__hit");
+                if (hit) {
+                    try {
+                        hit.focus();
+                    } catch (e) {
+                        /* ignore */
+                    }
+                }
+            }, 120);
+        });
+    })();
+
+    (function bindAttachDrop() {
+        var drop = field("attachDrop");
+        if (!drop) return;
+        ["dragenter", "dragover"].forEach(function (type) {
+            drop.addEventListener(type, function (ev) {
+                ev.preventDefault();
+                ev.stopPropagation();
+                drop.classList.add("is-dragover");
+            });
+        });
+        ["dragleave", "drop"].forEach(function (type) {
+            drop.addEventListener(type, function (ev) {
+                ev.preventDefault();
+                ev.stopPropagation();
+                drop.classList.remove("is-dragover");
+            });
+        });
+        drop.addEventListener("drop", function (ev) {
+            var dt = ev.dataTransfer;
+            if (dt && dt.files && dt.files.length) {
+                addAttachmentFiles(dt.files);
+            }
+        });
+    })();
+
+    (function initBillingDisclosure() {
+        var details = field("conditions-facturation");
+        if (!details || details.tagName !== "DETAILS") return;
+        details.open = false;
+    })();
+
+    (function trackBillingDisclosureOpen() {
+        var details = field("conditions-facturation");
+        if (!details || details.tagName !== "DETAILS") return;
+        var summary = details.querySelector("summary");
+        var userToggle = false;
+
+        function markUserToggle() {
+            userToggle = true;
+        }
+
+        function pageUrlWithoutCatalogue() {
+            try {
+                return location.origin + location.pathname;
+            } catch (e) {
+                return "/soumission/";
+            }
+        }
+
+        function referrerWithoutCatalogue() {
+            try {
+                if (!document.referrer) return "";
+                var ref = new URL(document.referrer);
+                return ref.origin + ref.pathname;
+            } catch (e) {
+                return "";
+            }
+        }
+
+        function trackOpen() {
+            if (!statsConsentAccepted()) return;
+            if (window.__AFM_GA_DISABLED) return;
+            if (typeof window.gtag !== "function") return;
+            try {
+                window.gtag("event", "conditions_facturation_ouvertes", {
+                    page_location: pageUrlWithoutCatalogue(),
+                    page_path: location.pathname,
+                    page_referrer: referrerWithoutCatalogue()
+                });
+            } catch (e) {
+                /* le formulaire reste indépendant d’Analytics */
+            }
+        }
+
+        if (summary) {
+            summary.addEventListener("click", markUserToggle);
+            summary.addEventListener("keydown", function (event) {
+                if (event.key === "Enter" || event.key === " " || event.key === "Spacebar") {
+                    markUserToggle();
+                }
+            });
+        }
+
+        details.addEventListener("toggle", function () {
+            var voluntary = userToggle;
+            userToggle = false;
+            if (!voluntary || !details.open) return;
+            trackOpen();
+        });
+    })();
+
+    renderAttachments();
+    updateAttachSummary();
+
+    if (window.AFM_CLEANUPS) {
+        window.AFM_CLEANUPS.push(function () {
+            clearAttachments();
+        });
+    }
 
     loadTurnstile();
 
     /* Exposé pour tests / futur branchement d’envoi */
     window.ArtisanSoumission = {
         collectPayload: collectPayload,
+        composedNeed: composedNeed,
+        catalogueItems: function () { return catalogueItems.slice(); },
         gatherSelections: gatherSelections,
         isSendConfigured: isSendConfigured
     };

@@ -24,9 +24,9 @@
     <meta name="twitter:image" content="https://artisanfm.ca/assets/brand/og-artisan-fm.png?v=og-frame-1">
     <link rel="icon" href="../assets/brand/favicon.png?v=logo-hex-1" type="image/png">
     <link rel="apple-touch-icon" href="../assets/brand/apple-touch-icon.png?v=logo-hex-1">
-    <link rel="stylesheet" href="../css/theme-lumineux.css?v=hamburger-1">
+    <link rel="stylesheet" href="../css/theme-lumineux.css?v=header-line-1">
     <link rel="stylesheet" href="../css/afm-audio-nav.css?v=tap-1">
-    <link rel="stylesheet" href="../css/soumission.css?v=tarif-2026-1">
+    <link rel="stylesheet" href="../css/soumission.css?v=besoins-4">
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -50,8 +50,8 @@
         <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><span class="nav-toggle__bars" aria-hidden="true"><span></span><span></span><span></span></span></button>
         <nav class="site-nav" id="site-nav" data-root="../" data-active="projet" aria-label="Navigation principale">
             <a href="/">L'Atelier</a>
-            <a href="/realisations/">Réalisations</a>
             <a href="/services/">Services</a>
+            <a href="/realisations/">Réalisations</a>
             <a href="/soumission/" aria-current="page">Évaluation</a>
             <a href="/a-propos/">À propos</a>
             <a href="/contact/">Contact</a>
@@ -61,41 +61,81 @@
     <main id="contenu" class="soumission">
         <!-- Futur : après envoi confirmé — papier → avion → décollage → disparition. Non programmé. Échec : conserver les données. -->
 
-        <header class="soumission-head">
+        <header class="soumission-head soumission-head--compact">
             <h1 class="soumission-page-title">Donnons vie à votre projet numérique.</h1>
-            <p class="soumission-page-lead">Vous avez une idée à concrétiser ou des outils numériques à améliorer&nbsp;? Consultez nos tarifs horaires transparents, décrivez vos besoins et nous explorerons ensemble la meilleure façon de construire votre solution — à distance partout au Québec.</p>
+            <p class="soumission-tarif-inline">Tarif : <strong>95 $ CA / heure</strong></p>
+            <p class="soumission-page-lead">Vous avez une idée à concrétiser ou des outils numériques à améliorer&nbsp;?</p>
         </header>
-
-        <section class="tarif-card" id="tarification" aria-labelledby="tarifTitle">
-            <h2 id="tarifTitle" class="tarif-card__title">Tarification horaire</h2>
-            <p class="tarif-card__text"><strong>Tarif unique&nbsp;: 95&nbsp;$&nbsp;CA/heure pour tous les services.</strong></p>
-            <p class="tarif-card__text">Les travaux sont facturés selon le temps réellement consacré (taxes applicables en sus, le cas échéant).</p>
-            <p class="tarif-card__note">Une estimation du temps nécessaire et du coût prévisible est fournie après l’analyse de votre demande. Cette estimation ne constitue pas un prix fixe garanti.</p>
-        </section>
-
-        <ol class="soumission-progress" aria-label="Progression du formulaire">
-            <li class="soumission-progress__item is-current" data-step="1"><span class="soumission-progress__num">1</span><span class="soumission-progress__label">Besoins</span></li>
-            <li class="soumission-progress__item" data-step="2"><span class="soumission-progress__num">2</span><span class="soumission-progress__label">Projet</span></li>
-            <li class="soumission-progress__item" data-step="3"><span class="soumission-progress__num">3</span><span class="soumission-progress__label">Attentes</span></li>
-            <li class="soumission-progress__item" data-step="4"><span class="soumission-progress__num">4</span><span class="soumission-progress__label">Contact</span></li>
+<ol class="soumission-progress" id="soumissionProgress" aria-label="Progression du formulaire — étape 1 sur 4 : Besoins">
+            <li class="soumission-progress__item is-current" data-step="1"><span class="soumission-progress__num"><span class="soumission-progress__digit">1</span><span class="soumission-progress__check" aria-hidden="true">✓</span></span><span class="soumission-progress__label">Besoins</span></li>
+            <li class="soumission-progress__item" data-step="2"><span class="soumission-progress__num"><span class="soumission-progress__digit">2</span><span class="soumission-progress__check" aria-hidden="true">✓</span></span><span class="soumission-progress__label">Projet</span></li>
+            <li class="soumission-progress__item" data-step="3"><span class="soumission-progress__num"><span class="soumission-progress__digit">3</span><span class="soumission-progress__check" aria-hidden="true">✓</span></span><span class="soumission-progress__label">Attentes</span></li>
+            <li class="soumission-progress__item" data-step="4"><span class="soumission-progress__num"><span class="soumission-progress__digit">4</span><span class="soumission-progress__check" aria-hidden="true">✓</span></span><span class="soumission-progress__label">Contact</span></li>
         </ol>
 
-        <form id="soumissionForm" class="soumission-form" novalidate>
-            <!-- Étape 1 — Vos besoins -->
+        <div class="soumission-layout">
+            <div class="soumission-main">
+                <button type="button" class="attach-summary" id="attachSummary" hidden aria-live="polite">
+                    <span class="attach-summary__icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" width="18" height="18" focusable="false"><path fill="currentColor" d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
+                    </span>
+                    <span class="attach-summary__text" id="attachSummaryText">Aucune image jointe</span>
+                    <span class="attach-summary__action">Modifier</span>
+                </button>
+<form id="soumissionForm" class="soumission-form" novalidate>
+<!-- Étape 1 — Vos besoins -->
             <section class="form-panel" id="stepNeeds" aria-labelledby="needsTitle">
                 <h2 id="needsTitle" class="soumission-title">Parlons de vos besoins</h2>
-                <p class="soumission-lead">Expliquez votre idée ou votre besoin avec vos propres mots — simplement, comme vous le diriez à quelqu’un.</p>
+                <p class="soumission-lead" hidden>Expliquez votre idée ou votre besoin avec vos propres mots — simplement, comme vous le diriez à quelqu’un.</p>
 
-                <div class="field">
+                <aside class="afm-collect-notice" role="note" aria-labelledby="afmCollectTitle">
+                    <p id="afmCollectTitle" class="afm-collect-notice__title">Information sur la collecte</p>
+                    <p class="afm-collect-notice__text">Je recueille vos coordonnées, votre description et les images que vous choisissez de joindre au moyen de ce formulaire pour évaluer votre projet et vous répondre. Des données de connexion servent à protéger le formulaire. Mes fournisseurs de sécurité, de stockage et de messagerie peuvent traiter ces renseignements, y compris à l’extérieur du Québec. Vous pouvez demander accès ou rectification et retirer votre consentement à l’utilisation ou à la communication en m’écrivant à <a href="mailto:contact@artisanfm.ca">contact@artisanfm.ca</a>. <button type="button" class="afm-collect-notice__link" data-afm-privacy-open>Consultez ma politique de confidentialité</button>.</p>
+                </aside>
+
+
+                <div id="catalogueNeeds" hidden>
+                    <ul id="catalogueNeedsList" class="catalogue-needs__list"></ul>
+                    <input type="hidden" id="catalogueRefs" name="catalogueRefs" value="">
+                    <div class="field">
+                        <label for="needPrecision">Que devrais-je savoir de plus&nbsp;? <span class="optional">(facultatif)</span></label>
+                        <textarea id="needPrecision" name="needPrecision" maxlength="5000" rows="4" aria-describedby="needPrecisionHint"></textarea>
+                        <p class="field-hint" id="needPrecisionHint">Par exemple, à quel moment le problème se produit-il&nbsp;?</p>
+                        <p class="counter" id="needPrecisionCounter">0 / 5000</p>
+                    </div>
+                </div>
+
+                <div class="field" id="needDirectField">
                     <label for="needDescription">Votre besoin <span class="req" aria-hidden="true">*</span></label>
                     <textarea id="needDescription" name="needDescription" maxlength="5000" rows="8" placeholder="Exemple : Je voudrais un outil pour suivre mes commandes, ou un site pour présenter mon entreprise…" required></textarea>
                     <p class="counter" id="needDescriptionCounter">0 / 5000</p>
                     <p class="field-error" id="needDescriptionError" role="alert"></p>
                 </div>
 
-                <div class="form-actions">
+                <section class="attach-panel attach-panel--inline" id="attachPanel" aria-labelledby="attachTitle">
+                <div class="attach-panel__head">
+                    <h2 id="attachTitle" class="attach-panel__title">Images jointes (facultatives)</h2>
+                    <p class="attach-panel__meta" id="attachSizeMeta" aria-live="polite">0,0 Mo / 25 Mo</p>
+                </div>
+                <p class="attach-panel__hint">Formats acceptés : JPG, PNG ou WebP.</p>
+                <p class="attach-panel__warn" role="note">Avant de joindre une image, masquez les mots de passe et les renseignements personnels, médicaux ou bancaires.</p>
+                <p class="attach-panel__alt">Si votre projet l’exige, nous pouvons convenir d’un autre moyen de transmission.</p>
+                <div class="attach-drop" id="attachDrop">
+                    <label class="attach-drop__hit" for="attachInput">
+                        <span class="attach-drop__icon" aria-hidden="true">
+                            <svg viewBox="0 0 48 48" width="28" height="28" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M24 32V14M24 14l-6 6M24 14l6 6"/><rect x="10" y="34" width="28" height="6" rx="2" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+                        </span>
+                        <span class="attach-drop__text"><strong>Ajouter des images</strong> <span class="attach-drop__sub">ou déposez-les ici</span></span>
+                        <input type="file" id="attachInput" name="attachInput" class="visually-hidden" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" multiple>
+                    </label>
+                </div>
+                <ul class="attach-thumbs" id="attachThumbs" aria-label="Miniatures des images jointes"></ul>
+                <p class="field-error" id="attachError" role="alert"></p>
+            </section>
+
+<div class="form-actions">
                     <span class="form-actions__spacer"></span>
-                    <button class="btn btn-primary" type="button" id="toStep2">Suivant</button>
+                    <button class="btn btn-primary" type="button" id="toStep2">Continuer vers Projet</button>
                 </div>
             </section>
 
@@ -116,7 +156,7 @@
                                 </span>
                                 <span class="choice-card__body">
                                     <span class="choice-card__title">Ordinateur</span>
-                                    <span class="choice-card__desc">Logiciel ou application pour PC ou Mac.</span>
+                                    <span class="choice-card__desc">Logiciel ou application pour Windows, macOS ou Linux.</span>
                                 </span>
                                 <span class="choice-card__check" aria-hidden="true"></span>
                             </label>
@@ -133,19 +173,24 @@
                                         <span class="choice-card__title">macOS (Mac)</span>
                                         <span class="choice-card__check" aria-hidden="true"></span>
                                     </label>
+                                    <label class="choice-card choice-card--sub">
+                                        <input type="checkbox" name="sub-ordinateur" value="linux" data-label="Linux">
+                                        <span class="choice-card__title">Linux</span>
+                                        <span class="choice-card__check" aria-hidden="true"></span>
+                                    </label>
                                 </div>
                             </div>
                         </div>
 
                         <div class="category-block" data-category="cellulaire">
                             <label class="choice-card choice-card--category">
-                                <input type="checkbox" name="categories" value="cellulaire" data-label="Cellulaire" data-has-subs="true">
+                                <input type="checkbox" name="categories" value="cellulaire" data-label="Mobile" data-has-subs="true">
                                 <span class="choice-card__icon" aria-hidden="true">
                                     <svg viewBox="0 0 48 48" focusable="false"><rect x="15" y="6" width="18" height="36" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M21 10h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="24" cy="36" r="1.8" fill="currentColor"/></svg>
                                 </span>
                                 <span class="choice-card__body">
-                                    <span class="choice-card__title">Cellulaire</span>
-                                    <span class="choice-card__desc">Application pour téléphone.</span>
+                                    <span class="choice-card__title">Mobile</span>
+                                    <span class="choice-card__desc">Application mobile.</span>
                                 </span>
                                 <span class="choice-card__check" aria-hidden="true"></span>
                             </label>
@@ -384,17 +429,12 @@
                                 </span>
                             </label>
                         </div>
-                        <p class="field-hint">À titre purement illustratif&nbsp;: à 95&nbsp;$&nbsp;CA/h, 5&nbsp;heures représentent 475&nbsp;$, 10&nbsp;heures représentent 950&nbsp;$ et 20&nbsp;heures représentent 1&nbsp;900&nbsp;$ (avant taxes applicables). Ces exemples servent uniquement à illustrer le calcul horaire et ne représentent ni une durée garantie ni un prix fixe.</p>
                         <p class="field-error" id="budgetTypeError" role="alert"></p>
                     </div>
                 </div>
 
                 <!-- Emplacement réservé : futurs prix de départ indicatifs. Aucun tarif officiel publié pour le moment. -->
                 <div class="price-slot" aria-hidden="true" data-slot="prix-depart-indicatifs" hidden></div>
-
-                <aside class="support-note">
-                    <p>Après la livraison, je peux aussi vous accompagner pour la maintenance, le soutien technique ou de petits ajustements — selon vos besoins.</p>
-                </aside>
 
                 <div class="form-actions">
                     <button class="btn btn-ghost" type="button" id="backToStep2">Précédent</button>
@@ -472,36 +512,97 @@
                     <span class="submit-success__text" id="submitSuccessText"></span>
                 </p>
 
+                <aside class="afm-collect-notice afm-collect-notice--contact" role="note" aria-labelledby="afmCollectTitleContact">
+                    <p id="afmCollectTitleContact" class="afm-collect-notice__title">Information sur la collecte</p>
+                    <p class="afm-collect-notice__text">Je recueille vos coordonnées, votre description et les images que vous choisissez de joindre au moyen de ce formulaire pour évaluer votre projet et vous répondre. Des données de connexion servent à protéger le formulaire. Mes fournisseurs de sécurité, de stockage et de messagerie peuvent traiter ces renseignements, y compris à l’extérieur du Québec. Vous pouvez demander accès ou rectification et retirer votre consentement à l’utilisation ou à la communication en m’écrivant à <a href="mailto:contact@artisanfm.ca">contact@artisanfm.ca</a>. <button type="button" class="afm-collect-notice__link" data-afm-privacy-open>Consultez ma politique de confidentialité</button>.</p>
+                    <p class="afm-collect-notice__upload" id="afmCollectUploadNote" hidden>Vos images seront téléversées lorsque vous cliquerez sur “Envoyer ma demande d’évaluation”.</p>
+                </aside>
+
                 <div class="form-actions">
                     <button class="btn btn-ghost" type="button" id="backToStep3">Précédent</button>
-                    <button class="btn btn-primary" type="button" id="submitBtn">Envoyer ma demande</button>
+                    <button class="btn btn-primary" type="button" id="submitBtn">Envoyer ma demande d’évaluation</button>
                 </div>
+
+                <aside class="afm-secure-note" aria-labelledby="afmSecureTitle">
+                    <span class="afm-secure-note__shield" aria-hidden="true">
+                        <svg viewBox="0 0 48 48" width="36" height="36" focusable="false">
+                            <path fill="#002D58" d="M24 4c-7.2 4.2-12.8 4.8-16 5v14.2c0 10.4 7.1 18.8 16 21.8 8.9-3 16-11.4 16-21.8V9c-3.2-.2-8.8-.8-16-5z"/>
+                            <path fill="#00ADEF" d="M24 10.2c-5.1 2.9-9 3.4-11.4 3.6v9.4c0 7.1 4.7 13.1 11.4 15.5 6.7-2.4 11.4-8.4 11.4-15.5v-9.4c-2.4-.2-6.3-.7-11.4-3.6z"/>
+                            <path fill="#fff" d="M21.2 28.6l-4.1-4.1 1.8-1.8 2.3 2.3 6.1-6.1 1.8 1.8z"/>
+                        </svg>
+                    </span>
+                    <div class="afm-secure-note__body">
+                        <p id="afmSecureTitle" class="afm-secure-note__title">Transmission sécurisée</p>
+                        <p class="afm-secure-note__text">Vos renseignements et vos pièces jointes sont transmis au moyen d’une infrastructure sécurisée utilisant Cloudflare.</p>
+                        <p class="afm-secure-note__text">J’accorde une attention particulière à la protection et à la confidentialité de vos données.</p>
+                        <p class="afm-secure-note__text"><button type="button" class="afm-text-link" data-afm-privacy-open>Consulter la Politique de confidentialité</button>.</p>
+                        <p class="afm-secure-note__fallback"><a href="/politique-confidentialite/?from=evaluation" target="_blank" rel="noopener noreferrer">Ouvrir dans un nouvel onglet</a> (le formulaire reste intact dans cet onglet).</p>
+                    </div>
+                </aside>
             </section>
         </form>
 
-        <p class="field-error" id="formError" role="alert"></p>
+            </div><!-- .soumission-main -->
 
-        <section class="billing-card" id="conditions-facturation" aria-labelledby="billingTitle">
-            <h2 id="billingTitle" class="billing-card__title">Conditions de facturation</h2>
-            <ul class="billing-list">
-                <li><strong>Acompte initial</strong> — Pour tout mandat nécessitant <strong>plus de 10&nbsp;heures de travail estimées</strong>, un acompte minimal de <strong>40&nbsp;% du coût estimé</strong> est demandé avant le début des travaux, sous réserve des règles applicables au Québec. Cet acompte est déduit des factures établies selon les heures réellement travaillées. Pour les mandats de 10&nbsp;heures ou moins, aucun acompte n’est exigé.</li>
-                <li><strong>Facturation périodique</strong> — Pour les projets échelonnés, la facturation peut s’effectuer de façon périodique selon les heures réellement effectuées.</li>
-                <li><strong>Modes de paiement acceptés</strong> — Stripe, virement Interac et virement bancaire.</li>
-                <li><strong>Information avant un dépassement important</strong> — Si un dépassement important devient prévisible par rapport à l’estimation initiale, vous en êtes informé au préalable avant la poursuite des travaux concernés.</li>
-                <li><strong>Accord préalable pour les travaux supplémentaires</strong> — Toute modification supplémentaire ou tout changement de besoin fait l’objet d’une entente préalable avant son exécution.</li>
-                <li><strong>Modalités conformes au Québec</strong> — Les ententes et modalités de facturation sont établies conformément aux règles applicables au Québec.</li>
-            </ul>
+            <aside class="soumission-aside" aria-label="Tarification et conditions">
+                <section class="tarif-card" id="tarification" aria-labelledby="tarifTitle">
+            <h2 id="tarifTitle" class="tarif-card__title">Tarification</h2>
+            <p class="tarif-card__price"><span class="tarif-card__amount">95&nbsp;$</span> <span class="tarif-card__unit">CA / heure</span></p>
+            <p class="tarif-card__tagline">Pour tous les services.</p>
+            <p class="tarif-card__note">Facturation selon les heures réellement travaillées. Taxes applicables en sus, le cas échéant.</p>
         </section>
-    </main>
+                <section class="aside-follow" aria-labelledby="afterRequestTitle">
+                    <h2 id="afterRequestTitle" class="aside-follow__title">Après votre demande</h2>
+                    <p>Je prends le temps de lire votre demande. Si un détail mérite d’être précisé, je vous écris pour en discuter. Je vous présente ensuite une estimation que vous pouvez examiner à votre rythme.</p>
+                </section>
+                <details class="billing-disclosure" id="conditions-facturation">
+            <summary class="billing-disclosure__summary">
+                <span class="billing-disclosure__title" id="billingTitle">Consulter les conditions de facturation</span>
+            </summary>
+            <div class="billing-disclosure__body">
+                <section class="billing-item">
+                    <h3>Acompte</h3>
+                    <p>Pour tout mandat nécessitant <strong>plus de 10&nbsp;heures de travail estimées</strong>, un acompte minimal de <strong>40&nbsp;% du coût estimé</strong> est demandé avant le début des travaux, sous réserve des règles applicables au Québec. Cet acompte est déduit des factures établies selon les heures réellement travaillées. Pour les mandats de 10&nbsp;heures ou moins, aucun acompte n’est exigé.</p>
+                </section>
+                <section class="billing-item">
+                    <h3>Facturation</h3>
+                    <p>Pour les projets échelonnés, la facturation peut s’effectuer de façon périodique selon les heures réellement effectuées.</p>
+                </section>
+                <section class="billing-item">
+                    <h3>Paiement</h3>
+                    <p>Stripe, virement Interac et virement bancaire.</p>
+                </section>
+                <section class="billing-item">
+                    <h3>Dépassement</h3>
+                    <p>Si un dépassement important devient prévisible par rapport à l’estimation initiale, vous en êtes informé au préalable avant la poursuite des travaux concernés.</p>
+                </section>
+                <section class="billing-item">
+                    <h3>Travaux supplémentaires</h3>
+                    <p>Toute modification supplémentaire ou tout changement de besoin fait l’objet d’une entente préalable avant son exécution.</p>
+                </section>
+                <section class="billing-item">
+                    <h3>Québec</h3>
+                    <p>Les ententes et modalités de facturation sont établies conformément aux règles applicables au Québec.</p>
+                </section>
+            </div>
+        </details>
+            </aside>
+        </div><!-- .soumission-layout -->
+
+
+        <p class="field-error" id="formError" role="alert"></p>
+</main>
 
     <footer class="site-footer">
-        <p>&copy; ArtisanFM 2026</p>
+        <p class="site-footer__copy">&copy; ArtisanFM 2026</p>
+        <p class="site-footer__links"><a href="/politique-confidentialite/?from=evaluation">Politique de confidentialité</a><a href="#afm-privacy-choices" data-afm-privacy-choices>Gérer mes choix de confidentialité</a></p>
     </footer>
     <script src="../js/soumission-config.js?v=worker-1"></script>
-    <script src="../js/soumission-mail-html.js?v=budget-delai-1"></script>
-    <script src="../js/afm-audio.js?v=icon-css-1"></script>
-    <script src="../js/nav.js?v=abs-nav-1"></script>
-    <script src="../js/soumission.js?v=lead-1"></script>
-    <script src="../js/consent-analytics.js?v=lead-1" defer></script>
+    <script src="../js/soumission-mail-html.js?v=vocab-eval-1"></script>
+    <script src="../js/afm-audio.js?v=music-stats-1"></script>
+    <script src="../js/nav.js?v=abs-nav-4"></script>
+    <script src="../js/soumission.js?v=offre-prefill-2"></script>
+    <script src="../js/privacy-reader.js?v=privacy-zoom-4"></script>
+    <script src="../js/consent-analytics.js?v=privacy-7" defer></script>
 </body>
 </html>
