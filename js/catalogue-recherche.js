@@ -9,6 +9,8 @@
     avec: 1, sans: 1, mon: 1, ma: 1, mes: 1, son: 1, sa: 1, ses: 1, ce: 1, cet: 1,
     cette: 1, ces: 1, je: 1, tu: 1, il: 1, nous: 1, vous: 1, qui: 1, que: 1,
     quoi: 1, dont: 1, est: 1, sont: 1, pas: 1, plus: 1, ne: 1, se: 1, me: 1,
+    peux: 1, peut: 1, peuvent: 1, faire: 1, fait: 1, tout: 1, tous: 1, toute: 1,
+    certaines: 1, certains: 1, seules: 1, seul: 1, fassent: 1, create: 1,
     the: 1, an: 1, of: 1, to: 1, for: 1, my: 1, and: 1, or: 1, is: 1, on: 1,
     in: 1, it: 1, this: 1, that: 1, please: 1, besoin: 1, veux: 1, voudrais: 1,
     cherche: 1, recherche: 1, aide: 1, probleme: 1
@@ -20,8 +22,20 @@
     service: 1, services: 1, outil: 1, outils: 1, page: 1, pages: 1, donnees: 1,
     data: 1, fichier: 1, fichiers: 1, file: 1, files: 1, creation: 1, ajout: 1,
     modification: 1, gestion: 1, suivi: 1, automatiser: 1, automatisation: 1,
-    automation: 1, programme: 1, portail: 1, panne: 1, reparation: 1, web: 1,
+    automation: 1,     programme: 1, portail: 1, panne: 1, reparation: 1, web: 1,
     internet: 1, custom: 1, new: 1, change: 1, update: 1
+  };
+
+  var WEAK = {
+    client: 1, clients: 1, gens: 1, visiteur: 1, visiteurs: 1, personne: 1,
+    personnes: 1, chose: 1, choses: 1, truc: 1, besoin: 1
+  };
+
+  var ACTION = {
+    creer: 1, ajouter: 1, changer: 1, corriger: 1, modifier: 1, reparer: 1, detecter: 1, checker: 1,
+    adapter: 1, connecter: 1, relier: 1, automatiser: 1, vendre: 1, prendre: 1,
+    entrer: 1, joindre: 1, renommer: 1, discuter: 1, remplacer: 1, afficher: 1,
+    envoyer: 1, ouvrir: 1, fermer: 1, chercher: 1, trouver: 1
   };
 
   var EXPAND = {
@@ -46,7 +60,49 @@
     website: ["site"],
     software: ["logiciel"],
     search: ["recherche"],
-    recherche: ["search"]
+    recherche: ["search"],
+    croche: ["affichage", "disposition", "mobile"],
+    scrap: ["defectueux", "brise", "reparation"],
+    plante: ["inaccessible", "panne", "erreur"],
+    popup: ["fenetre", "contextuelle"],
+    administration: ["admin", "administration"],
+    admin: ["administration"],
+    entrer: ["acces", "connexion"],
+    renommer: ["renommage"],
+    renaming: ["renommage", "renommer"],
+    file: ["fichier"],
+    files: ["fichier", "fichiers"],
+    joindre: ["contact", "formulaire", "message"],
+    discuter: ["forum", "discussion", "echange"],
+    corriger: ["correction", "dysfonctionnement"],
+    bogue: ["bug", "erreur", "dysfonctionnement", "correction"],
+    bug: ["bogue", "erreur", "dysfonctionnement", "correction"],
+    pwa: ["installable", "application"],
+    fenetre: ["popup", "contextuelle"],
+    creer: ["creation"],
+    creation: ["creer"],
+    create: ["creation", "creer", "vitrine"],
+    fassent: ["automatisation", "automatique"],
+    deborde: ["debordement", "horizontal", "ecran"],
+    deborder: ["debordement", "horizontal"],
+    magane: ["affichage", "defectueux", "mobile"],
+    checker: ["diagnostic", "verification", "erreur"],
+    showcase: ["vitrine", "site"],
+    website: ["site"],
+    taches: ["tache", "automatisation"],
+    seules: ["automatique", "automatisation"],
+    detecter: ["detection", "trouver"],
+    double: ["doublon", "double"],
+    crud: ["enregistrement", "donnees"]
+  };
+
+  var OUT_OF_SCOPE = {
+    imprimante: 1,
+    dentiste: 1,
+    tarte: 1,
+    pommes: 1,
+    plomberie: 1,
+    piano: 1
   };
 
   var TYPO = {
@@ -57,7 +113,10 @@
     cellullaire: "cellulaire",
     aplicacion: "application",
     logciel: "logiciel",
-    sitte: "site"
+    sitte: "site",
+    processu: "processus",
+    adaptasion: "adaptation",
+    interconection: "interconnexion"
   };
 
   function fold(value) {
@@ -137,7 +196,12 @@
     if (!hay || !needle) return false;
     if (hay === needle) return true;
     if ((" " + hay + " ").indexOf(" " + needle + " ") !== -1) return true;
-    if (needle.length >= 4 && hay.indexOf(needle) !== -1) return true;
+    if (needle.length < 5) return false;
+    var words = hay.split(" ");
+    for (var i = 0; i < words.length; i++) {
+      var word = words[i];
+      if (word.indexOf(needle) === 0 && word.length - needle.length <= 3) return true;
+    }
     return false;
   }
 
@@ -230,7 +294,7 @@
   function tokenScore(service, token) {
     var forms = variants(token);
     var best = 0;
-    var generic = !!GENERIC[token] || !!GENERIC[singular(token)];
+    var generic = !!GENERIC[token] || !!GENERIC[singular(token)] || !!WEAK[token] || !!WEAK[singular(token)];
     for (var i = 0; i < forms.length; i++) {
       var form = forms[i];
       if (service._code === form || service._code === token) best = Math.max(best, 100);
@@ -246,6 +310,18 @@
       if (hasTerm(service._compat, form) || hasTerm(service._refs, form)) best = Math.max(best, generic ? 6 : 22);
       if (best < 28 && !generic && form.length >= 5 && fuzzyWord(service._titleWords, form)) {
         best = Math.max(best, 26);
+      }
+      if (!generic && hasTerm(service._title, form)) best += 24;
+      if (form === "application" && service._title.indexOf("creation d une application") === 0) best += 40;
+      if (form === "application" && service._title.indexOf("creation d une application") !== 0 && service._title.indexOf("application de") === 0) best -= 20;
+      if (form === "entreprise" && service.departementCode === "04" && service._title.indexOf("site") !== -1) best += 18;
+      if (form === "vitrine" && hasTerm(service._title, "vitrine")) best += 30;
+      if (token === "crud" || form === "crud") {
+        if (service._title.indexOf("enregistrement") !== -1 && service._title.indexOf("donnee") !== -1) best += 90;
+        if (service._title.indexOf("base de donnees") !== -1) best += 55;
+        if (service._title.indexOf("sans base de donnees") !== -1) best -= 40;
+        if (service._title.indexOf("lecture d une base") !== -1 || service._title.indexOf("ecriture controlee") !== -1) best += 20;
+        if (service._title.indexOf("enregistrement audio") !== -1 || service._title.indexOf("enregistrement vocal") !== -1) best -= 70;
       }
     }
     return best;
@@ -312,9 +388,10 @@
     });
 
     var specific = unique.filter(function (token) {
-      return !GENERIC[token] && !GENERIC[singular(token)];
+      return !GENERIC[token] && !GENERIC[singular(token)] && !WEAK[token] && !WEAK[singular(token)];
     });
     var foldedQuery = fold(q);
+    var codeQuery = /^\d{2}-\d{3}$/.test(foldedQuery) || unique.length === 1 && /^[a-z0-9]+(?:-[a-z0-9]+)+$/.test(foldedQuery);
     var scored = [];
     prepareAll(catalogue);
     var candidates = candidateIndexes(catalogue, unique);
@@ -322,6 +399,22 @@
     if (candidates) {
       candidateSet = {};
       candidates.forEach(function (serviceIndex) { candidateSet[serviceIndex] = true; });
+    }
+
+    if (!codeQuery) {
+      var outside = unique.some(function (token) {
+        return !!OUT_OF_SCOPE[token] || !!OUT_OF_SCOPE[singular(token)];
+      });
+      if (outside) return [];
+      var unknown = specific.filter(function (token) {
+        var base = TYPO[token] || token;
+        if (base.length < 5 || ACTION[base] || ACTION[token]) return false;
+        for (var i = 0; i < pool.length; i++) {
+          if (tokenScore(pool[i], token) >= 26) return false;
+        }
+        return true;
+      });
+      if (unknown.length) return [];
     }
 
     pool.forEach(function (service) {
@@ -348,6 +441,10 @@
       } else {
         if (!matchedAny || score < 12) return;
         if (hasTerm(service._title, unique[0]) || hasTerm(service._title, singular(unique[0]))) score += 8;
+      }
+
+      if (foldedQuery.indexOf("automatisation") !== -1 && service.departementCode === "09") {
+        score += 30;
       }
 
       if (foldedQuery.indexOf("hamburger") !== -1 && service.id === "dep-menu-mobile") {

@@ -38,7 +38,7 @@
   function trackEvent(name, params) {
     if (!name || !analyticsAllowed()) return false;
     var payload = params && typeof params === "object" ? params : {};
-    if (payloadHasFormFields(payload)) return false;
+    if (payloadHasFormFields(payload) || payloadHasPersonalData(payload)) return false;
     if (isLocalTrial()) {
       window.__AFM_ANALYTICS_LOCAL = window.__AFM_ANALYTICS_LOCAL || [];
       var localEvent = {
@@ -111,6 +111,35 @@
         return false;
     }
     return true;
+  }
+
+  function payloadHasPersonalData(payload) {
+    if (!payload || typeof payload !== "object") return false;
+    var blocked = {
+      clientName: 1,
+      clientEmail: 1,
+      clientPhone: 1,
+      clientCompany: 1,
+      clientSignal: 1,
+      clientPoste: 1,
+      email: 1,
+      phone: 1,
+      telephone: 1,
+      needDescription: 1,
+      demandeOriginale: 1,
+      search_term: 1,
+      demande: 1,
+      texte: 1,
+      query: 1
+    };
+    var keys = Object.keys(payload);
+    var i;
+    for (i = 0; i < keys.length; i++) {
+      if (blocked[keys[i]]) return true;
+      var value = payload[keys[i]];
+      if (typeof value === "string" && value.indexOf("@") !== -1) return true;
+    }
+    return false;
   }
 
   function payloadHasFormFields(payload) {
@@ -294,6 +323,7 @@
 
   function loadAnalytics() {
     window.__AFM_GA_DISABLED = false;
+    if (isLocalTrial()) return;
     installAnalyticsUrlGuard();
     if (window.__AFM_GA_LOADED) {
       if (typeof window.gtag === "function") {

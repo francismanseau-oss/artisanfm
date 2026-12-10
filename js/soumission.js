@@ -1616,6 +1616,7 @@
         function trackOpen() {
             if (!statsConsentAccepted()) return;
             if (window.__AFM_GA_DISABLED) return;
+            if (window.AFM_ANALYTICS && typeof window.AFM_ANALYTICS.localTrial === "function" && window.AFM_ANALYTICS.localTrial()) return;
             if (typeof window.gtag !== "function") return;
             try {
                 window.gtag("event", "conditions_facturation_ouvertes", {
