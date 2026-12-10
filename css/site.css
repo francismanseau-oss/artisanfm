@@ -90,7 +90,7 @@ a:hover {
     gap: 1rem 2rem;
     width: min(var(--page), calc(100% - 2rem));
     margin: 0 auto;
-    padding: 1.25rem 0;
+    padding: 0.45rem 0;
     border-bottom: none;
 }
 
@@ -131,12 +131,28 @@ a:hover {
 
 .brand-logo {
     display: block;
-    width: clamp(12rem, 38vw, 20rem);
+    width: min(calc(6.5rem * 1024 / 341), calc(100vw - 22rem));
     height: auto;
-    max-width: min(360px, 70vw);
-    max-height: clamp(3.2rem, 10vw, 5rem);
+    max-width: 100%;
+    max-height: none;
     object-fit: contain;
     object-position: left center;
+}
+
+@media (max-width: 1200px) {
+    .brand-logo {
+        width: min(calc(6.5rem * 1024 / 341), calc(100vw - 6rem));
+    }
+}
+
+@media (max-width: 820px) {
+    .brand-logo {
+        width: min(calc(6.5rem * 1024 / 341), calc(100vw - 8.25rem));
+    }
+
+    .site-header:has(.afm-nav-audio--header) .brand-logo {
+        width: min(calc(6.5rem * 1024 / 341), calc(100vw - 11.5rem));
+    }
 }
 
 .brand-name {
