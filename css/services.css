@@ -564,6 +564,13 @@ body.page-services.theme-lumineux main#contenu {
     border-radius: 0.35rem;
 }
 
+.catalogue-mandate-note {
+    margin: 0.15rem 0 0.35rem;
+    color: var(--profond-soft);
+    font-size: 0.88rem;
+    line-height: 1.45;
+}
+
 .catalogue-meta-row {
     display: flex;
     flex-wrap: wrap;
@@ -1061,6 +1068,13 @@ body.page-services.theme-lumineux main#contenu {
 .departement-page p {
     color: var(--profond);
     line-height: 1.6;
+}
+
+.departement-page__mandate-note {
+    margin: 0.25rem 0 0.85rem;
+    color: var(--profond-soft);
+    font-size: 0.92rem;
+    line-height: 1.45;
 }
 
 .departement-nav,

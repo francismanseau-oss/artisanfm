@@ -1,6 +1,8 @@
 (function () {
-    var DATA_URL = "/data/services-catalogue.json?v=cat-1386-2";
+    var DATA_URL = "/data/services-catalogue.json?v=cat-1386-6";
     var PAGE_SIZE = 20;
+    var GENERIC_CONDITION =
+        "Les conditions du mandat sont précisées après l’évaluation de la demande. La faisabilité, les droits d’accès et l’environnement disponible sont confirmés avant engagement.";
     var CART_KEY = "afm.catalogueCart";
     var VIEW_KEY = "afm.catalogueView";
     var AUTRE_KEY = "afm.demandeAutre";
@@ -566,15 +568,57 @@
         return department + "-" + familyNumber + "-" + serviceNumber;
     }
 
+    function normalizeDisplayText(value) {
+        return String(value || "")
+            .toLowerCase()
+            .normalize("NFD")
+            .replace(/[\u0300-\u036f]/g, "")
+            .replace(/['’]/g, "'")
+            .replace(/[^a-z0-9]+/g, " ")
+            .trim();
+    }
+
+    function splitDisplaySentences(text) {
+        return String(text || "")
+            .split(/(?<=\.)\s+/)
+            .map(function (part) { return part.trim(); })
+            .filter(Boolean);
+    }
+
+    /** Conditions particulières seulement : pas le générique, pas l’écho du titre, pas le doublon de description. */
+    function visiblePublicConditions(service, options) {
+        var opts = options || {};
+        var titleKey = normalizeDisplayText(service.title);
+        var genericKey = normalizeDisplayText(GENERIC_CONDITION);
+        var descKeys = {};
+        splitDisplaySentences(service.description).forEach(function (part) {
+            descKeys[normalizeDisplayText(part)] = true;
+        });
+        return splitDisplaySentences(service.conditionsPubliques)
+            .filter(function (part) {
+                var key = normalizeDisplayText(part);
+                if (!key || key === genericKey || key === titleKey) return false;
+                if (descKeys[key]) return false;
+                // Évite le doublon avec la note courte de faisabilité déjà affichée.
+                if (opts.hideFaisabilite && /faisabilit/i.test(part) && /confirmation|confirmer|retenue/i.test(part)) {
+                    return false;
+                }
+                return true;
+            })
+            .join(" ");
+    }
+
     function cardHtml(service) {
-        var confirmNote = "";
+        // Note générique de faisabilité retirée : couverte par la notice commune sous les filtres.
+        // Seule restriction départementale particulière (accès code source) reste affichable ici.
+        var particularNote = "";
         if (service.category === "modifications-code") {
-            confirmNote = '<p class="catalogue-row__note">Accès au code source généralement requis. Faisabilité à confirmer.</p>';
-        } else if (service.confirm) {
-            confirmNote = '<p class="catalogue-row__note">Faisabilité à confirmer selon votre contexte.</p>';
+            particularNote =
+                '<p class="catalogue-row__note">Accès au code source généralement requis.</p>';
         }
-        var conditions = service.conditionsPubliques
-            ? '<p class="catalogue-row__note">' + escapeHtml(service.conditionsPubliques) + "</p>"
+        var conditionText = visiblePublicConditions(service, { hideFaisabilite: true });
+        var conditions = conditionText
+            ? '<p class="catalogue-row__note">' + escapeHtml(conditionText) + "</p>"
             : "";
         var added = isInCart(service.id);
         var label = rowAddLabel(service.title, added);
@@ -589,7 +633,7 @@
             escapeHtml(service.title) + "</h3>" +
             '<div class="catalogue-row__body">' +
             '<p class="catalogue-row__desc">' + escapeHtml(service.description) + "</p>" +
-            conditions + confirmNote +
+            conditions + particularNote +
             "</div>" +
             '<button type="button" class="catalogue-row__add' + (added ? " is-added" : "") +
             '" data-cart-toggle="' + escapeHtml(service.id) +

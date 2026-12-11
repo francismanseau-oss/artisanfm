@@ -13,7 +13,8 @@ const sitemapPath = path.join(root, "sitemap.xml");
 const llmsPath = path.join(root, "llms.txt");
 const servicesPath = path.join(root, "services", "index.html");
 
-const GENERIC_CONDITION = "Les conditions du mandat sont précisées après l’évaluation de la demande.";
+const GENERIC_CONDITION =
+  "Les conditions du mandat sont précisées après l’évaluation de la demande. La faisabilité, les droits d’accès et l’environnement disponible sont confirmés avant engagement.";
 
 const SEO = {
   depannage: {
@@ -183,7 +184,9 @@ function isImportantPublicCondition(sentence) {
 
 function isInternalConditionSentence(sentence) {
   if (isImportantPublicCondition(sentence)) return false;
-  return /se référenc|référencent|reste au département|relève du département|identifiant|fusion (de|du|approuvée)|fusionné|ajouté au département|reste historique|distinct de|sous-section|conservé dans|conservé distinct/i.test(
+  // Ne pas masquer les « Distincte de… » publiques (périmètre produit).
+  // Masquer seulement les renvois internes de catalogue / historique.
+  return /se référenc|référencent|reste au département|relève du département|identifiant|fusion (de|du|approuvée)|fusionné|ajouté au département|reste historique|sous-section|conservé dans|conservé distinct|distinct de l(a|e|')?\s*(département|code|identifiant)/i.test(
     sentence
   );
 }
@@ -198,16 +201,40 @@ function publicText(value) {
   return kept.join(" ").trim() || text;
 }
 
+function normalizePublic(value) {
+  return String(value || "")
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/['’]/g, "'")
+    .replace(/[^a-z0-9]+/g, " ")
+    .trim();
+}
+
 function publicCondition(service) {
   let text = String(service.conditionsPubliques || "").trim();
   if (!text || text === GENERIC_CONDITION) return "";
   if (text.startsWith(GENERIC_CONDITION)) {
     text = text.slice(GENERIC_CONDITION.length).trim();
   }
+  const titleKey = normalizePublic(service.title);
+  const genericKey = normalizePublic(GENERIC_CONDITION);
+  const descKeys = new Set(
+    String(service.description || "")
+      .split(/(?<=\.)\s+/)
+      .map((part) => normalizePublic(part))
+      .filter(Boolean)
+  );
   const kept = text
     .split(/(?<=\.)\s+/)
     .map((part) => part.trim())
-    .filter((part) => part && !isInternalConditionSentence(part));
+    .filter((part) => {
+      if (!part || isInternalConditionSentence(part)) return false;
+      const key = normalizePublic(part);
+      if (!key || key === genericKey || key === titleKey) return false;
+      if (descKeys.has(key)) return false;
+      return true;
+    });
   return kept.join(" ").trim();
 }
 
@@ -261,7 +288,7 @@ function chrome(depth, title, description, canonical, body) {
     <link rel="apple-touch-icon" href="${prefix}assets/brand/apple-touch-icon.png?v=logo-hex-1">
     <link rel="stylesheet" href="${prefix}css/theme-lumineux.css?v=header-opaque-1">
     <link rel="stylesheet" href="${prefix}css/afm-audio-nav.css?v=tap-1">
-    <link rel="stylesheet" href="${prefix}css/services.css?v=catalogue-mobile-2">
+    <link rel="stylesheet" href="${prefix}css/services.css?v=catalogue-qual-1">
 </head>
 <body class="page-services theme-lumineux">
     <a class="skip-link" href="#contenu">Aller au contenu</a>
@@ -287,7 +314,7 @@ ${body}
     </main>
     <footer class="site-footer">
         <p class="site-footer__copy">&copy; ArtisanFM 2026</p>
-        <p class="site-footer__links"><a href="/politique-confidentialite/?from=services">Politique de confidentialité</a><a href="#afm-privacy-choices" data-afm-privacy-choices>Gérer mes choix de confidentialité</a></p>
+        <p class="site-footer__links"><a href="/services/departements/">Départements</a><a href="/politique-confidentialite/?from=services">Politique de confidentialité</a><a href="#afm-privacy-choices" data-afm-privacy-choices>Gérer mes choix de confidentialité</a></p>
     </footer>
     <script src="${prefix}js/afm-audio.js?v=music-stats-1"></script>
     <script src="${prefix}js/nav.js?v=promo-date-1"></script>
@@ -430,6 +457,7 @@ for (const category of categories) {
     `        <p class="departement-page__lead">${esc(INTROS[category.id] || category.label)} Les services ci-dessous peuvent être ajoutés à une demande d’évaluation depuis le catalogue.</p>`,
     departmentNav(categories, category.id),
     `        <nav class="departement-toc" aria-label="Sous-familles">\n            ${toc}\n        </nav>`,
+    `        <p class="departement-page__mandate-note">${esc(GENERIC_CONDITION)}</p>`,
     sections,
     relatedLinks(categories, category.id),
     `        <p><a href="/soumission/">Demander une évaluation</a> · <a href="/services/">Retour au catalogue</a></p>`
