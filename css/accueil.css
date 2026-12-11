@@ -1,49 +1,72 @@
 /* Accueil — présentation courte + illustration réseau */
 
+body.page-atelier.theme-lumineux {
+    background:
+        radial-gradient(120% 90% at 88% -8%, rgba(139, 207, 244, 0.26) 0%, transparent 64%),
+        radial-gradient(95% 70% at -8% 32%, rgba(217, 240, 255, 0.62) 0%, transparent 62%),
+        linear-gradient(180deg, #f3faff 0%, #f6fbfe 46%, #f8fcfe 100%);
+    background-attachment: fixed;
+}
+
 body.page-atelier.theme-lumineux main#contenu {
     width: min(var(--page), 100%);
     margin: 0 auto;
-    padding: 1rem var(--page-inline) 3rem;
+    padding: 0.85rem var(--page-inline) 2.4rem;
     box-sizing: border-box;
 }
 
 .hero-assemble {
     position: relative;
+    display: block;
+    min-height: 0;
+    padding: clamp(0.45rem, 1.2vw, 0.85rem) 0 clamp(0.6rem, 1.6vw, 1.1rem);
+}
+
+.hero-assemble__entete {
+    width: 100%;
+    margin: 0 0 1rem;
+    text-align: center;
+}
+
+.hero-assemble__colonnes {
     display: grid;
-    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.15fr);
-    gap: clamp(1.75rem, 4vw, 3.5rem);
+    grid-template-columns: minmax(0, 1.02fr) minmax(0, 1.08fr);
+    gap: clamp(1.35rem, 3vw, 2.6rem);
     align-items: start;
-    min-height: min(68vh, 36rem);
-    padding: clamp(1.25rem, 3vw, 2.5rem) 0 clamp(2rem, 4vw, 3rem);
 }
 
 .hero-assemble__copy {
     position: relative;
     z-index: 2;
-    max-width: 34rem;
-    padding: clamp(0.35rem, 1vw, 0.75rem) 0.15rem clamp(0.5rem, 1.5vw, 1rem);
+    max-width: none;
+    min-width: 0;
+    padding: 0 0.1rem 0;
 }
 
 .hero-assemble__titre {
-    margin: 0 0 0.65rem;
+    margin: 0 auto 0.38rem;
+    max-width: 22em;
     font-family: var(--display);
     font-weight: 700;
     font-size: clamp(1.65rem, 3.4vw, 2.35rem);
     line-height: 1.18;
     letter-spacing: -0.02em;
     color: var(--profond);
+    text-align: center;
+    text-wrap: balance;
 }
 
 .hero-assemble__engagement {
-    margin: 0 0 1.45rem;
-    padding-bottom: 1.15rem;
+    margin: 0;
+    padding-bottom: 0.7rem;
     font-family: var(--display);
     font-style: italic;
     font-weight: 500;
     font-size: clamp(1.08rem, 2vw, 1.28rem);
     line-height: 1.4;
     color: var(--profond-soft, #3d6a8c);
-    border-bottom: 1px solid rgba(139, 207, 244, 0.35);
+    text-align: center;
+    border-bottom: 1px solid rgba(89, 136, 166, 0.42);
 }
 
 .hero-assemble__titre-suite {
@@ -52,9 +75,13 @@ body.page-atelier.theme-lumineux main#contenu {
     color: var(--profond-soft);
 }
 
+.hero-assemble__presentation {
+    margin: 0;
+}
+
 .hero-assemble__lead,
 .hero-assemble__p {
-    margin: 0 0 1rem;
+    margin: 0 0 0.85rem;
     color: var(--profond-soft);
     font-size: clamp(1.02rem, 1.45vw, 1.12rem);
     line-height: 1.68;
@@ -62,6 +89,30 @@ body.page-atelier.theme-lumineux main#contenu {
 
 .hero-assemble__p {
     color: var(--profond);
+}
+
+.hero-assemble__presentation .hero-assemble__p:last-child {
+    margin-bottom: 0;
+}
+
+.hero-assemble__suite {
+    margin: 1.2rem 0 0;
+    padding: 0;
+    background: transparent;
+    border: 0;
+}
+
+.hero-assemble__suite-titre {
+    margin: 0 0 0.55rem;
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: clamp(1.15rem, 2.2vw, 1.4rem);
+    line-height: 1.3;
+    color: var(--profond);
+}
+
+.hero-assemble__suite .hero-assemble__p:last-child {
+    margin-bottom: 0;
 }
 
 .hero-assemble__lead {
@@ -72,19 +123,19 @@ body.page-atelier.theme-lumineux main#contenu {
 
 .hero-assemble__visual {
     display: grid;
-    gap: 1.15rem;
+    gap: 0.95rem;
     align-content: start;
     min-width: 0;
 }
 
 .hero-assemble__noyau {
-    max-width: 36rem;
+    max-width: none;
     margin: 0;
-    padding: 0 0.15rem;
+    padding: 0 0.1rem;
 }
 
 .hero-assemble__noyau-titre {
-    margin: 0 0 0.65rem;
+    margin: 0 0 0.5rem;
     font-family: var(--display);
     font-weight: 700;
     font-size: clamp(1.15rem, 2.2vw, 1.4rem);
@@ -94,7 +145,7 @@ body.page-atelier.theme-lumineux main#contenu {
 
 .hero-assemble__noyau-lead,
 .hero-assemble__noyau-result {
-    margin: 0 0 0.75rem;
+    margin: 0 0 0.65rem;
     color: var(--profond-soft);
     font-size: clamp(0.98rem, 1.4vw, 1.06rem);
     line-height: 1.65;
@@ -129,21 +180,21 @@ body.page-atelier.theme-lumineux main#contenu {
 /* ——— Lecteur chanson de présentation ——— */
 
 .accueil-audio {
-    margin: 1.25rem 0 0;
-    padding: 0.95rem 1rem 1rem;
+    margin: 0.95rem 0 0;
+    padding: 0.75rem 0.9rem 0.8rem;
     border-radius: 1rem;
-    background: rgba(255, 255, 255, 0.72);
-    border: 1px solid rgba(139, 207, 244, 0.4);
-    box-shadow: 0 10px 28px rgba(36, 75, 105, 0.06);
+    background: rgba(255, 255, 255, 0.52);
+    border: 1px solid rgba(139, 207, 244, 0.3);
+    box-shadow: none;
 }
 
 .accueil-audio__intro {
-    margin: 0 0 0.75rem;
+    margin: 0 0 0.6rem;
     font-family: var(--display);
-    font-weight: 600;
-    font-size: clamp(0.98rem, 1.35vw, 1.08rem);
+    font-weight: 500;
+    font-size: clamp(0.95rem, 1.3vw, 1.02rem);
     line-height: 1.4;
-    color: var(--profond);
+    color: var(--profond-soft);
 }
 
 .accueil-audio__player {
@@ -158,8 +209,8 @@ body.page-atelier.theme-lumineux main#contenu {
 }
 
 .accueil-audio__play {
-    width: 2.65rem;
-    height: 2.65rem;
+    width: 2.5rem;
+    height: 2.5rem;
     border: 0;
     border-radius: 999px;
     background: linear-gradient(135deg, #6ec4ef 0%, #3d8eb8 100%);
@@ -168,14 +219,14 @@ body.page-atelier.theme-lumineux main#contenu {
     display: grid;
     place-items: center;
     align-self: center;
-    box-shadow: 0 8px 20px rgba(62, 142, 184, 0.28);
+    box-shadow: 0 6px 14px rgba(62, 142, 184, 0.18);
     transition: transform 0.15s ease, box-shadow 0.15s ease;
     -webkit-tap-highlight-color: transparent;
 }
 
 .accueil-audio__play:hover {
     transform: translateY(-1px);
-    box-shadow: 0 12px 26px rgba(62, 142, 184, 0.34);
+    box-shadow: 0 8px 18px rgba(62, 142, 184, 0.24);
 }
 
 .accueil-audio__play:focus:not(:focus-visible) {
@@ -346,10 +397,10 @@ body.page-atelier.theme-lumineux main#contenu {
     /* Teinte proche des bords de l’image (anti-frange coins arrondis) */
     background-color: rgb(178, 222, 253);
     border: 1px solid rgba(139, 207, 244, 0.4);
-    box-shadow: 0 24px 60px rgba(36, 75, 105, 0.12);
+    box-shadow: 0 18px 42px rgba(36, 75, 105, 0.1);
 }
 
-/* Ordinateur : taille finale réglée en JS (même hauteur que .hero-assemble__copy) */
+/* Ordinateur : taille finale réglée en JS selon la largeur de la colonne */
 @media (min-width: 981px) {
     .assemble-scene {
         width: auto;
@@ -528,25 +579,34 @@ body.page-atelier.theme-lumineux main#contenu {
 
 @media (max-width: 980px) {
     .hero-assemble {
-        grid-template-columns: 1fr;
-        gap: 1.5rem;
         min-height: 0;
+        padding-top: 0.4rem;
+    }
+
+    .hero-assemble__entete {
+        margin-bottom: 0.9rem;
+    }
+
+    .hero-assemble__colonnes {
+        grid-template-columns: 1fr;
+        gap: 1.15rem;
         align-items: start;
     }
 
     .hero-assemble__visual {
         order: 0;
         width: 100%;
-        max-width: 32rem;
-        margin-inline: auto;
+        max-width: none;
+        margin-inline: 0;
+        gap: 0.85rem;
     }
 
     .assemble-scene {
         position: relative;
         top: auto;
-        width: 100%;
+        width: min(100%, 32rem);
         max-width: 100%;
-        margin-top: 0.25rem;
+        margin-top: 0.1rem;
         margin-inline: auto;
     }
 
@@ -565,12 +625,34 @@ body.page-atelier.theme-lumineux main#contenu {
 }
 
 @media (max-width: 520px) {
+    body.page-atelier.theme-lumineux main#contenu {
+        padding-top: 0.65rem;
+        padding-bottom: 1.8rem;
+    }
+
+    .hero-assemble__colonnes {
+        gap: 0.95rem;
+    }
+
     .hero-assemble__copy {
-        padding: 0.25rem 0.1rem 0.75rem;
+        padding: 0 0 0.2rem;
+    }
+
+    .hero-assemble__entete {
+        margin-bottom: 0.8rem;
+    }
+
+    .hero-assemble__engagement {
+        margin-bottom: 0;
+        padding-bottom: 0.6rem;
     }
 
     .hero-assemble__p--invite {
         padding: 0.85rem 0.9rem;
+    }
+
+    .accueil-offre {
+        padding: 0.85rem 0.9rem 0.9rem;
     }
 }
 
@@ -600,5 +682,220 @@ body.page-atelier.theme-lumineux main#contenu {
 
     .wifi-boost {
         opacity: 0.45 !important;
+    }
+}
+
+.accueil-mobile {
+    margin: 0.95rem 0 0;
+    padding-top: 0.85rem;
+    border-top: 1px solid rgba(139, 207, 244, 0.28);
+}
+
+.accueil-mobile__titre {
+    margin: 0 0 0.35rem;
+    font-family: var(--display);
+    font-weight: 650;
+    font-size: clamp(1rem, 1.6vw, 1.1rem);
+    line-height: 1.35;
+    color: var(--profond);
+}
+
+.accueil-mobile__texte {
+    margin: 0 0 0.75rem;
+    color: var(--profond-soft);
+    font-size: clamp(0.98rem, 1.4vw, 1.06rem);
+    line-height: 1.6;
+}
+
+.accueil-mobile .btn,
+.accueil-offre .btn {
+    max-width: 100%;
+    white-space: normal;
+    text-align: center;
+    line-height: 1.3;
+}
+
+.accueil-mobile .btn:focus-visible,
+.accueil-offre .btn:focus-visible {
+    outline: 3px solid var(--focus, #3d8eb8);
+    outline-offset: 3px;
+}
+
+.accueil-catalogue {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    width: 100%;
+    min-height: 84px;
+    box-sizing: border-box;
+    padding: 0.82rem 1.05rem;
+    border-radius: 1rem;
+    background: #002D58;
+    color: #fff;
+    text-decoration: none;
+    box-shadow: 0 10px 22px rgba(0, 45, 88, 0.18);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.accueil-catalogue:hover {
+    background: #00386C;
+    color: #fff;
+    transform: translateY(-1px);
+    box-shadow: 0 14px 26px rgba(0, 45, 88, 0.24);
+}
+
+.accueil-catalogue:focus-visible {
+    outline: 3px solid #8bcff4;
+    outline-offset: 3px;
+}
+
+.accueil-catalogue__icone,
+.accueil-catalogue__fleche {
+    display: grid;
+    place-items: center;
+    flex: 0 0 auto;
+    color: #8bcff4;
+}
+
+.accueil-catalogue__icone {
+    width: 2.35rem;
+    height: 2.35rem;
+    border-radius: 0.7rem;
+    background: rgba(139, 207, 244, 0.14);
+}
+
+.accueil-catalogue__fleche {
+    margin-left: auto;
+}
+
+.accueil-catalogue__texte {
+    display: flex;
+    flex-direction: column;
+    gap: 0.14rem;
+    min-width: 0;
+    text-align: left;
+}
+
+.accueil-catalogue__titre {
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: 1.06rem;
+    line-height: 1.25;
+    color: #fff;
+}
+
+.accueil-catalogue__sous {
+    font-family: var(--display);
+    font-weight: 500;
+    font-size: 0.9rem;
+    line-height: 1.3;
+    color: #8bcff4;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .accueil-catalogue,
+    .accueil-catalogue:hover {
+        transition: none;
+        transform: none;
+    }
+}
+
+#accueil-offre {
+    margin: 0 0 1rem;
+}
+
+#accueil-offre:empty {
+    display: none;
+    margin: 0;
+}
+
+.accueil-offre {
+    margin: 0;
+    padding: 0.95rem 1.05rem 1rem;
+    border-radius: 1rem;
+    background: #FFF5E6;
+    border: 1px solid #E9A23B;
+    box-shadow: 0 10px 24px rgba(185, 75, 0, 0.08);
+}
+
+.accueil-offre__label {
+    margin: 0 0 0.28rem;
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: 0.82rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    line-height: 1.3;
+    color: var(--profond);
+}
+
+.accueil-offre__titre {
+    margin: 0 0 0.4rem;
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: clamp(1.08rem, 1.8vw, 1.22rem);
+    line-height: 1.35;
+    color: var(--profond);
+}
+
+.accueil-offre__rabais {
+    display: inline-block;
+    margin: 0 0 0.55rem;
+    padding: 0.08rem 0;
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: clamp(1.2rem, 2vw, 1.4rem);
+    line-height: 1.25;
+    color: #C34E00;
+}
+
+body.page-atelier.theme-lumineux .accueil-offre .btn-primary {
+    background: #B94B00;
+    color: #fff;
+    box-shadow: 0 8px 20px rgba(185, 75, 0, 0.22);
+}
+
+body.page-atelier.theme-lumineux .accueil-offre .btn-primary:hover {
+    background: #A34200;
+    color: #fff;
+    box-shadow: 0 10px 24px rgba(185, 75, 0, 0.28);
+}
+
+.accueil-offre__texte,
+.accueil-offre__date {
+    margin: 0 0 0.5rem;
+    line-height: 1.55;
+    font-size: clamp(0.98rem, 1.4vw, 1.06rem);
+}
+
+.accueil-offre__texte {
+    color: var(--profond);
+}
+
+.accueil-offre__date {
+    color: var(--profond-soft);
+}
+
+.accueil-offre .btn {
+    margin-top: 0.2rem;
+}
+
+@media (max-width: 520px) {
+    .accueil-mobile .btn,
+    .accueil-offre .btn {
+        width: 100%;
+    }
+
+    .accueil-catalogue {
+        gap: 0.7rem;
+        padding: 0.8rem 0.9rem;
+    }
+
+    .accueil-catalogue__titre {
+        font-size: 1.02rem;
+    }
+
+    .accueil-catalogue__sous {
+        font-size: 0.88rem;
     }
 }

@@ -1,9 +1,9 @@
 (function () {
     var PAGE_ORDER = [
-        { id: "atelier", file: "index.html", label: "L'Atelier", scripts: ["js/assemble.js?v=hero-tint-4", "js/accueil-audio.js?v=audio-persist-3"] },
+        { id: "atelier", file: "index.html", label: "L'Atelier", scripts: ["js/assemble.js?v=hero-tint-4", "js/accueil-audio.js?v=audio-persist-3", "js/promotions-config.js?v=promo-1", "js/accueil-offre-config.js?v=offre-4", "js/accueil-offre.js?v=offre-4"] },
+        { id: "services", file: "services/index.html", label: "Services", scripts: ["js/catalogue-recherche.js?v=mobile-1", "js/services-catalogue.js?v=mobile-1"] },
         { id: "realisations", file: "realisations/index.html", label: "Réalisations", scripts: ["js/realisations-data.js", "js/realisations.js?v=seo-content-1"] },
-        { id: "services", file: "services/index.html", label: "Services", scripts: ["js/services-accordion.js?v=services-7-2"] },
-        { id: "projet", file: "soumission/index.html", label: "Évaluation", scripts: ["js/soumission-config.js?v=worker-1", "js/soumission-mail-html.js?v=budget-delai-1", "js/soumission.js?v=lead-1"] },
+        { id: "projet", file: "soumission/index.html", label: "Évaluation", scripts: ["js/soumission-config.js?v=worker-1", "js/soumission-mail-html.js?v=msg-formulas-1", "js/soumission.js?v=offre-prefill-2"] },
         { id: "apropos", file: "a-propos/index.html", label: "À propos", scripts: [] },
         { id: "contact", file: "contact/index.html", label: "Contact", scripts: [] }
     ];
@@ -362,8 +362,9 @@
     function isBlockedTarget(target) {
         if (!target || !target.closest) return false;
         return !!target.closest(
-            "input, textarea, select, option, [contenteditable='true'], " +
-                ".real-carrousel, .real-lightbox, .site-nav, .nav-toggle, .afm-nav-audio"
+            "input, textarea, select, option, button, [contenteditable='true'], " +
+                ".real-carrousel, .real-lightbox, .site-nav, .nav-toggle, .afm-nav-audio, " +
+                ".catalogue-more, .catalogue-pager, .catalogue-card__add, .catalogue-cart"
         );
     }
 

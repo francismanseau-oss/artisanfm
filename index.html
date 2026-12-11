@@ -24,8 +24,8 @@
     <meta name="twitter:image" content="https://artisanfm.ca/assets/brand/og-artisan-fm.png?v=og-frame-1">
     <link rel="icon" href="assets/brand/favicon.png?v=logo-hex-1" type="image/png">
     <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png?v=logo-hex-1">
-    <link rel="stylesheet" href="css/theme-lumineux.css?v=hamburger-1">
-    <link rel="stylesheet" href="css/accueil.css?v=accueil-humain-4">
+    <link rel="stylesheet" href="css/theme-lumineux.css?v=mobile-1">
+    <link rel="stylesheet" href="css/accueil.css?v=accueil-structure-6">
     <link rel="stylesheet" href="css/afm-audio-nav.css?v=tap-1">
     <script type="application/ld+json">
     {
@@ -52,10 +52,12 @@
       "priceRange": "95 $ CA/h",
       "serviceType": [
         "Dépannage numérique",
-        "Modifications de sites Web et logiciels",
+        "Modifications de sites Web",
+        "Modifications de logiciels et applications",
         "Création de sites Web",
         "Développement de logiciels sur mesure",
         "Développement d’applications sur mesure",
+        "Conception et évolution de plateformes numériques",
         "Interconnexion d’outils numériques",
         "Automatisation des processus"
       ],
@@ -78,9 +80,19 @@
             "priceSpecification": { "@type": "UnitPriceSpecification", "price": 95, "priceCurrency": "CAD", "unitCode": "HUR" },
             "itemOffered": {
               "@type": "Service",
-              "name": "Modifications de sites Web et logiciels",
+              "name": "Modifications de sites Web",
               "url": "https://artisanfm.ca/services/#modifications",
-              "description": "Correction, adaptation, amélioration et ajout de fonctionnalités ciblées sur des sites Web ou outils existants."
+              "description": "Correction, adaptation, amélioration et ajout de fonctionnalités ciblées sur des sites Web existants."
+            }
+          },
+          {
+            "@type": "Offer",
+            "priceSpecification": { "@type": "UnitPriceSpecification", "price": 95, "priceCurrency": "CAD", "unitCode": "HUR" },
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Modifications de logiciels et applications",
+              "url": "https://artisanfm.ca/services/#modifications-code",
+              "description": "Évolution ou correction de logiciels et applications existants lorsque l’accès au code source est fourni, après évaluation de faisabilité."
             }
           },
           {
@@ -111,6 +123,16 @@
               "name": "Développement d’applications sur mesure",
               "url": "https://artisanfm.ca/services/#applications",
               "description": "Création d’applications sur mesure pratiques et intuitives pour simplifier les tâches et gérer les informations d’entreprise."
+            }
+          },
+          {
+            "@type": "Offer",
+            "priceSpecification": { "@type": "UnitPriceSpecification", "price": 95, "priceCurrency": "CAD", "unitCode": "HUR" },
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Conception et évolution de plateformes numériques",
+              "url": "https://artisanfm.ca/services/#plateformes",
+              "description": "Conception, regroupement et évolution de plateformes numériques qui réunissent les outils et les informations d’une activité."
             }
           },
           {
@@ -150,8 +172,8 @@
         <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><span class="nav-toggle__bars" aria-hidden="true"><span></span><span></span><span></span></span></button>
         <nav class="site-nav" id="site-nav" data-root="" data-active="atelier" aria-label="Navigation principale">
             <a href="/" aria-current="page">L'Atelier</a>
-            <a href="/realisations/">Réalisations</a>
             <a href="/services/">Services</a>
+            <a href="/realisations/">Réalisations</a>
             <a href="/soumission/">Évaluation</a>
             <a href="/a-propos/">À propos</a>
             <a href="/contact/">Contact</a>
@@ -160,63 +182,30 @@
 
     <main id="contenu">
         <section class="hero-assemble" aria-labelledby="hero-titre">
-            <div class="hero-assemble__copy">
+            <header class="hero-assemble__entete">
                 <h1 id="hero-titre" class="hero-assemble__titre">L'ingéniosité au service de votre entreprise.</h1>
                 <p class="hero-assemble__engagement">Un engagement envers votre réussite.</p>
+            </header>
 
-                <p class="hero-assemble__p">Vous avez une idée en tête, une difficulté à surmonter ou simplement l'envie d'améliorer votre quotidien professionnel ?</p>
+            <div class="hero-assemble__colonnes">
+            <div class="hero-assemble__copy">
+                <div id="accueil-offre"></div>
 
-                <p class="hero-assemble__p">Vous n'avez pas besoin d'avoir toutes les réponses. C'est justement là que je peux vous aider.</p>
+                <div class="hero-assemble__presentation">
+                    <p class="hero-assemble__p">Vous avez une idée en tête, une difficulté à surmonter ou simplement l'envie d'améliorer votre quotidien professionnel&nbsp;?</p>
 
-                <p class="hero-assemble__p">J'aime chercher, découvrir et trouver des solutions. Mais ce qui me tient particulièrement à cœur, c'est de voir mes créations faire une réelle différence dans la vie des gens avec qui je travaille.</p>
+                    <p class="hero-assemble__p">Vous n'avez pas besoin d'avoir toutes les réponses. C'est justement là que je peux vous aider.</p>
 
-                <aside class="accueil-audio" aria-label="Chanson de présentation Artisan FM">
-                    <p class="accueil-audio__intro">Pas envie de tout lire? Découvrez Artisan FM en musique!</p>
-                    <div class="accueil-audio__player" data-afm-audio>
-                        <audio
-                            id="afm-chanson"
-                            preload="metadata"
-                            playsinline
-                            src="assets/audio/l-art-de-trouver-des-solutions-remix.mp3">
-                            Votre navigateur ne prend pas en charge la lecture audio.
-                        </audio>
-                        <button type="button" class="accueil-audio__play" data-audio-play aria-controls="afm-chanson" aria-label="Lecture">
-                            <span class="accueil-audio__play-icon" aria-hidden="true"></span>
-                        </button>
-                        <div class="accueil-audio__meta">
-                            <label class="accueil-audio__label" for="afm-audio-seek">Durée</label>
-                            <input
-                                id="afm-audio-seek"
-                                class="accueil-audio__seek"
-                                type="range"
-                                min="0"
-                                max="1000"
-                                value="0"
-                                step="1"
-                                data-audio-seek
-                                aria-valuemin="0"
-                                aria-valuemax="1000"
-                                aria-valuenow="0">
-                            <div class="accueil-audio__times" aria-live="off">
-                                <span data-audio-current>0:00</span>
-                                <span aria-hidden="true">/</span>
-                                <span data-audio-duration>3:33</span>
-                            </div>
-                        </div>
-                        <div class="accueil-audio__volume">
-                            <label class="accueil-audio__label" for="afm-audio-volume">Volume</label>
-                            <input
-                                id="afm-audio-volume"
-                                class="accueil-audio__vol"
-                                type="range"
-                                min="0"
-                                max="100"
-                                value="40"
-                                step="1"
-                                data-audio-volume>
-                        </div>
-                    </div>
-                </aside>
+                    <p class="hero-assemble__p">J'aime chercher, découvrir et trouver des solutions. Mais ce qui me tient particulièrement à cœur, c'est de voir mes créations faire une réelle différence dans la vie des gens avec qui je travaille.</p>
+                </div>
+
+                <section class="hero-assemble__suite" aria-labelledby="solutions-titre">
+                    <h2 id="solutions-titre" class="hero-assemble__suite-titre">Des solutions qui évoluent avec vous.</h2>
+                    <p class="hero-assemble__p">Chaque entreprise possède sa propre façon de travailler. Vos outils numériques devraient s'adapter à votre réalité, et non l'inverse.</p>
+                    <p class="hero-assemble__p">Mon approche consiste à comprendre votre fonctionnement, à identifier les améliorations possibles et à concevoir des solutions qui répondent concrètement à vos besoins.</p>
+                    <p class="hero-assemble__p">Il n'est pas toujours nécessaire de repartir de zéro. Il est souvent possible d'améliorer vos outils existants, de les connecter entre eux ou de simplifier certaines tâches répétitives.</p>
+                    <p class="hero-assemble__p">Que votre projet soit modeste ou ambitieux, je privilégie des solutions utiles, durables et évolutives, qui accompagnent la croissance de votre entreprise tout en respectant vos priorités et votre budget.</p>
+                </section>
             </div>
 
             <div class="hero-assemble__visual">
@@ -310,19 +299,97 @@
             <div class="hero-assemble__noyau" aria-labelledby="noyau-titre">
                 <h2 id="noyau-titre" class="hero-assemble__noyau-titre">Vos idées, vos besoins, un seul noyau numérique.</h2>
                 <p class="hero-assemble__noyau-lead">Que vous partiez d'une simple idée ou souhaitiez réunir vos outils existants, je conçois et relie vos sites web, applications, logiciels et serveurs autour d'un noyau central, à distance pour les PME, travailleurs autonomes et professionnels partout au Québec.</p>
-                <p class="hero-assemble__noyau-result"><strong>Résultat : tout fonctionne ensemble, simplement et sans casse-tête.</strong></p>
+                <p class="hero-assemble__noyau-result"><strong>Résultat&nbsp;: tout fonctionne ensemble, simplement et sans casse-tête.</strong></p>
+
+                <aside class="accueil-audio" aria-label="Chanson de présentation Artisan FM">
+                    <p class="accueil-audio__intro">Pas envie de tout lire? Découvrez Artisan FM en musique!</p>
+                    <div class="accueil-audio__player" data-afm-audio>
+                        <audio
+                            id="afm-chanson"
+                            preload="metadata"
+                            playsinline
+                            src="assets/audio/l-art-de-trouver-des-solutions-remix.mp3">
+                            Votre navigateur ne prend pas en charge la lecture audio.
+                        </audio>
+                        <button type="button" class="accueil-audio__play" data-audio-play aria-controls="afm-chanson" aria-label="Lecture">
+                            <span class="accueil-audio__play-icon" aria-hidden="true"></span>
+                        </button>
+                        <div class="accueil-audio__meta">
+                            <label class="accueil-audio__label" for="afm-audio-seek">Durée</label>
+                            <input
+                                id="afm-audio-seek"
+                                class="accueil-audio__seek"
+                                type="range"
+                                min="0"
+                                max="1000"
+                                value="0"
+                                step="1"
+                                data-audio-seek
+                                aria-valuemin="0"
+                                aria-valuemax="1000"
+                                aria-valuenow="0">
+                            <div class="accueil-audio__times" aria-live="off">
+                                <span data-audio-current>0:00</span>
+                                <span aria-hidden="true">/</span>
+                                <span data-audio-duration>3:33</span>
+                            </div>
+                        </div>
+                        <div class="accueil-audio__volume">
+                            <label class="accueil-audio__label" for="afm-audio-volume">Volume</label>
+                            <input
+                                id="afm-audio-volume"
+                                class="accueil-audio__vol"
+                                type="range"
+                                min="0"
+                                max="100"
+                                value="40"
+                                step="1"
+                                data-audio-volume>
+                        </div>
+                    </div>
+                </aside>
+
+                <div class="accueil-mobile">
+                    <h3 class="accueil-mobile__titre">Votre site est-il facile à utiliser sur mobile&nbsp;?</h3>
+                    <p class="accueil-mobile__texte">Sur ordinateur, votre page de contact est facile à trouver. Sur mobile, est-ce encore aussi simple&nbsp;? Si vos clients doivent agrandir le texte, déplacer la page de côté ou chercher comment envoyer leur demande, je peux adapter votre site pour qu’il soit agréable à utiliser sur tous les appareils.</p>
+                    <a class="accueil-catalogue" href="/services/">
+                        <span class="accueil-catalogue__icone" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="3.5" y="3.5" width="7" height="7" rx="1.4"></rect>
+                                <rect x="13.5" y="3.5" width="7" height="7" rx="1.4"></rect>
+                                <rect x="3.5" y="13.5" width="7" height="7" rx="1.4"></rect>
+                                <rect x="13.5" y="13.5" width="7" height="7" rx="1.4"></rect>
+                            </svg>
+                        </span>
+                        <span class="accueil-catalogue__texte">
+                            <span class="accueil-catalogue__titre">Explorer le catalogue</span>
+                            <span class="accueil-catalogue__sous">Des solutions adaptées à vos besoins</span>
+                        </span>
+                        <span class="accueil-catalogue__fleche" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M5 12h14"></path>
+                                <path d="M13 6l6 6-6 6"></path>
+                            </svg>
+                        </span>
+                    </a>
+                </div>
+            </div>
             </div>
             </div>
         </section>
     </main>
     <footer class="site-footer">
-        <p>&copy; ArtisanFM 2026</p>
+        <p class="site-footer__copy">&copy; ArtisanFM 2026</p>
+        <p class="site-footer__links"><a href="/politique-confidentialite/?from=atelier">Politique de confidentialité</a><a href="#afm-privacy-choices" data-afm-privacy-choices>Gérer mes choix de confidentialité</a></p>
     </footer>
 
-    <script src="js/afm-audio.js?v=icon-css-1"></script>
-    <script src="js/nav.js?v=abs-nav-1"></script>
+    <script src="js/afm-audio.js?v=music-stats-1"></script>
+    <script src="js/nav.js?v=mobile-1"></script>
     <script src="js/assemble.js?v=fit-visual-1"></script>
     <script src="js/accueil-audio.js?v=audio-persist-3"></script>
-    <script src="js/consent-analytics.js?v=lead-1" defer></script>
+    <script src="js/promotions-config.js?v=promo-1"></script>
+    <script src="js/accueil-offre-config.js?v=offre-4"></script>
+    <script src="js/accueil-offre.js?v=offre-4"></script>
+    <script src="js/consent-analytics.js?v=privacy-8" defer></script>
 </body>
 </html>

@@ -24,9 +24,9 @@
     <meta name="twitter:image" content="https://artisanfm.ca/assets/brand/og-artisan-fm.png?v=og-frame-1">
     <link rel="icon" href="../assets/brand/favicon.png?v=logo-hex-1" type="image/png">
     <link rel="apple-touch-icon" href="../assets/brand/apple-touch-icon.png?v=logo-hex-1">
-    <link rel="stylesheet" href="../css/theme-lumineux.css?v=hamburger-1">
+    <link rel="stylesheet" href="../css/theme-lumineux.css?v=mobile-1">
     <link rel="stylesheet" href="../css/afm-audio-nav.css?v=tap-1">
-    <link rel="stylesheet" href="../css/contact.css?v=page-gutter-4">
+    <link rel="stylesheet" href="../css/contact.css?v=contact-boxes-1">
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -58,8 +58,8 @@
         <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><span class="nav-toggle__bars" aria-hidden="true"><span></span><span></span><span></span></span></button>
         <nav class="site-nav" id="site-nav" data-root="../" data-active="contact" aria-label="Navigation principale">
             <a href="/">L'Atelier</a>
-            <a href="/realisations/">Réalisations</a>
             <a href="/services/">Services</a>
+            <a href="/realisations/">Réalisations</a>
             <a href="/soumission/">Évaluation</a>
             <a href="/a-propos/">À propos</a>
             <a href="/contact/" aria-current="page">Contact</a>
@@ -74,55 +74,68 @@
 
         <div class="contact-duo">
             <article class="contact-panel contact-panel--email">
-                <div class="contact-panel__head">
-                    <img
-                        class="contact-panel__icon contact-panel__icon--email"
-                        src="../assets/contact/icone-email.png?v=dispo-3"
-                        alt=""
-                        width="256"
-                        height="256"
-                        decoding="async">
-                    <h2 class="contact-panel__title">Par courriel</h2>
+                <div class="contact-panel__body">
+                    <div class="contact-panel__head">
+                        <img
+                            class="contact-panel__icon contact-panel__icon--email"
+                            src="../assets/contact/icone-email.png?v=dispo-3"
+                            alt=""
+                            width="256"
+                            height="256"
+                            decoding="async">
+                        <h2 class="contact-panel__title">Par courriel</h2>
+                    </div>
+                    <p class="contact-panel__lead">Présentez votre projet en détail.</p>
+                    <p class="contact-panel__text">Décrivez vos besoins, posez vos questions ou demandez une évaluation. Je vous répondrai personnellement.</p>
+                    <p class="contact-panel__id">
+                        <a href="mailto:contact@artisanfm.ca">contact@artisanfm.ca</a>
+                    </p>
                 </div>
-                <p class="contact-panel__lead">Présentez votre projet en détail.</p>
-                <p class="contact-panel__text">Décrivez vos besoins, posez vos questions ou demandez une soumission. Je vous répondrai personnellement.</p>
-                <p class="contact-panel__id">
-                    <a href="mailto:contact@artisanfm.ca">contact@artisanfm.ca</a>
-                </p>
                 <div class="contact-panel__actions">
                     <a class="btn btn-primary" href="mailto:contact@artisanfm.ca">Envoyer un courriel</a>
+                </div>
+                <div class="contact-panel__help">
+                    <p class="contact-panel__help-title">Vous préférez être guidé ?</p>
+                    <p>Décrivez votre projet dans le <a href="/soumission/">formulaire d’évaluation</a>. Cloudflare y limite les envois automatisés et Resend m’achemine votre demande.</p>
                 </div>
             </article>
 
             <article class="contact-panel contact-panel--signal">
-                <div class="contact-panel__head">
-                    <img
-                        class="contact-panel__icon contact-panel__icon--signal"
-                        src="../assets/contact/icone-signal.svg?v=dispo-2"
-                        alt=""
-                        width="560"
-                        height="160"
-                        decoding="async">
-                    <h2 class="contact-panel__title">Sur Signal</h2>
-                </div>
-                <p class="contact-panel__lead">Échangez en toute confidentialité.</p>
-                <p class="contact-panel__text">Messagerie et appels hautement sécurisés grâce au chiffrement de bout en bout. Discutez directement avec moi.</p>
-                <div class="contact-panel__signal-row">
-                    <a
-                        class="contact-panel__qr"
-                        href="https://signal.me/#eu/eMQDsLR4J5RsTX5u9DFFXiJTztq7CQgzHd_HFuCDbXTUvaRpvoZKaogABhO3iwLw"
-                        target="_blank"
-                        rel="noopener noreferrer">
-                        <img src="../assets/contact/signal-qr.png" alt="Code QR Signal — artisanfm.48" width="512" height="512" decoding="async">
-                    </a>
-                    <p class="contact-panel__id contact-panel__id--signal">artisanfm.48</p>
+                <div class="contact-panel__body">
+                    <div class="contact-panel__head">
+                        <img
+                            class="contact-panel__icon contact-panel__icon--signal"
+                            src="../assets/contact/icone-signal.svg?v=dispo-2"
+                            alt=""
+                            width="560"
+                            height="160"
+                            decoding="async">
+                        <h2 class="contact-panel__title contact-panel__title--signal"><span class="contact-panel__title-line">Par message ou</span><span class="contact-panel__title-line">par appel <span class="contact-panel__title-keep">sur mobile</span></span></h2>
+                    </div>
+                    <p class="contact-panel__text">Vos messages et vos appels sont chiffrés de bout en bout.</p>
+                    <div class="contact-panel__signal-row">
+                        <a
+                            class="contact-panel__qr"
+                            href="https://signal.me/#eu/eMQDsLR4J5RsTX5u9DFFXiJTztq7CQgzHd_HFuCDbXTUvaRpvoZKaogABhO3iwLw"
+                            target="_blank"
+                            rel="noopener noreferrer">
+                            <img src="../assets/contact/signal-qr.png" alt="Code QR Signal — artisanfm.48" width="512" height="512" decoding="async">
+                        </a>
+                        <p class="contact-panel__id contact-panel__id--signal">artisanfm.48</p>
+                    </div>
                 </div>
                 <div class="contact-panel__actions">
                     <a
                         class="btn btn-primary contact-panel__btn-signal"
                         href="https://signal.me/#eu/eMQDsLR4J5RsTX5u9DFFXiJTztq7CQgzHd_HFuCDbXTUvaRpvoZKaogABhO3iwLw"
                         target="_blank"
-                        rel="noopener noreferrer">Ouvrir Signal</a>
+                        rel="noopener noreferrer">M’écrire ou m’appeler</a>
+                </div>
+                <div class="contact-panel__help contact-panel__signal-help">
+                    <p class="contact-panel__help-title">Vous n’avez pas Signal ? L’application est gratuite.</p>
+                    <p>Sur mobile · <a href="https://signal.org/fr/download/android/" target="_blank" rel="noopener noreferrer">Android</a> · <a href="https://signal.org/fr/download/ios/" target="_blank" rel="noopener noreferrer">iPhone</a></p>
+                    <p>Sur ordinateur · <a href="https://signal.org/fr/download/windows/" target="_blank" rel="noopener noreferrer">Windows</a> · <a href="https://signal.org/fr/download/macos/" target="_blank" rel="noopener noreferrer">Mac</a> · <a href="https://signal.org/fr/download/linux/" target="_blank" rel="noopener noreferrer">Linux</a></p>
+                    <p>Sur ordinateur, associez Signal à l’application sur votre téléphone.</p>
                 </div>
             </article>
         </div>
@@ -157,10 +170,11 @@
     </main>
 
     <footer class="site-footer">
-        <p>&copy; ArtisanFM 2026</p>
+        <p class="site-footer__copy">&copy; ArtisanFM 2026</p>
+        <p class="site-footer__links"><a href="/politique-confidentialite/?from=contact">Politique de confidentialité</a><a href="#afm-privacy-choices" data-afm-privacy-choices>Gérer mes choix de confidentialité</a></p>
     </footer>
-    <script src="../js/afm-audio.js?v=icon-css-1"></script>
-    <script src="../js/nav.js?v=abs-nav-1"></script>
-    <script src="../js/consent-analytics.js?v=lead-1" defer></script>
+    <script src="../js/afm-audio.js?v=music-stats-1"></script>
+    <script src="../js/nav.js?v=mobile-1"></script>
+    <script src="../js/consent-analytics.js?v=privacy-8" defer></script>
 </body>
 </html>

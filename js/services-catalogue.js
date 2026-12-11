@@ -1,0 +1,661 @@
+(function () {
+    var DATA_URL = "/data/services-catalogue.json?v=cat-1386-1";
+    var PAGE_SIZE = 20;
+    var CART_KEY = "afm.catalogueCart";
+    var VIEW_KEY = "afm.catalogueView";
+    var AUTRE_KEY = "afm.demandeAutre";
+    var root = document.getElementById("services-catalogue");
+    if (!root) return;
+
+    var searchInput = root.querySelector("[data-catalogue-search]");
+    var clearBtn = root.querySelector("[data-catalogue-clear]");
+    var filterSelect = root.querySelector("[data-catalogue-filter]");
+    var familySelect = root.querySelector("[data-catalogue-family]");
+    var countEl = root.querySelector("[data-catalogue-count]");
+    var resultsEl = root.querySelector("[data-catalogue-results]");
+    var emptyEl = root.querySelector("[data-catalogue-empty]");
+    var pagerEl = root.querySelector("[data-catalogue-pager]");
+    var prevBtn = root.querySelector("[data-catalogue-prev]");
+    var nextBtn = root.querySelector("[data-catalogue-next]");
+    var rangeEl = root.querySelector("[data-catalogue-range]");
+    var pageEl = root.querySelector("[data-catalogue-page]");
+    var statusEl = root.querySelector("[data-catalogue-status]");
+    var backBtn = root.querySelector("[data-catalogue-back]");
+    var autreBox = root.querySelector("[data-catalogue-autre]");
+    var autreText = root.querySelector("[data-catalogue-autre-text]");
+    var autreLink = root.querySelector("[data-catalogue-autre-link]");
+    var cartPanel = root.querySelector("[data-catalogue-cart]");
+    var cartOpenBtn = root.querySelector("[data-catalogue-cart-open]");
+    var cartCloseBtn = root.querySelector("[data-catalogue-cart-close]");
+    var cartCountEl = root.querySelector("[data-catalogue-cart-count]");
+    var cartListEl = root.querySelector("[data-catalogue-cart-list]");
+    var cartEmptyEl = root.querySelector("[data-catalogue-cart-empty]");
+    var cartSubmitEl = root.querySelector("[data-catalogue-cart-submit]");
+
+    var data = null;
+    var filtered = [];
+    var page = 1;
+    var searchTrackTimer = null;
+    var lastSearchSignature = "";
+    var cart = [];
+    var byId = {};
+
+    function trackCatalogue(name, params) {
+        if (!window.AFM_ANALYTICS || typeof window.AFM_ANALYTICS.track !== "function") return;
+        var payload = params && typeof params === "object" ? params : {};
+        var safe = {};
+        Object.keys(payload).forEach(function (key) {
+            if (key === "search_term" || key === "demande" || key === "texte" || key === "query") return;
+            safe[key] = payload[key];
+        });
+        window.AFM_ANALYTICS.track(name, safe);
+    }
+
+    function scheduleSearchTrack() {
+        if (searchTrackTimer) window.clearTimeout(searchTrackTimer);
+        searchTrackTimer = window.setTimeout(trackSearchResults, 900);
+    }
+
+    function trackSearchResults() {
+        if (!searchInput) return;
+        var raw = String(searchInput.value || "").trim();
+        if (raw.length < 2) return;
+        var count = filtered.length;
+        var signature = raw.length + "|" + count + "|" + (filterSelect ? filterSelect.value : "");
+        if (signature === lastSearchSignature) return;
+        lastSearchSignature = signature;
+        var params = {
+            results_count: count,
+            department_code: filterSelect ? filterSelect.value : "",
+            product_code: filtered[0] ? filtered[0].codeProduit : ""
+        };
+        trackCatalogue("view_search_results", params);
+        if (count === 0) trackCatalogue("catalogue_search_empty", { results_count: 0 });
+    }
+
+    function indexServices() {
+        byId = {};
+        (data.services || []).forEach(function (service) {
+            byId[service.id] = service;
+            byId[service.codeProduit] = service;
+        });
+    }
+
+    function resolveCartId(id) {
+        var value = String(id || "").trim();
+        if (!value || !data) return value;
+        if (byId[value]) return byId[value].id;
+        var mapped = data.correspondances && data.correspondances[value];
+        if (mapped && mapped.type === "service") return mapped.id;
+        return value;
+    }
+
+    function loadCart() {
+        try {
+            var raw = localStorage.getItem(CART_KEY);
+            var parsed = raw ? JSON.parse(raw) : [];
+            if (!Array.isArray(parsed)) return [];
+            var seen = {};
+            var out = [];
+            parsed.forEach(function (item) {
+                if (!item || !item.id || !item.title) return;
+                var id = resolveCartId(item.id);
+                if (seen[id]) return;
+                seen[id] = true;
+                var service = byId[id];
+                out.push({
+                    id: String(id),
+                    title: String(item.title),
+                    codeProduit: service ? service.codeProduit : String(item.codeProduit || ""),
+                    identifiantTechnique: service ? service.identifiantTechnique : String(item.identifiantTechnique || id)
+                });
+            });
+            return out;
+        } catch (e) {
+            return [];
+        }
+    }
+
+    function saveCart() {
+        try {
+            localStorage.setItem(CART_KEY, JSON.stringify(cart));
+        } catch (e) {}
+    }
+
+    function cartIndex(id) {
+        for (var i = 0; i < cart.length; i++) {
+            if (cart[i].id === id) return i;
+        }
+        return -1;
+    }
+
+    function isInCart(id) {
+        return cartIndex(id) !== -1;
+    }
+
+    function addToCart(id, title) {
+        if (!id || isInCart(id)) return;
+        var service = byId[id];
+        cart.push({
+            id: String(id),
+            title: String(title || id),
+            codeProduit: service ? service.codeProduit : "",
+            identifiantTechnique: service ? service.identifiantTechnique : String(id)
+        });
+        saveCart();
+        syncCartUi();
+        trackCatalogue("catalogue_cart_add", {
+            item_id: id,
+            product_code: service ? service.codeProduit : "",
+            department_code: service ? service.departementCode : ""
+        });
+    }
+
+    function removeFromCart(id) {
+        var idx = cartIndex(id);
+        if (idx === -1) return;
+        var service = byId[id];
+        cart.splice(idx, 1);
+        saveCart();
+        syncCartUi();
+        trackCatalogue("catalogue_cart_remove", {
+            item_id: id,
+            product_code: service ? service.codeProduit : ""
+        });
+    }
+
+    function toggleCartItem(id, title) {
+        if (isInCart(id)) removeFromCart(id);
+        else {
+            addToCart(id, title);
+            var service = byId[id];
+            trackCatalogue("catalogue_service_select", {
+                item_id: id,
+                product_code: service ? service.codeProduit : "",
+                department_code: service ? service.departementCode : ""
+            });
+        }
+    }
+
+    function cartSoumissionUrl() {
+        var params = new URLSearchParams();
+        params.set("services", cart.map(function (item) { return item.id; }).join(","));
+        params.set("serviceNames", cart.map(function (item) { return item.title; }).join("||"));
+        params.set("productCodes", cart.map(function (item) { return item.codeProduit || ""; }).join(","));
+        params.set("technicalIds", cart.map(function (item) { return item.identifiantTechnique || item.id; }).join(","));
+        params.set("from", "catalogue");
+        return "/soumission/?" + params.toString() + "#soumissionForm";
+    }
+
+    function rowAddLabel(title, added) {
+        var name = title || "ce service";
+        return added ? "Retirer « " + name + " » du panier" : "Ajouter « " + name + " » au panier";
+    }
+
+    function syncCardButtons() {
+        if (!resultsEl) return;
+        var buttons = resultsEl.querySelectorAll("[data-cart-toggle]");
+        for (var i = 0; i < buttons.length; i++) {
+            var btn = buttons[i];
+            var id = btn.getAttribute("data-cart-toggle");
+            var title = btn.getAttribute("data-cart-title") || "";
+            var added = isInCart(id);
+            var label = rowAddLabel(title, added);
+            btn.classList.toggle("is-added", added);
+            btn.setAttribute("aria-pressed", added ? "true" : "false");
+            btn.setAttribute("aria-label", label);
+            btn.setAttribute("title", label);
+            btn.innerHTML = added ? '<span aria-hidden="true">✓</span>' : '<span aria-hidden="true">+</span>';
+        }
+    }
+
+    function syncCartUi() {
+        var n = cart.length;
+        if (cartCountEl) {
+            cartCountEl.textContent = String(n);
+            cartCountEl.hidden = n === 0;
+        }
+        if (cartOpenBtn) {
+            cartOpenBtn.setAttribute("aria-label", n ? "Ouvrir le panier de services (" + n + ")" : "Ouvrir le panier de services");
+            cartOpenBtn.classList.toggle("has-items", n > 0);
+        }
+        if (cartListEl) {
+            cartListEl.innerHTML = !n ? "" : cart.map(function (item) {
+                return (
+                    '<li class="catalogue-cart__item">' +
+                    '<span class="catalogue-cart__item-title">' + escapeHtml(item.title) + "</span>" +
+                    '<button type="button" class="catalogue-cart__remove" data-cart-remove="' + escapeHtml(item.id) +
+                    '" title="Retirer ce service du panier" aria-label="Retirer ce service du panier">' +
+                    '<span class="catalogue-cart__remove-icon" aria-hidden="true">×</span></button></li>'
+                );
+            }).join("");
+        }
+        if (cartEmptyEl) cartEmptyEl.hidden = n > 0;
+        if (cartSubmitEl) {
+            cartSubmitEl.hidden = n === 0;
+            cartSubmitEl.setAttribute("href", n ? cartSoumissionUrl() : "/soumission/#soumissionForm");
+            cartSubmitEl.textContent = n <= 1 ? "Demander une évaluation" : "Demander une évaluation (" + n + ")";
+        }
+        syncCardButtons();
+    }
+
+    function setCartOpen(open) {
+        if (!cartPanel) return;
+        cartPanel.hidden = !open;
+        if (cartOpenBtn) cartOpenBtn.setAttribute("aria-expanded", open ? "true" : "false");
+        if (open && cartCloseBtn) cartCloseBtn.focus();
+    }
+
+    function saveView() {
+        try {
+            sessionStorage.setItem(VIEW_KEY, JSON.stringify({
+                category: filterSelect ? filterSelect.value : "",
+                sousFamille: familySelect ? familySelect.value : "",
+                q: searchInput ? searchInput.value : ""
+            }));
+        } catch (e) {}
+    }
+
+    function restoreView() {
+        try {
+            var raw = sessionStorage.getItem(VIEW_KEY);
+            if (!raw) return;
+            var hash = (window.location.hash || "").replace(/^#/, "");
+            var params = new URLSearchParams(window.location.search);
+            if (hash || params.get("q") || params.get("search") || params.get("service") || params.get("cat") || params.get("category")) return;
+            var view = JSON.parse(raw);
+            if (view.category && filterSelect && !filterSelect.value) filterSelect.value = view.category;
+            fillFamilies();
+            if (view.sousFamille && familySelect) familySelect.value = view.sousFamille;
+            if (view.q && searchInput && !searchInput.value) searchInput.value = view.q;
+        } catch (e) {}
+    }
+
+    function fillFamilies() {
+        if (!familySelect || !data) return;
+        var current = familySelect.value;
+        var category = filterSelect ? filterSelect.value : "";
+        familySelect.innerHTML = '<option value="">Toutes les sous-familles</option>';
+        (data.sousFamilles || []).forEach(function (family) {
+            if (category && family.category !== category) return;
+            var opt = document.createElement("option");
+            opt.value = family.nom;
+            opt.textContent = family.nom;
+            familySelect.appendChild(opt);
+        });
+        if (current) familySelect.value = current;
+        familySelect.hidden = false;
+    }
+
+    function fillFilters() {
+        if (!filterSelect || !data) return;
+        var current = filterSelect.value;
+        filterSelect.innerHTML = '<option value="">Tous les départements</option>';
+        data.categories.forEach(function (c) {
+            var opt = document.createElement("option");
+            opt.value = c.id;
+            opt.textContent = c.label;
+            filterSelect.appendChild(opt);
+        });
+        var autre = document.createElement("option");
+        autre.value = "autre";
+        autre.textContent = "Autre";
+        filterSelect.appendChild(autre);
+        if (current) filterSelect.value = current;
+        fillFamilies();
+    }
+
+    function formatCount(value) {
+        return String(value).replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+    }
+
+    function hidePager() {
+        if (pagerEl) pagerEl.hidden = true;
+    }
+
+    function updatePager(total, start, end, pages) {
+        if (!pagerEl) return;
+        if (!total) {
+            hidePager();
+            return;
+        }
+        pagerEl.hidden = false;
+        if (rangeEl) rangeEl.textContent = formatCount(start + 1) + "–" + formatCount(end) + " sur " + formatCount(total);
+        if (pageEl) pageEl.textContent = "Page " + formatCount(page) + " sur " + formatCount(pages);
+        if (prevBtn) prevBtn.disabled = page <= 1;
+        if (nextBtn) nextBtn.disabled = page >= pages;
+    }
+
+    function updateAutre(show) {
+        if (!autreBox) return;
+        autreBox.hidden = !show;
+        if (autreText && searchInput && String(searchInput.value || "").trim()) autreText.value = searchInput.value;
+        syncAutreLink();
+    }
+
+    function syncAutreLink() {
+        if (!autreLink) return;
+        var text = autreText ? autreText.value : "";
+        try { sessionStorage.setItem(AUTRE_KEY, text); } catch (e) {}
+        autreLink.setAttribute("href", "/soumission/?from=autre&categorie=autre#soumissionForm");
+    }
+
+    function applyFilters() {
+        if (!data) return;
+        var cat = filterSelect ? filterSelect.value : "";
+        var family = familySelect ? familySelect.value : "";
+        var q = searchInput ? searchInput.value : "";
+        if (cat === "autre") {
+            filtered = [];
+            page = 1;
+            if (resultsEl) resultsEl.innerHTML = "";
+            if (countEl) countEl.textContent = "Catégorie Autre";
+            if (statusEl) statusEl.textContent = "Catégorie Autre";
+            if (emptyEl) emptyEl.hidden = true;
+            hidePager();
+            updateAutre(true);
+            if (backBtn) backBtn.hidden = false;
+            saveView();
+            return;
+        }
+        var engine = window.AFM_CATALOGUE_SEARCH;
+        var matches = engine.search(data, q, { category: cat, sousFamille: family });
+        filtered = matches.map(function (item) { return item.service; });
+        page = 1;
+        render();
+        updateAutre(!filtered.length || !q ? !filtered.length && String(q || "").trim().length > 0 : false);
+        if (backBtn) backBtn.hidden = !(cat || family || String(q || "").trim());
+        saveView();
+        if (cat) {
+            trackCatalogue("catalogue_department_view", { department_code: cat });
+        }
+        if (family) {
+            trackCatalogue("catalogue_subfamily_view", { department_code: cat, subfamily: family });
+        }
+    }
+
+    function cardHtml(service) {
+        var confirmNote = "";
+        if (service.category === "modifications-code") {
+            confirmNote = '<p class="catalogue-row__note">Accès au code source généralement requis. Faisabilité à confirmer.</p>';
+        } else if (service.confirm) {
+            confirmNote = '<p class="catalogue-row__note">Faisabilité à confirmer selon votre contexte.</p>';
+        }
+        var conditions = service.conditionsPubliques
+            ? '<p class="catalogue-row__note">' + escapeHtml(service.conditionsPubliques) + "</p>"
+            : "";
+        var added = isInCart(service.id);
+        var label = rowAddLabel(service.title, added);
+        return (
+            '<article class="catalogue-row" data-service-id="' + escapeHtml(service.id) +
+            '" data-product-code="' + escapeHtml(service.codeProduit) + '">' +
+            '<h3 class="catalogue-row__title">' + escapeHtml(service.title) + "</h3>" +
+            '<div class="catalogue-row__body">' +
+            '<p class="catalogue-row__family">' + escapeHtml(service.departement + " · " + service.sousFamille) + "</p>" +
+            '<p class="catalogue-row__desc">' + escapeHtml(service.description) + "</p>" +
+            conditions + confirmNote +
+            "</div>" +
+            '<button type="button" class="catalogue-row__add' + (added ? " is-added" : "") +
+            '" data-cart-toggle="' + escapeHtml(service.id) +
+            '" data-cart-title="' + escapeHtml(service.title) +
+            '" aria-pressed="' + (added ? "true" : "false") +
+            '" aria-label="' + escapeHtml(label) +
+            '" title="' + escapeHtml(label) + '">' +
+            (added ? '<span aria-hidden="true">✓</span>' : '<span aria-hidden="true">+</span>') +
+            "</button></article>"
+        );
+    }
+
+    function escapeHtml(str) {
+        return String(str)
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;");
+    }
+
+    function goToPage(nextPage) {
+        var pages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+        if (nextPage < 1 || nextPage > pages || nextPage === page) return;
+        page = nextPage;
+        render();
+        if (resultsEl && typeof resultsEl.scrollIntoView === "function") {
+            resultsEl.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+    }
+
+    function render() {
+        var total = filtered.length;
+        if (countEl) {
+            countEl.textContent = total === 0 ? "Aucun résultat" : total === 1 ? "1 résultat" : formatCount(total) + " résultats";
+        }
+        if (!total) {
+            resultsEl.innerHTML = "";
+            page = 1;
+            hidePager();
+            if (emptyEl) emptyEl.hidden = false;
+            if (statusEl) statusEl.textContent = "Aucun service ne correspond à votre recherche.";
+            return;
+        }
+        if (emptyEl) emptyEl.hidden = true;
+        var pages = Math.max(1, Math.ceil(total / PAGE_SIZE));
+        if (page > pages) page = pages;
+        if (page < 1) page = 1;
+        var start = (page - 1) * PAGE_SIZE;
+        var end = Math.min(start + PAGE_SIZE, total);
+        var html = "";
+        for (var i = start; i < end; i++) html += cardHtml(filtered[i]);
+        resultsEl.innerHTML = html;
+        updatePager(total, start, end, pages);
+        if (statusEl) statusEl.textContent = formatCount(start + 1) + "–" + formatCount(end) + " sur " + formatCount(total) + " interventions.";
+        filtered.slice(start, end).forEach(function (service) {
+            trackCatalogue("catalogue_service_view", {
+                item_id: service.id,
+                product_code: service.codeProduit,
+                department_code: service.departementCode
+            });
+        });
+        syncCardButtons();
+    }
+
+    function categoryFromHash(hash) {
+        if (!hash || !data) return "";
+        for (var i = 0; i < data.categories.length; i++) {
+            var cat = data.categories[i];
+            if (cat.id === hash || cat.code === hash || (cat.aliases || []).indexOf(hash) !== -1) return cat.id;
+        }
+        if (hash === "autre") return "autre";
+        return "";
+    }
+
+    function readQueryParams() {
+        try {
+            var params = new URLSearchParams(window.location.search);
+            var q = params.get("q") || params.get("search");
+            var cat = params.get("cat") || params.get("category") || params.get("departement");
+            var service = params.get("service") || params.get("id") || params.get("code");
+            var hash = (window.location.hash || "").replace(/^#/, "");
+            if (q && searchInput) searchInput.value = q;
+            if (!cat && hash) cat = categoryFromHash(hash);
+            if (cat && filterSelect) {
+                var mapped = categoryFromHash(cat) || cat;
+                filterSelect.value = mapped;
+            }
+            if (service && searchInput) {
+                var resolved = data.correspondances && data.correspondances[service];
+                if (resolved && resolved.type === "multiple") {
+                    searchInput.value = service;
+                } else if (resolved && resolved.type === "service") {
+                    searchInput.value = resolved.codeProduit || service;
+                } else {
+                    searchInput.value = service;
+                }
+            }
+        } catch (e) {}
+    }
+
+    function onRootClick(e) {
+        var prev = e.target.closest("[data-catalogue-prev]");
+        if (prev && root.contains(prev)) {
+            e.preventDefault();
+            goToPage(page - 1);
+            return;
+        }
+        var next = e.target.closest("[data-catalogue-next]");
+        if (next && root.contains(next)) {
+            e.preventDefault();
+            goToPage(page + 1);
+        }
+    }
+
+    function onResultsClick(e) {
+        var toggle = e.target.closest("[data-cart-toggle]");
+        if (!toggle) return;
+        e.preventDefault();
+        var serviceId = toggle.getAttribute("data-cart-toggle");
+        var serviceTitle = toggle.getAttribute("data-cart-title");
+        var wasInCart = isInCart(serviceId);
+        toggleCartItem(serviceId, serviceTitle);
+        if (!wasInCart) {
+            var service = byId[serviceId];
+            trackCatalogue("search_select", {
+                item_id: serviceId,
+                product_code: service ? service.codeProduit : "",
+                results_count: filtered.length
+            });
+        }
+    }
+
+    function onCartClick(e) {
+        var remove = e.target.closest("[data-cart-remove]");
+        if (remove) {
+            e.preventDefault();
+            removeFromCart(remove.getAttribute("data-cart-remove"));
+        }
+    }
+
+    function syncClearButton() {
+        if (!clearBtn || !searchInput) return;
+        var hasText = String(searchInput.value || "").length > 0;
+        clearBtn.hidden = !hasText;
+        clearBtn.disabled = !hasText;
+    }
+
+    function clearSearchOnly() {
+        if (!searchInput) return;
+        searchInput.value = "";
+        syncClearButton();
+        applyFilters();
+        searchInput.focus();
+    }
+
+    function goBack() {
+        if (searchInput) searchInput.value = "";
+        if (familySelect) familySelect.value = "";
+        if (filterSelect) filterSelect.value = "";
+        fillFamilies();
+        syncClearButton();
+        applyFilters();
+        try { sessionStorage.removeItem(VIEW_KEY); } catch (e) {}
+    }
+
+    function bind() {
+        if (searchInput) {
+            searchInput.addEventListener("input", function () {
+                syncClearButton();
+                applyFilters();
+                scheduleSearchTrack();
+            });
+            searchInput.addEventListener("keydown", function (e) {
+                if (e.key === "Escape" && searchInput.value) {
+                    e.preventDefault();
+                    clearSearchOnly();
+                }
+            });
+        }
+        if (clearBtn) clearBtn.addEventListener("click", clearSearchOnly);
+        if (filterSelect) {
+            filterSelect.addEventListener("change", function () {
+                if (familySelect) familySelect.value = "";
+                fillFamilies();
+                applyFilters();
+            });
+        }
+        if (familySelect) familySelect.addEventListener("change", applyFilters);
+        if (backBtn) backBtn.addEventListener("click", goBack);
+        if (autreText) autreText.addEventListener("input", syncAutreLink);
+        if (autreLink) {
+            autreLink.addEventListener("click", function () {
+                syncAutreLink();
+                trackCatalogue("catalogue_autre_request", { department_code: "autre", reserved_department: "99" });
+            });
+        }
+        if (cartSubmitEl) {
+            cartSubmitEl.addEventListener("click", function () {
+                trackCatalogue("catalogue_soumission_start", {
+                    item_count: cart.length,
+                    product_code: cart.map(function (item) { return item.codeProduit; }).filter(Boolean).join(",")
+                });
+            });
+        }
+        root.addEventListener("click", onRootClick);
+        if (resultsEl) resultsEl.addEventListener("click", onResultsClick);
+        if (cartPanel) cartPanel.addEventListener("click", onCartClick);
+        if (cartOpenBtn) {
+            cartOpenBtn.addEventListener("click", function () {
+                setCartOpen(cartPanel ? cartPanel.hidden : true);
+            });
+        }
+        if (cartCloseBtn) {
+            cartCloseBtn.addEventListener("click", function () {
+                setCartOpen(false);
+                if (cartOpenBtn) cartOpenBtn.focus();
+            });
+        }
+        document.addEventListener("keydown", onDocKey);
+    }
+
+    function onDocKey(e) {
+        if (e.key === "Escape" && cartPanel && !cartPanel.hidden) setCartOpen(false);
+    }
+
+    function init(payload) {
+        data = payload;
+        indexServices();
+        cart = loadCart();
+        saveCart();
+        fillFilters();
+        restoreView();
+        readQueryParams();
+        fillFamilies();
+        bind();
+        syncClearButton();
+        syncCartUi();
+        applyFilters();
+        if (searchInput && String(searchInput.value || "").trim().length >= 2) scheduleSearchTrack();
+    }
+
+    fetch(DATA_URL, { credentials: "same-origin" })
+        .then(function (r) {
+            if (!r.ok) throw new Error("catalogue " + r.status);
+            return r.json();
+        })
+        .then(init)
+        .catch(function () {
+            if (statusEl) statusEl.textContent = "Impossible de charger le catalogue pour le moment.";
+            if (emptyEl) {
+                emptyEl.hidden = false;
+                emptyEl.textContent = "Le catalogue n’a pas pu être chargé. Réessayez dans un instant.";
+            }
+        });
+
+    if (window.AFM_CLEANUPS) {
+        window.AFM_CLEANUPS.push(function () {
+            document.removeEventListener("keydown", onDocKey);
+            root.removeEventListener("click", onRootClick);
+            data = null;
+            filtered = [];
+            cart = [];
+        });
+    }
+})();

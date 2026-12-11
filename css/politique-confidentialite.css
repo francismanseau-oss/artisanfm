@@ -1,0 +1,243 @@
+/* Politique de confidentialité — lisibilité, mobile, identité Artisan FM */
+
+.privacy-page {
+    --privacy-navy: #002d58;
+    --privacy-cyan: #00adef;
+    --privacy-ink: #1a3048;
+    --privacy-muted: #4a647c;
+    --privacy-line: rgba(0, 45, 88, 0.12);
+    --privacy-measure: 42rem;
+}
+
+.privacy-hero {
+    max-width: var(--privacy-measure);
+    margin: 0 auto 2rem;
+    text-align: left;
+}
+
+.privacy-hero h1 {
+    margin: 0 0 0.65rem;
+    color: var(--privacy-navy);
+    font-family: var(--display, "Segoe UI", sans-serif);
+    font-size: clamp(1.55rem, 3.2vw, 2.05rem);
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+}
+
+.privacy-hero__tagline {
+    margin: 0 0 0.85rem;
+    color: var(--privacy-navy);
+    font-size: 1.05rem;
+    font-weight: 600;
+    line-height: 1.45;
+}
+
+.privacy-hero__updated {
+    margin: 0;
+    color: var(--privacy-muted);
+    font-size: 0.92rem;
+}
+
+.privacy-doc {
+    max-width: var(--privacy-measure);
+    margin: 0 auto;
+    color: var(--privacy-ink);
+}
+
+.privacy-doc section {
+    margin: 0 0 1.85rem;
+    padding-bottom: 1.55rem;
+    border-bottom: 1px solid var(--privacy-line);
+}
+
+.privacy-doc section:last-of-type {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.privacy-doc h2 {
+    margin: 0 0 0.75rem;
+    color: var(--privacy-navy);
+    font-family: var(--display, "Segoe UI", sans-serif);
+    font-size: 1.15rem;
+    font-weight: 700;
+    line-height: 1.35;
+}
+
+.privacy-doc p,
+.privacy-doc li {
+    margin: 0 0 0.7rem;
+    font-size: 1.02rem;
+    line-height: 1.7;
+}
+
+.privacy-doc ul {
+    margin: 0.35rem 0 0.85rem;
+    padding-left: 1.25rem;
+}
+
+.privacy-doc li {
+    margin-bottom: 0.45rem;
+}
+
+.privacy-doc a {
+    color: var(--privacy-cyan);
+    font-weight: 600;
+    text-underline-offset: 0.14em;
+}
+
+.privacy-doc a:hover {
+    color: var(--privacy-navy);
+}
+
+.privacy-contact {
+    margin-top: 0.85rem;
+    padding: 1rem 1.1rem;
+    border: 1px solid rgba(0, 173, 239, 0.35);
+    border-radius: 14px;
+    background: rgba(234, 246, 252, 0.65);
+}
+
+.privacy-contact p {
+    margin: 0 0 0.4rem;
+}
+
+.privacy-contact p:last-child {
+    margin-bottom: 0;
+}
+
+.privacy-closing {
+    margin: 2rem auto 0;
+    max-width: var(--privacy-measure);
+    text-align: center;
+}
+
+.privacy-closing__brand {
+    margin: 0 0 0.35rem;
+    color: var(--privacy-navy);
+    font-family: var(--display, "Segoe UI", sans-serif);
+    font-size: 1.15rem;
+    font-weight: 700;
+}
+
+.privacy-closing__line {
+    margin: 0;
+    color: var(--privacy-navy);
+    font-weight: 600;
+    line-height: 1.45;
+}
+
+.privacy-doc sup a {
+    font-size: 0.75em;
+    font-weight: 700;
+    text-decoration: none;
+    padding: 0.1em 0.25em;
+    border-radius: 0.25em;
+    color: var(--privacy-navy);
+    background: rgba(0, 173, 239, 0.12);
+}
+
+.privacy-doc sup a:hover,
+.privacy-doc #ref-I:target,
+.privacy-doc [id^="ref-"]:target,
+.privacy-doc [id^="appel-"]:target {
+    outline: 2px solid var(--privacy-cyan);
+    outline-offset: 3px;
+}
+
+.privacy-doc [id^="ref-"] {
+    display: inline-block;
+    min-width: 0.4em;
+    min-height: 1em;
+    scroll-margin-top: 5.5rem;
+}
+
+.privacy-doc [id^="appel-"] {
+    scroll-margin-top: 5.5rem;
+}
+
+.privacy-refs p {
+    font-size: 0.95rem;
+    line-height: 1.65;
+    overflow-wrap: anywhere;
+}
+
+.privacy-back {
+    max-width: var(--privacy-measure);
+    margin: 0 auto 1.25rem;
+}
+
+.privacy-back--bottom {
+    margin: 1.75rem auto 0;
+}
+
+.privacy-back__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    min-height: 2.5rem;
+    padding: 0.35rem 0.15rem;
+    color: var(--privacy-navy);
+    font-family: var(--display, "Segoe UI", sans-serif);
+    font-size: 0.95rem;
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 0.16em;
+}
+
+.privacy-back__link::before {
+    content: "←";
+    color: var(--privacy-cyan);
+    text-decoration: none;
+}
+
+.privacy-back__link:hover {
+    color: #003a6e;
+}
+
+.privacy-back__link:focus-visible {
+    outline: 3px solid var(--privacy-cyan);
+    outline-offset: 3px;
+    border-radius: 4px;
+}
+
+/* Vue lecture (iframe depuis le formulaire) */
+html.privacy-lecture .site-header,
+html.privacy-lecture .site-footer,
+body.privacy-lecture .site-header,
+body.privacy-lecture .site-footer {
+    display: none !important;
+}
+
+/* Hauteur contrainte + overflow : le document doit défiler dans l’iframe (pas clipper). */
+html.privacy-lecture {
+    height: 100%;
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+
+html.privacy-lecture body,
+body.privacy-lecture {
+    min-height: 100%;
+    height: auto;
+    overflow-x: hidden;
+    background: #fff;
+}
+
+body.privacy-lecture .privacy-hero {
+    margin-top: 0.5rem;
+}
+
+html.privacy-lecture .privacy-doc [id^="ref-"],
+html.privacy-lecture .privacy-doc [id^="appel-"] {
+    scroll-margin-top: 0.35rem;
+}
+
+@media (max-width: 640px) {
+    .privacy-doc p,
+    .privacy-doc li {
+        font-size: 1rem;
+        line-height: 1.65;
+    }
+}

@@ -3,6 +3,9 @@
  * Compatible Gmail / Outlook (tables + CSS inline).
  */
 (function (global) {
+    var MESSAGE_OPENING = "Bonjour M. Manseau,";
+    var MESSAGE_CLOSING = "Je vous remercie de votre attention.\n\nCordialement,";
+
     var BUDGET_LABELS = {
         "moins-500": "Moins de 500 $",
         "500-1499": "500 $ à 1 499 $",
@@ -76,6 +79,21 @@
         var raw = String(signalId || "").trim().replace(/^@/, "");
         if (!raw || raw === "—") return "";
         return "https://signal.me/#u/" + encodeURIComponent(raw);
+    }
+
+    function stripAutoFormulas(text) {
+        return String(text || "")
+            .replace(/^\s*Bonjour M\. Manseau,\s*/i, "")
+            .replace(
+                /\s*Je vous remercie de votre attention\.\s*Cordialement,\s*$/i,
+                ""
+            )
+            .trim();
+    }
+
+    function closingWithName(data) {
+        var name = String((data && data.clientName) || "").trim();
+        return name ? MESSAGE_CLOSING + "\n" + name : MESSAGE_CLOSING;
     }
 
     function emailLinkHtml(email) {
@@ -220,10 +238,13 @@
             /* Espace sous en-tête */
             '<tr><td style="height:20px;line-height:20px;font-size:1px;">&nbsp;</td></tr>' +
             section("Coordonnées", coords) +
+            '<tr><td style="padding:0 24px 16px 24px;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.6;color:#244b69;">' +
+            escapeHtml(MESSAGE_OPENING) +
+            "</td></tr>" +
             section(
                 "Besoins",
                 '<p style="margin:0;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.6;color:#244b69;">' +
-                    nl2br(data.needDescription || "—") +
+                    nl2br(stripAutoFormulas(data.needDescription) || "—") +
                     "</p>"
             ) +
             section("Projet", projetInner) +
@@ -244,8 +265,34 @@
                 '<p style="margin:0;font-family:Arial,Helvetica,sans-serif;font-size:15px;color:#244b69;">' +
                     escapeHtml(budget) +
                     "</p>" +
-                    '<p style="margin:12px 0 0 0;font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:1.45;color:#3d6a8c;">Montant indicatif fourni par le client — ce n’est ni une soumission ni une promesse de prix.</p>'
+                    '<p style="margin:12px 0 0 0;font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:1.45;color:#3d6a8c;">Montant indicatif fourni par le client — ce n’est pas l’estimation du prix après analyse.</p>'
             ) +
+            (data.attachmentCount
+                ? section(
+                      "Images jointes",
+                      '<p style="margin:0;font-family:Arial,Helvetica,sans-serif;font-size:15px;color:#244b69;">' +
+                          escapeHtml(
+                              String(data.attachmentCount) +
+                                  " image" +
+                                  (data.attachmentCount > 1 ? "s" : "") +
+                                  (data.attachmentTotalBytes
+                                      ? " — " +
+                                        (data.attachmentTotalBytes / (1024 * 1024)).toLocaleString(
+                                            "fr-CA",
+                                            {
+                                                minimumFractionDigits: 1,
+                                                maximumFractionDigits: 1
+                                            }
+                                        ) +
+                                        " Mo / 25 Mo"
+                                      : "")
+                          ) +
+                          "</p>"
+                  )
+                : "") +
+            '<tr><td style="padding:8px 24px 0 24px;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.6;color:#244b69;">' +
+            nl2br(closingWithName(data)) +
+            "</td></tr>" +
             /* Espacement obligatoire ≥ 2 lignes vides après le budget */
             '<tr><td style="padding:8px 24px 0 24px;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:24px;color:#eaf6fc;">&nbsp;<br>&nbsp;<br>&nbsp;</td></tr>' +
             '<tr><td style="padding:0 24px 32px 24px;">' +
@@ -266,6 +313,8 @@
         var signalUrl = signalHref(signalRaw);
         var lines = [];
         lines.push("Nouvelle demande — Artisan FM");
+        lines.push("");
+        lines.push(MESSAGE_OPENING);
         lines.push("");
         lines.push("— Coordonnées —");
         lines.push("Nom : " + (data.clientName || ""));
@@ -289,7 +338,7 @@
         }
         lines.push("");
         lines.push("— Besoins —");
-        lines.push(data.needDescription || "");
+        lines.push(stripAutoFormulas(data.needDescription) || "");
         lines.push("");
         lines.push("— Projet —");
         (data.selections || []).forEach(function (item) {
@@ -316,6 +365,7 @@
                     : "Non précisé")
         );
         lines.push("");
+        lines.push(closingWithName(data));
         lines.push("");
         lines.push("");
         return lines.join("\n");
@@ -324,6 +374,8 @@
     global.ArtisanSoumissionMail = {
         buildHtml: buildHtml,
         buildText: buildText,
+        MESSAGE_OPENING: MESSAGE_OPENING,
+        MESSAGE_CLOSING: MESSAGE_CLOSING,
         BUDGET_LABELS: BUDGET_LABELS,
         TIMELINE_LABELS: TIMELINE_LABELS
     };

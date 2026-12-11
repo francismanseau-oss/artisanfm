@@ -24,9 +24,9 @@
     <meta name="twitter:image" content="https://artisanfm.ca/assets/brand/og-artisan-fm.png?v=og-frame-1">
     <link rel="icon" href="../assets/brand/favicon.png?v=logo-hex-1" type="image/png">
     <link rel="apple-touch-icon" href="../assets/brand/apple-touch-icon.png?v=logo-hex-1">
-    <link rel="stylesheet" href="../css/theme-lumineux.css?v=hamburger-1">
+    <link rel="stylesheet" href="../css/theme-lumineux.css?v=mobile-1">
     <link rel="stylesheet" href="../css/afm-audio-nav.css?v=tap-1">
-    <link rel="stylesheet" href="../css/services.css?v=services-7-2">
+    <link rel="stylesheet" href="../css/services.css?v=mobile-1">
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -57,7 +57,7 @@
           },
           "mainEntity": {
             "@type": "ItemList",
-            "numberOfItems": 7,
+            "numberOfItems": 9,
             "itemListElement": [
               {
                 "@type": "ListItem",
@@ -81,10 +81,10 @@
                 "position": 2,
                 "item": {
                   "@type": "Service",
-                  "name": "Modifications de sites Web et logiciels",
-                  "serviceType": "Modifications de sites Web et logiciels",
+                  "name": "Modifications de sites Web",
+                  "serviceType": "Modifications de sites Web",
                   "url": "https://artisanfm.ca/services/#modifications",
-                  "description": "Correction, adaptation et amélioration de sites Web ou d’outils existants, ajout de formulaires personnalisés, filtres ou gestion d’inventaire selon faisabilité.",
+                  "description": "Correction, adaptation et amélioration de sites Web existants, ajout de formulaires, filtres ou contenus selon faisabilité.",
                   "provider": { "@id": "https://artisanfm.ca/#artisan-fm" },
                   "areaServed": { "@type": "AdministrativeArea", "name": "Québec" },
                   "offers": {
@@ -96,6 +96,23 @@
               {
                 "@type": "ListItem",
                 "position": 3,
+                "item": {
+                  "@type": "Service",
+                  "name": "Modifications de logiciels et applications (accès au code source)",
+                  "serviceType": "Modifications de logiciels et applications",
+                  "url": "https://artisanfm.ca/services/#modifications-code",
+                  "description": "Évolution ou correction de logiciels et applications existants lorsque l’accès au code source est fourni, après évaluation de faisabilité.",
+                  "provider": { "@id": "https://artisanfm.ca/#artisan-fm" },
+                  "areaServed": { "@type": "AdministrativeArea", "name": "Québec" },
+                  "offers": {
+                    "@type": "Offer",
+                    "priceSpecification": { "@type": "UnitPriceSpecification", "price": 95, "priceCurrency": "CAD", "unitCode": "HUR" }
+                  }
+                }
+              },
+              {
+                "@type": "ListItem",
+                "position": 4,
                 "item": {
                   "@type": "Service",
                   "name": "Création de sites Web",
@@ -112,7 +129,7 @@
               },
               {
                 "@type": "ListItem",
-                "position": 4,
+                "position": 5,
                 "item": {
                   "@type": "Service",
                   "name": "Développement de logiciels sur mesure",
@@ -129,7 +146,7 @@
               },
               {
                 "@type": "ListItem",
-                "position": 5,
+                "position": 6,
                 "item": {
                   "@type": "Service",
                   "name": "Développement d’applications sur mesure",
@@ -146,7 +163,24 @@
               },
               {
                 "@type": "ListItem",
-                "position": 6,
+                "position": 7,
+                "item": {
+                  "@type": "Service",
+                  "name": "Conception et évolution de plateformes numériques",
+                  "serviceType": "Conception et évolution de plateformes numériques",
+                  "url": "https://artisanfm.ca/services/#plateformes",
+                  "description": "Conception, regroupement et évolution de plateformes numériques qui réunissent les outils et les informations d’une activité.",
+                  "provider": { "@id": "https://artisanfm.ca/#artisan-fm" },
+                  "areaServed": { "@type": "AdministrativeArea", "name": "Québec" },
+                  "offers": {
+                    "@type": "Offer",
+                    "priceSpecification": { "@type": "UnitPriceSpecification", "price": 95, "priceCurrency": "CAD", "unitCode": "HUR" }
+                  }
+                }
+              },
+              {
+                "@type": "ListItem",
+                "position": 8,
                 "item": {
                   "@type": "Service",
                   "name": "Interconnexion d’outils numériques",
@@ -163,7 +197,7 @@
               },
               {
                 "@type": "ListItem",
-                "position": 7,
+                "position": 9,
                 "item": {
                   "@type": "Service",
                   "name": "Automatisation des processus",
@@ -197,8 +231,8 @@
         <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><span class="nav-toggle__bars" aria-hidden="true"><span></span><span></span><span></span></span></button>
         <nav class="site-nav" id="site-nav" data-root="../" data-active="services" aria-label="Navigation principale">
             <a href="/">L'Atelier</a>
-            <a href="/realisations/">Réalisations</a>
             <a href="/services/" aria-current="page">Services</a>
+            <a href="/realisations/">Réalisations</a>
             <a href="/soumission/">Évaluation</a>
             <a href="/a-propos/">À propos</a>
             <a href="/contact/">Contact</a>
@@ -206,115 +240,109 @@
     </header>
 
     <main id="contenu">
-        <header class="services-intro">
-            <h1>Services</h1>
-            <p class="services-intro__lead">J’accompagne à distance les PME et les professionnels du Québec pour dépanner, faire évoluer ou concevoir leurs outils numériques. Sélectionnez un service pour consulter son détail.</p>
-            <p class="services-intro__eval">Chaque demande fait l’objet d’une évaluation préalable afin de vérifier la faisabilité, la portée et les conditions du mandat.</p>
-        </header>
+        <section class="services-catalogue" id="services-catalogue" aria-labelledby="catalogue-titre">
+            <h1 id="catalogue-titre" class="services-catalogue__title">Catalogue de services</h1>
+            <p class="services-catalogue__lead">Un problème à résoudre, une idée à concrétiser ou un outil à améliorer&nbsp;? Explorez nos services ou décrivez simplement ce que vous recherchez.</p>
 
-        <section class="service-accordion" aria-label="Liste des services">
-            <article class="service-card" id="depannage">
-                <h2 class="service-card__heading">
-                    <button class="service-card__trigger" type="button" aria-expanded="false" aria-controls="panel-depannage" id="trigger-depannage">
-                        <span class="service-card__title">Dépannage numérique</span>
-                        <span class="service-card__icon" aria-hidden="true"></span>
-                    </button>
-                </h2>
-                <div class="service-card__panel" id="panel-depannage" role="region" aria-labelledby="trigger-depannage" hidden="until-found">
-                    <p>Diagnostic de problèmes sur vos sites Web, formulaires et outils numériques existants. J’identifie la cause d’un blocage ou d’un dysfonctionnement et je propose une intervention réalisable, sans tout remplacer inutilement.</p>
-                    <ul class="service-card__points">
-                        <li>Correction d’erreurs ou de bogues sur un site Web existant.</li>
-                        <li>Résolution de problèmes de formulaires ou de fonctionnalités.</li>
-                        <li>Analyse des problèmes de communication entre différents outils.</li>
-                    </ul>
+            <div class="catalogue-toolbar">
+                <div class="catalogue-controls">
+                    <div class="catalogue-search">
+                        <label class="visually-hidden" for="catalogue-search">Rechercher une intervention</label>
+                        <div class="catalogue-search__field">
+                            <input
+                                id="catalogue-search"
+                                class="catalogue-search__input"
+                                type="search"
+                                data-catalogue-search
+                                placeholder="Ex. : bouton brisé, site lent, transfert DNS…"
+                                autocomplete="off"
+                                enterkeyhint="search"
+                                autofocus>
+                            <button
+                                type="button"
+                                class="catalogue-search__clear"
+                                data-catalogue-clear
+                                aria-label="Effacer la recherche"
+                                hidden>
+                                <span class="catalogue-search__clear-icon" aria-hidden="true">×</span>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="catalogue-filter-wrap">
+                        <label class="visually-hidden" for="catalogue-filter">Catégorie</label>
+                        <select id="catalogue-filter" class="catalogue-filter" data-catalogue-filter aria-label="Filtrer par catégorie">
+                            <option value="">Tous les départements</option>
+                        </select>
+                    </div>
+                    <div class="catalogue-filter-wrap">
+                        <label class="visually-hidden" for="catalogue-family">Sous-famille</label>
+                        <select id="catalogue-family" class="catalogue-filter" data-catalogue-family aria-label="Filtrer par sous-famille">
+                            <option value="">Toutes les sous-familles</option>
+                        </select>
+                    </div>
                 </div>
-            </article>
+                <button type="button" class="catalogue-back" data-catalogue-back hidden>Retour au catalogue</button>
+                <div class="catalogue-meta-row">
+                    <div class="catalogue-meta" aria-live="polite">
+                        <span data-catalogue-count>Chargement…</span>
+                    </div>
+                    <button
+                        type="button"
+                        class="catalogue-cart-btn"
+                        data-catalogue-cart-open
+                        aria-expanded="false"
+                        aria-controls="catalogue-cart"
+                        aria-label="Ouvrir le panier de services">
+                        <svg class="catalogue-cart-btn__icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
+                            <path fill="currentColor" d="M7 18a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm10 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM6.2 6l.4 2h12.7l-1.2 6H8.1L6.2 6Zm-.9-2H3v2h1.6l2.7 12.1A2 2 0 0 0 9.3 20h9.2v-2H9.3l-.2-1h9.5a1 1 0 0 0 1-.8l1.5-7.5A1 1 0 0 0 20.1 6H7.4l-.3-1.4A1 1 0 0 0 6.1 4H5.3Z"/>
+                        </svg>
+                        <span class="catalogue-cart-btn__label">Panier</span>
+                        <span class="catalogue-cart-btn__count" data-catalogue-cart-count hidden>0</span>
+                    </button>
+                </div>
 
-            <article class="service-card" id="modifications">
-                <h2 class="service-card__heading">
-                    <button class="service-card__trigger" type="button" aria-expanded="false" aria-controls="panel-modifications" id="trigger-modifications">
-                        <span class="service-card__title">Modifications de sites Web et logiciels</span>
-                        <span class="service-card__icon" aria-hidden="true"></span>
-                    </button>
-                </h2>
-                <div class="service-card__panel" id="panel-modifications" role="region" aria-labelledby="trigger-modifications" hidden="until-found">
-                    <p>Corriger, adapter ou améliorer un site ou un outil déjà en place, et y ajouter des fonctionnalités ciblées selon la faisabilité.</p>
-                    <ul class="service-card__points">
-                        <li>Mise à jour de fonctionnalités, amélioration de l’affichage et de l’ergonomie.</li>
-                        <li>Ajout d’un formulaire personnalisé ou d’options de recherche, de filtrage et de classement.</li>
-                        <li>Ajout d’une gestion d’inventaire pour une boutique en ligne, lorsque le système existant le permet.</li>
-                    </ul>
-                </div>
-            </article>
+                <aside
+                    class="catalogue-cart"
+                    id="catalogue-cart"
+                    data-catalogue-cart
+                    hidden
+                    aria-label="Panier de services">
+                    <div class="catalogue-cart__head">
+                        <h2 class="catalogue-cart__title">Panier de services</h2>
+                        <button type="button" class="catalogue-cart__close" data-catalogue-cart-close aria-label="Fermer le panier">Fermer</button>
+                    </div>
+                    <p class="catalogue-cart__hint">Préparez votre demande d’évaluation — aucun paiement en ligne.</p>
+                    <ul class="catalogue-cart__list" data-catalogue-cart-list></ul>
+                    <p class="catalogue-cart__empty" data-catalogue-cart-empty>Aucun service sélectionné.</p>
+                    <div class="catalogue-cart__actions">
+                        <a class="btn btn-primary catalogue-cart__submit" data-catalogue-cart-submit href="/soumission/#soumissionForm" hidden>Demander une évaluation</a>
+                    </div>
+                </aside>
+            </div>
+            <p class="catalogue-status" data-catalogue-status aria-live="polite"></p>
 
-            <article class="service-card" id="sites-web">
-                <h2 class="service-card__heading">
-                    <button class="service-card__trigger" type="button" aria-expanded="false" aria-controls="panel-sites-web" id="trigger-sites-web">
-                        <span class="service-card__title">Création de sites Web</span>
-                        <span class="service-card__icon" aria-hidden="true"></span>
-                    </button>
-                </h2>
-                <div class="service-card__panel" id="panel-sites-web" role="region" aria-labelledby="trigger-sites-web" hidden="until-found">
-                    <p>Conception et adaptation de sites Web selon les besoins de votre entreprise : sites vitrines, boutiques en ligne ou plateformes Web personnalisées, avec une présentation claire et un référencement technique adapté.</p>
-                    <p>Selon vos besoins, un espace d’administration sécurisé peut être intégré sur mesure pour gérer vos contenus, commandes ou inventaires depuis un ordinateur, une tablette ou un téléphone.</p>
+            <div class="catalogue-results" data-catalogue-results></div>
+            <p class="catalogue-empty" data-catalogue-empty hidden>Aucun résultat pour cette recherche. Essayez d’autres mots ou effacez les filtres.</p>
+            <div class="catalogue-autre" data-catalogue-autre hidden>
+                <h2 class="catalogue-autre__title">Aucun service ne correspond&nbsp;?</h2>
+                <p>Décrivez votre besoin. Le texte original de votre demande sera conservé.</p>
+                <label class="visually-hidden" for="catalogue-autre-text">Votre demande</label>
+                <textarea id="catalogue-autre-text" class="catalogue-autre__text" data-catalogue-autre-text rows="4" maxlength="5000"></textarea>
+                <a class="btn btn-primary" data-catalogue-autre-link href="/soumission/?from=autre&amp;categorie=autre#soumissionForm">Transmettre cette demande</a>
+            </div>
+            <nav class="catalogue-pager" data-catalogue-pager hidden aria-label="Pagination du catalogue">
+                <button type="button" class="catalogue-pager__btn" data-catalogue-prev aria-label="Page précédente">←</button>
+                <div class="catalogue-pager__info">
+                    <span data-catalogue-range></span>
+                    <span data-catalogue-page></span>
                 </div>
-            </article>
-
-            <article class="service-card" id="logiciels">
-                <h2 class="service-card__heading">
-                    <button class="service-card__trigger" type="button" aria-expanded="false" aria-controls="panel-logiciels" id="trigger-logiciels">
-                        <span class="service-card__title">Développement de logiciels sur mesure</span>
-                        <span class="service-card__icon" aria-hidden="true"></span>
-                    </button>
-                </h2>
-                <div class="service-card__panel" id="panel-logiciels" role="region" aria-labelledby="trigger-logiciels" hidden="until-found">
-                    <p>Création de logiciels et d’outils sur mesure pour simplifier votre travail, organiser vos informations, effectuer des calculs ou faciliter votre gestion quotidienne.</p>
-                    <p>Chaque solution est adaptée à vos besoins et à votre façon de travailler, après une évaluation de sa faisabilité.</p>
-                </div>
-            </article>
-
-            <article class="service-card" id="applications">
-                <h2 class="service-card__heading">
-                    <button class="service-card__trigger" type="button" aria-expanded="false" aria-controls="panel-applications" id="trigger-applications">
-                        <span class="service-card__title">Développement d’applications sur mesure</span>
-                        <span class="service-card__icon" aria-hidden="true"></span>
-                    </button>
-                </h2>
-                <div class="service-card__panel" id="panel-applications" role="region" aria-labelledby="trigger-applications" hidden="until-found">
-                    <p>Création d’applications sur mesure pour simplifier vos tâches, consulter et gérer vos informations ou répondre à des besoins particuliers de votre entreprise.</p>
-                    <p>Chaque application est conçue pour être pratique, intuitive et adaptée à votre utilisation quotidienne, après une évaluation de sa faisabilité.</p>
-                </div>
-            </article>
-
-            <article class="service-card" id="interconnexion">
-                <h2 class="service-card__heading">
-                    <button class="service-card__trigger" type="button" aria-expanded="false" aria-controls="panel-interconnexion" id="trigger-interconnexion">
-                        <span class="service-card__title">Interconnexion d’outils numériques</span>
-                        <span class="service-card__icon" aria-hidden="true"></span>
-                    </button>
-                </h2>
-                <div class="service-card__panel" id="panel-interconnexion" role="region" aria-labelledby="trigger-interconnexion" hidden="until-found">
-                    <p>Relier vos outils existants (site Web, formulaires, applications ou logiciels) pour faciliter la circulation des données et réduire les doubles saisies, lorsque les interfaces disponibles le permettent.</p>
-                    <p>Par exemple, une demande ou une commande sur votre site peut transmettre directement les informations utiles vers votre outil de suivi ou votre courriel.</p>
-                </div>
-            </article>
-
-            <article class="service-card" id="automatisation">
-                <h2 class="service-card__heading">
-                    <button class="service-card__trigger" type="button" aria-expanded="false" aria-controls="panel-automatisation" id="trigger-automatisation">
-                        <span class="service-card__title">Automatisation des processus</span>
-                        <span class="service-card__icon" aria-hidden="true"></span>
-                    </button>
-                </h2>
-                <div class="service-card__panel" id="panel-automatisation" role="region" aria-labelledby="trigger-automatisation" hidden="until-found">
-                    <p>Automatiser des tâches répétitives et des processus simples — transfert de données, génération de documents, calculs, classement ou mises à jour — après validation du besoin et des contraintes techniques.</p>
-                </div>
-            </article>
+                <button type="button" class="catalogue-pager__btn" data-catalogue-next aria-label="Page suivante">→</button>
+            </nav>
         </section>
 
         <section class="services-footer-cta" aria-labelledby="services-cta-titre">
-            <h2 id="services-cta-titre" class="services-footer-cta__title">Un besoin précis ou une question sur la faisabilité&nbsp;?</h2>
-            <p class="services-footer-cta__text">Décrivez votre situation dans le formulaire d’évaluation. Les tarifs horaires et les conditions de facturation y sont détaillés en toute transparence.</p>
+            <h2 id="services-cta-titre" class="services-footer-cta__title">Besoin particulier&nbsp;?</h2>
+            <p class="services-footer-cta__text">Votre demande n’apparaît pas dans le catalogue, ou vous préférez décrire la situation librement&nbsp;? Demandez une évaluation — les tarifs horaires et les conditions y sont détaillés en toute transparence.</p>
             <div class="services-footer-cta__actions">
                 <a class="btn btn-primary" href="/soumission/">Demander une évaluation</a>
             </div>
@@ -323,12 +351,14 @@
     </main>
 
     <footer class="site-footer">
-        <p>&copy; ArtisanFM 2026</p>
+        <p class="site-footer__copy">&copy; ArtisanFM 2026</p>
+        <p class="site-footer__links"><a href="/politique-confidentialite/?from=services">Politique de confidentialité</a><a href="#afm-privacy-choices" data-afm-privacy-choices>Gérer mes choix de confidentialité</a></p>
     </footer>
 
-    <script src="../js/afm-audio.js?v=icon-css-1"></script>
-    <script src="../js/nav.js?v=abs-nav-1"></script>
-    <script src="../js/services-accordion.js?v=services-7-2" defer></script>
-    <script src="../js/consent-analytics.js?v=lead-1" defer></script>
+    <script src="../js/afm-audio.js?v=music-stats-1"></script>
+    <script src="../js/nav.js?v=mobile-1"></script>
+    <script src="../js/catalogue-recherche.js?v=mobile-1" defer></script>
+    <script src="../js/services-catalogue.js?v=mobile-1" defer></script>
+    <script src="../js/consent-analytics.js?v=privacy-8" defer></script>
 </body>
 </html>
