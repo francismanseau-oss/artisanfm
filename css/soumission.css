@@ -706,6 +706,12 @@
     flex-shrink: 0;
 }
 
+.attach-drop__icon img {
+    display: block;
+    width: auto;
+    height: 32px;
+}
+
 .attach-drop__text {
     display: grid;
     gap: 0.1rem;
@@ -1418,6 +1424,18 @@
 
     .form-actions .btn {
         width: 100%;
+    }
+}
+
+@media (max-width: 640px) {
+    .page-soumission label.attach-drop__hit {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+    }
+
+    .catalogue-needs__list li {
+        overflow-wrap: anywhere;
     }
 }
 

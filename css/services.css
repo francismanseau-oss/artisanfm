@@ -913,3 +913,34 @@ body.page-services.theme-lumineux main#contenu {
         height: 2.55rem;
     }
 }
+
+@media (max-width: 640px) {
+    .services-catalogue {
+        padding: 1.05rem 0.85rem 1.25rem;
+    }
+
+    .catalogue-search__input,
+    .catalogue-filter {
+        max-width: 100%;
+    }
+
+    .catalogue-row__title,
+    .catalogue-row__desc,
+    .catalogue-row__family {
+        overflow-wrap: anywhere;
+    }
+
+    .catalogue-pager {
+        gap: 0.45rem 0.55rem;
+        padding: 0 0.15rem;
+    }
+
+    .catalogue-pager__btn {
+        min-width: 2.85rem;
+        min-height: 2.75rem;
+    }
+
+    .catalogue-cart__item {
+        align-items: flex-start;
+    }
+}
