@@ -551,6 +551,21 @@
         syncPickers();
     }
 
+    function displayReference(service) {
+        var families = (data && data.sousFamilles) || [];
+        var familyNumber = "";
+        for (var i = 0; i < families.length; i++) {
+            if (families[i].category === service.category && families[i].nom === service.sousFamille) {
+                familyNumber = String(families[i].id || "").split("-")[1] || "";
+                break;
+            }
+        }
+        var department = String(service.departementCode || "");
+        var serviceNumber = String(service.codeProduit || "").split("-").pop() || "";
+        if (!department || !familyNumber || !serviceNumber) return "";
+        return department + "-" + familyNumber + "-" + serviceNumber;
+    }
+
     function cardHtml(service) {
         var confirmNote = "";
         if (service.category === "modifications-code") {
@@ -563,12 +578,16 @@
             : "";
         var added = isInCart(service.id);
         var label = rowAddLabel(service.title, added);
+        var reference = displayReference(service);
         return (
             '<article class="catalogue-row" data-service-id="' + escapeHtml(service.id) +
-            '" data-product-code="' + escapeHtml(service.codeProduit) + '">' +
-            '<h3 class="catalogue-row__title">' + escapeHtml(service.title) + "</h3>" +
+            '" data-product-code="' + escapeHtml(service.codeProduit) +
+            '" data-display-ref="' + escapeHtml(reference) + '">' +
+            '<h3 class="catalogue-row__title">' +
+            (reference ? '<span class="catalogue-row__ref" aria-hidden="true">' + escapeHtml(reference) + "</span>" : "") +
+            '<span class="visually-hidden">' + escapeHtml(service.departement + ", " + service.sousFamille) + ". </span>" +
+            escapeHtml(service.title) + "</h3>" +
             '<div class="catalogue-row__body">' +
-            '<p class="catalogue-row__family">' + escapeHtml(service.departement + " · " + service.sousFamille) + "</p>" +
             '<p class="catalogue-row__desc">' + escapeHtml(service.description) + "</p>" +
             conditions + confirmNote +
             "</div>" +

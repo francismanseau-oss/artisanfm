@@ -341,11 +341,15 @@ body.page-services.theme-lumineux main#contenu {
     align-items: stretch;
 }
 
-.catalogue-row__family {
-    margin: 0;
+.catalogue-row__ref {
+    display: block;
+    margin: 0 0 0.08rem;
     color: var(--profond-soft);
-    font-size: 0.8rem;
-    line-height: 1.35;
+    font-family: inherit;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    line-height: 1.15;
 }
 
 .catalogue-autre {
@@ -1012,7 +1016,7 @@ body.page-services.theme-lumineux main#contenu {
 
     .catalogue-row__title,
     .catalogue-row__desc,
-    .catalogue-row__family {
+    .catalogue-row__ref {
         overflow-wrap: anywhere;
     }
 
