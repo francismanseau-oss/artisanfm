@@ -123,11 +123,7 @@
       var id = href.slice(1);
       if (!document.getElementById(id)) return;
       event.preventDefault();
-      if (window.history && typeof window.history.replaceState === "function") {
-        window.history.replaceState(null, "", href);
-      } else {
-        window.location.hash = href;
-      }
+      window.location.hash = href;
       scrollToHash(href);
     });
     window.addEventListener("hashchange", function () {

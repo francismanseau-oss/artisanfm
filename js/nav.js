@@ -404,6 +404,7 @@
         );
 
         window.addEventListener("popstate", function () {
+            if (!pathToPageId(location.pathname)) return;
             softNavigate(location.href, false);
         });
     }
