@@ -215,17 +215,6 @@ function departmentNav(categories, currentId) {
   return `        <nav class="departement-nav" aria-label="Départements du catalogue">\n            ${links.join("\n            ")}\n        </nav>`;
 }
 
-function servicesNav(categories) {
-  const links = [
-    `                <a href="/services/departements/">Parcourir les départements</a>`,
-    ...categories.map(
-      (category) =>
-        `                <a href="/services/departements/${esc(category.id)}/">${esc(category.label)}</a>`
-    )
-  ];
-  return `<nav class="catalogue-departements-nav" aria-label="Départements du catalogue">\n${links.join("\n")}\n            </nav>`;
-}
-
 function parseLastmods(xml) {
   const map = {};
   const re = /<loc>([^<]+)<\/loc>\s*(?:<lastmod>([^<]+)<\/lastmod>)?/g;
@@ -369,10 +358,9 @@ if (fs.existsSync(outDir)) {
 }
 
 const servicesHtml = readIfExists(servicesPath);
-const nextNav = servicesNav(categories);
 const updatedServices = servicesHtml.replace(
-  /<nav class="catalogue-departements-nav"[\s\S]*?<\/nav>/,
-  nextNav
+  /\s*<nav class="catalogue-departements-nav"[\s\S]*?<\/nav>\s*/,
+  "\n\n            "
 );
 if (updatedServices && updatedServices !== servicesHtml) {
   fs.writeFileSync(servicesPath, updatedServices, "utf8");

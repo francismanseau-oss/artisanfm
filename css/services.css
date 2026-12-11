@@ -439,20 +439,6 @@ body.page-services.theme-lumineux main#contenu {
     color: var(--profond-soft);
 }
 
-.catalogue-departements-nav {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.4rem 0.85rem;
-    margin: 0.15rem 0 0.85rem;
-}
-
-.catalogue-departements-nav a {
-    color: var(--profond);
-    font-size: 0.92rem;
-    font-weight: 600;
-    text-underline-offset: 0.14em;
-}
-
 .catalogue-picker {
     display: none;
     position: relative;
