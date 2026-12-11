@@ -10,21 +10,24 @@ Tarif : 95 $ CA / heure (tous services)
 ## Pages principales
 
 - [L'Atelier (accueil)](https://artisanfm.ca/) : présentation d'Artisan FM et du noyau numérique.
-- [Services](https://artisanfm.ca/services/) : détail des services numériques offerts.
+- [Services](https://artisanfm.ca/services/) : catalogue interactif des services numériques.
+- [Départements](https://artisanfm.ca/services/departements/) : catalogue public classé par département.
 - [Réalisations](https://artisanfm.ca/realisations/) : projets (sites, applications, logiciels).
 - [Évaluation](https://artisanfm.ca/soumission/) : tarification horaire et demande d'évaluation.
 - [À propos](https://artisanfm.ca/a-propos/) : parcours de Francis Manseau et philosophie.
 - [Contact](https://artisanfm.ca/contact/) : courriel et Signal pour échanger sur un projet.
 
-## Services
+## Départements
 
-- Dépannage numérique
-- Modifications de sites Web et logiciels
-- Création de sites Web
-- Développement de logiciels sur mesure
-- Développement d'applications sur mesure
-- Interconnexion d'outils numériques
-- Automatisation des processus
+- [Dépannage numérique](https://artisanfm.ca/services/departements/depannage/) : 53 services.
+- [Modifications de sites Web](https://artisanfm.ca/services/departements/modifications/) : 133 services.
+- [Modifications de logiciels et applications](https://artisanfm.ca/services/departements/modifications-code/) : 56 services.
+- [Création de sites Web](https://artisanfm.ca/services/departements/sites-web/) : 76 services.
+- [Développement de logiciels sur mesure](https://artisanfm.ca/services/departements/logiciels/) : 186 services.
+- [Développement d’applications sur mesure](https://artisanfm.ca/services/departements/applications/) : 178 services.
+- [Conception et évolution de plateformes numériques](https://artisanfm.ca/services/departements/plateformes/) : 269 services.
+- [Interconnexion d’outils numériques](https://artisanfm.ca/services/departements/interconnexion/) : 203 services.
+- [Automatisation des processus](https://artisanfm.ca/services/departements/automatisation/) : 232 services.
 
 ## Zone desservie
 

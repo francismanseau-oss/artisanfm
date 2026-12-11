@@ -39,6 +39,160 @@
     var lastSearchSignature = "";
     var cart = [];
     var byId = {};
+    var lastDepartmentTracked = null;
+    var lastFamilyTracked = null;
+    var seenServiceViews = {};
+    var pickerDocBound = false;
+
+    function familyNameCounts() {
+        var counts = {};
+        ((data && data.sousFamilles) || []).forEach(function (family) {
+            counts[family.nom] = (counts[family.nom] || 0) + 1;
+        });
+        return counts;
+    }
+
+    function departmentLabels() {
+        var labels = {};
+        ((data && data.categories) || []).forEach(function (category) {
+            labels[category.id] = category.label;
+        });
+        return labels;
+    }
+
+    function closePickers(except) {
+        root.querySelectorAll(".catalogue-picker").forEach(function (picker) {
+            if (except && picker === except) return;
+            var button = picker.querySelector(".catalogue-picker__button");
+            var list = picker.querySelector(".catalogue-picker__list");
+            if (button) button.setAttribute("aria-expanded", "false");
+            if (list) list.hidden = true;
+        });
+    }
+
+    function syncPicker(select) {
+        if (!select) return;
+        var wrap = select.closest(".catalogue-filter-wrap");
+        if (!wrap) return;
+        var picker = wrap.querySelector(".catalogue-picker");
+        if (!picker) {
+            picker = document.createElement("div");
+            picker.className = "catalogue-picker";
+            picker.innerHTML =
+                '<button type="button" class="catalogue-picker__button" aria-haspopup="listbox" aria-expanded="false"></button>' +
+                '<ul class="catalogue-picker__list" role="listbox" hidden></ul>';
+            wrap.appendChild(picker);
+            var button = picker.querySelector(".catalogue-picker__button");
+            var list = picker.querySelector(".catalogue-picker__list");
+            button.id = select.id + "-picker";
+            list.id = select.id + "-list";
+            button.setAttribute("aria-controls", list.id);
+            var label = wrap.querySelector(".catalogue-filter__label");
+            if (label) {
+                if (!label.id) label.id = select.id + "-label";
+                button.setAttribute("aria-labelledby", label.id);
+                label.addEventListener("click", function (event) {
+                    if (!window.matchMedia("(max-width: 640px)").matches) return;
+                    event.preventDefault();
+                    button.focus();
+                });
+            }
+            button.addEventListener("click", function () {
+                var open = button.getAttribute("aria-expanded") === "true";
+                closePickers();
+                if (!open) {
+                    button.setAttribute("aria-expanded", "true");
+                    list.hidden = false;
+                    var selected = list.querySelector('[aria-selected="true"]') || list.querySelector(".catalogue-picker__option");
+                    if (selected) selected.focus();
+                }
+            });
+            button.addEventListener("keydown", function (event) {
+                if (event.key === "ArrowDown" || event.key === "Enter" || event.key === " ") {
+                    event.preventDefault();
+                    button.click();
+                }
+            });
+            list.addEventListener("keydown", function (event) {
+                var options = Array.prototype.slice.call(list.querySelectorAll(".catalogue-picker__option"));
+                var index = options.indexOf(document.activeElement);
+                if (event.key === "Escape") {
+                    event.preventDefault();
+                    closePickers();
+                    button.focus();
+                } else if (event.key === "ArrowDown") {
+                    event.preventDefault();
+                    (options[Math.min(options.length - 1, index + 1)] || options[0]).focus();
+                } else if (event.key === "ArrowUp") {
+                    event.preventDefault();
+                    (options[Math.max(0, index - 1)] || options[0]).focus();
+                } else if (event.key === "Home") {
+                    event.preventDefault();
+                    if (options[0]) options[0].focus();
+                } else if (event.key === "End") {
+                    event.preventDefault();
+                    if (options.length) options[options.length - 1].focus();
+                } else if (event.key === "Enter" || event.key === " ") {
+                    event.preventDefault();
+                    if (document.activeElement && document.activeElement.classList.contains("catalogue-picker__option")) {
+                        document.activeElement.click();
+                    }
+                }
+            });
+        }
+        var button = picker.querySelector(".catalogue-picker__button");
+        var list = picker.querySelector(".catalogue-picker__list");
+        var selected = select.options[select.selectedIndex];
+        button.textContent = selected ? selected.textContent : "";
+        list.innerHTML = "";
+        Array.prototype.forEach.call(select.options, function (option, index) {
+            var item = document.createElement("li");
+            item.setAttribute("role", "none");
+            var choice = document.createElement("button");
+            choice.type = "button";
+            choice.className = "catalogue-picker__option";
+            choice.setAttribute("role", "option");
+            choice.setAttribute("aria-selected", index === select.selectedIndex ? "true" : "false");
+            choice.textContent = option.textContent;
+            choice.addEventListener("click", function () {
+                select.selectedIndex = index;
+                select.dispatchEvent(new Event("change", { bubbles: true }));
+                closePickers();
+                button.focus();
+            });
+            item.appendChild(choice);
+            list.appendChild(item);
+        });
+    }
+
+    function syncPickerAccess() {
+        var mobile = window.matchMedia("(max-width: 640px)").matches;
+        [filterSelect, familySelect].forEach(function (select) {
+            if (!select) return;
+            if (mobile) {
+                select.setAttribute("aria-hidden", "true");
+                select.setAttribute("tabindex", "-1");
+            } else {
+                select.removeAttribute("aria-hidden");
+                select.removeAttribute("tabindex");
+            }
+        });
+    }
+
+    function syncPickers() {
+        syncPicker(filterSelect);
+        syncPicker(familySelect);
+        syncPickerAccess();
+        if (!pickerDocBound) {
+            pickerDocBound = true;
+            document.addEventListener("click", function (event) {
+                if (!event.target.closest || !event.target.closest(".catalogue-picker")) closePickers();
+            });
+            document.addEventListener("keydown", function (event) {
+                if (event.key === "Escape") closePickers();
+            });
+        }
+    }
 
     function trackCatalogue(name, params) {
         if (!window.AFM_ANALYTICS || typeof window.AFM_ANALYTICS.track !== "function") return;
@@ -274,17 +428,33 @@
     function fillFamilies() {
         if (!familySelect || !data) return;
         var current = familySelect.value;
+        var currentText = familySelect.options[familySelect.selectedIndex]
+            ? familySelect.options[familySelect.selectedIndex].textContent
+            : "";
         var category = filterSelect ? filterSelect.value : "";
+        var counts = familyNameCounts();
+        var labels = departmentLabels();
         familySelect.innerHTML = '<option value="">Toutes les sous-familles</option>';
         (data.sousFamilles || []).forEach(function (family) {
             if (category && family.category !== category) return;
             var opt = document.createElement("option");
             opt.value = family.nom;
-            opt.textContent = family.nom;
+            opt.textContent = counts[family.nom] > 1
+                ? family.nom + " — " + (labels[family.category] || family.category)
+                : family.nom;
             familySelect.appendChild(opt);
         });
         if (current) familySelect.value = current;
+        if (current && currentText) {
+            for (var fi = 0; fi < familySelect.options.length; fi++) {
+                if (familySelect.options[fi].textContent === currentText) {
+                    familySelect.selectedIndex = fi;
+                    break;
+                }
+            }
+        }
         familySelect.hidden = false;
+        syncPickers();
     }
 
     function fillFilters() {
@@ -303,6 +473,7 @@
         filterSelect.appendChild(autre);
         if (current) filterSelect.value = current;
         fillFamilies();
+        syncPickers();
     }
 
     function formatCount(value) {
@@ -366,12 +537,18 @@
         updateAutre(!filtered.length || !q ? !filtered.length && String(q || "").trim().length > 0 : false);
         if (backBtn) backBtn.hidden = !(cat || family || String(q || "").trim());
         saveView();
-        if (cat) {
+        if (cat && cat !== lastDepartmentTracked) {
+            lastDepartmentTracked = cat;
             trackCatalogue("catalogue_department_view", { department_code: cat });
         }
-        if (family) {
+        if (!cat) lastDepartmentTracked = "";
+        var familyKey = cat + "|" + family;
+        if (family && familyKey !== lastFamilyTracked) {
+            lastFamilyTracked = familyKey;
             trackCatalogue("catalogue_subfamily_view", { department_code: cat, subfamily: family });
         }
+        if (!family) lastFamilyTracked = "";
+        syncPickers();
     }
 
     function cardHtml(service) {
@@ -449,6 +626,15 @@
         updatePager(total, start, end, pages);
         if (statusEl) statusEl.textContent = formatCount(start + 1) + "–" + formatCount(end) + " sur " + formatCount(total) + " interventions.";
         filtered.slice(start, end).forEach(function (service) {
+            var viewKey = [
+                service.id,
+                page,
+                filterSelect ? filterSelect.value : "",
+                familySelect ? familySelect.value : "",
+                searchInput ? String(searchInput.value || "").trim() : ""
+            ].join("|");
+            if (seenServiceViews[viewKey]) return;
+            seenServiceViews[viewKey] = true;
             trackCatalogue("catalogue_service_view", {
                 item_id: service.id,
                 product_code: service.codeProduit,
@@ -581,7 +767,10 @@
                 applyFilters();
             });
         }
-        if (familySelect) familySelect.addEventListener("change", applyFilters);
+        if (familySelect) familySelect.addEventListener("change", function () {
+            applyFilters();
+        });
+        syncPickers();
         if (backBtn) backBtn.addEventListener("click", goBack);
         if (autreText) autreText.addEventListener("input", syncAutreLink);
         if (autreLink) {

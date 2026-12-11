@@ -244,10 +244,78 @@ html.privacy-lecture .privacy-doc [id^="appel-"] {
     scroll-margin-top: 0.35rem;
 }
 
+.privacy-return-read {
+    position: fixed;
+    left: max(0.85rem, env(safe-area-inset-left, 0px));
+    bottom: max(1rem, env(safe-area-inset-bottom, 0px));
+    z-index: 60;
+    min-height: 2.55rem;
+    max-width: calc(100vw - 5.4rem);
+    margin: 0;
+    padding: 0.45rem 0.9rem;
+    border-radius: 999px;
+    border: 1px solid rgba(0, 45, 88, 0.16);
+    background: #002d58;
+    color: #ffffff;
+    font-family: var(--display, "Segoe UI", sans-serif);
+    font-size: 0.88rem;
+    font-weight: 700;
+    line-height: 1.2;
+    cursor: pointer;
+    box-shadow: 0 12px 28px rgba(36, 75, 105, 0.18);
+}
+
+.privacy-return-read:focus-visible,
+.privacy-back-top:focus-visible {
+    outline: 3px solid var(--privacy-cyan);
+    outline-offset: 3px;
+}
+
+.privacy-return-read[hidden],
+.privacy-back-top[hidden] {
+    display: none !important;
+}
+
+.privacy-back-top {
+    position: fixed;
+    right: max(0.85rem, env(safe-area-inset-right, 0px));
+    bottom: max(1rem, env(safe-area-inset-bottom, 0px));
+    z-index: 60;
+    display: grid;
+    place-items: center;
+    width: 2.55rem;
+    height: 2.55rem;
+    margin: 0;
+    padding: 0;
+    border-radius: 999px;
+    border: 1px solid rgba(139, 207, 244, 0.55);
+    background: rgba(94, 184, 232, 0.92);
+    color: #ffffff;
+    font-size: 1.15rem;
+    font-weight: 700;
+    line-height: 1;
+    cursor: pointer;
+    box-shadow: 0 12px 28px rgba(36, 75, 105, 0.18);
+}
+
+.privacy-back-top:hover {
+    background: #00adef;
+}
+
 @media (max-width: 640px) {
     .privacy-doc p,
     .privacy-doc li {
         font-size: 1rem;
         line-height: 1.65;
+    }
+
+    .privacy-return-read {
+        font-size: 0.82rem;
+        padding: 0.42rem 0.75rem;
+    }
+
+    .privacy-back-top {
+        width: 2.35rem;
+        height: 2.35rem;
     }
 }

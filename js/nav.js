@@ -1,7 +1,7 @@
 (function () {
     var PAGE_ORDER = [
         { id: "atelier", file: "index.html", label: "L'Atelier", scripts: ["js/assemble.js?v=hero-tint-4", "js/accueil-audio.js?v=audio-persist-3", "js/promotions-config.js?v=promo-date-1", "js/accueil-offre-config.js?v=offre-4", "js/accueil-offre.js?v=promo-date-1"] },
-        { id: "services", file: "services/index.html", label: "Services", scripts: ["js/catalogue-recherche.js?v=mobile-1", "js/services-catalogue.js?v=mobile-1"] },
+        { id: "services", file: "services/index.html", label: "Services", scripts: ["js/catalogue-recherche.js?v=mobile-1", "js/services-catalogue.js?v=catalogue-mobile-2"] },
         { id: "realisations", file: "realisations/index.html", label: "Réalisations", scripts: ["js/realisations-data.js", "js/realisations.js?v=seo-content-1"] },
         { id: "projet", file: "soumission/index.html", label: "Évaluation", scripts: ["js/soumission-config.js?v=worker-1", "js/soumission-mail-html.js?v=msg-formulas-1", "js/soumission.js?v=offre-prefill-2"] },
         { id: "apropos", file: "a-propos/index.html", label: "À propos", scripts: [] },

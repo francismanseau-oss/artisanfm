@@ -1391,12 +1391,45 @@
         }
     }
 
+    function analyticsTrialVisit() {
+        try {
+            if (window.AFM_ANALYTICS && typeof window.AFM_ANALYTICS.trialVisit === "function") {
+                return window.AFM_ANALYTICS.trialVisit();
+            }
+            return sessionStorage.getItem("afm_essai") === "1";
+        } catch (e) {
+            return false;
+        }
+    }
+
+    function localAnalyticsTrial() {
+        return !!(window.AFM_ANALYTICS && typeof window.AFM_ANALYTICS.localTrial === "function" && window.AFM_ANALYTICS.localTrial());
+    }
+
     /* Uniquement après un oui du Worker. Pas d’aperçu, pas de données du formulaire. */
-    function trackConfirmedLead(cfg, result) {
+    function leadDecision(cfg, result) {
         var body = (result && result.json) || {};
-        if (!cfg || cfg.provider !== "worker" || body.preview === true) return;
-        if (!resultIsOk(result)) return;
-        if (!statsConsentAccepted()) return;
+        if (!cfg || cfg.provider !== "worker" || body.preview === true) return { send: false, reason: "apercu" };
+        if (!resultIsOk(result)) return { send: false, reason: "echec" };
+        if (!statsConsentAccepted()) return { send: false, reason: "consentement" };
+        if (analyticsTrialVisit()) return { send: false, reason: "essai" };
+        return { send: true, reason: "ok" };
+    }
+
+    function trackConfirmedLead(cfg, result) {
+        var decision = leadDecision(cfg, result);
+        window.__AFM_LEAD_DECISIONS = window.__AFM_LEAD_DECISIONS || [];
+        window.__AFM_LEAD_DECISIONS.push({
+            send: decision.send,
+            reason: decision.reason
+        });
+        if (!decision.send) return;
+        if (localAnalyticsTrial()) {
+            if (window.AFM_ANALYTICS && typeof window.AFM_ANALYTICS.track === "function") {
+                window.AFM_ANALYTICS.track("generate_lead", {});
+            }
+            return;
+        }
         if (typeof window.gtag !== "function") return;
         try {
             window.gtag("event", "generate_lead");
@@ -1404,6 +1437,26 @@
             /* le formulaire reste indépendant d’Analytics */
         }
     }
+
+    function localSimulationHost() {
+        try {
+            if (window.AFM_ANALYTICS && typeof window.AFM_ANALYTICS.localTrial === "function") {
+                return window.AFM_ANALYTICS.localTrial();
+            }
+        } catch (e) {}
+        return false;
+    }
+
+    window.AFM_SIMULATE_LEAD = function (scenario) {
+        if (!localSimulationHost()) return null;
+        var cfg = { provider: "worker" };
+        var result = { status: 200, json: { ok: true } };
+        if (scenario === "preview") result = { status: 200, json: { ok: true, preview: true } };
+        if (scenario === "failure") result = { status: 500, json: { ok: false } };
+        if (scenario === "preview-provider") cfg = { provider: "preview" };
+        trackConfirmedLead(cfg, result);
+        return (window.__AFM_LEAD_DECISIONS || []).slice();
+    };
 
     on("submitBtn", "click", function () {
         if (submitting) return;

@@ -1,0 +1,33 @@
+name: Regenerer le catalogue SEO
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - data/services-catalogue.json
+      - scripts/generer-catalogue-seo.mjs
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  generer:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Regenerer pages, sitemap et llms.txt
+        run: node scripts/generer-catalogue-seo.mjs
+      - name: Enregistrer les fichiers generes
+        run: |
+          git add services/departements services/index.html sitemap.xml llms.txt
+          if git diff --cached --quiet; then
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Regenere les pages du catalogue, le sitemap et llms.txt"
+          git push

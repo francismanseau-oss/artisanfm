@@ -22,11 +22,64 @@
 
   function isLocalTrial() {
     try {
-      var host = String(location.hostname || "").toLowerCase();
-      return host === "127.0.0.1" || host === "localhost" || host === "::1";
+      var host = String(location.hostname || "")
+        .toLowerCase()
+        .replace(/^\[|\]$/g, "");
+      if (
+        host === "127.0.0.1" ||
+        host === "localhost" ||
+        host === "::1" ||
+        host === "0.0.0.0"
+      ) {
+        return true;
+      }
+      if (host.slice(-6) === ".local" || host.slice(-10) === ".localhost") {
+        return true;
+      }
+      if (/^10\.\d{1,3}\.\d{1,3}\.\d{1,3}$/.test(host)) return true;
+      if (/^192\.168\.\d{1,3}\.\d{1,3}$/.test(host)) return true;
+      if (/^172\.(1[6-9]|2\d|3[0-1])\.\d{1,3}\.\d{1,3}$/.test(host)) return true;
+      if (/^169\.254\.\d{1,3}\.\d{1,3}$/.test(host)) return true;
+      if (host.indexOf(":") !== -1) {
+        if (
+          host === "::1" ||
+          host.indexOf("fe80:") === 0 ||
+          host.indexOf("fc") === 0 ||
+          host.indexOf("fd") === 0
+        ) {
+          return true;
+        }
+      }
+      return false;
     } catch (e) {
       return true;
     }
+  }
+
+  function isAnalyticsTrialVisit() {
+    try {
+      var params = new URLSearchParams(location.search);
+      if (params.get("afm_essai") === "1") {
+        sessionStorage.setItem("afm_essai", "1");
+        return true;
+      }
+      return sessionStorage.getItem("afm_essai") === "1";
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function withTrialParams(payload) {
+    var next = {};
+    var source = payload && typeof payload === "object" ? payload : {};
+    Object.keys(source).forEach(function (key) {
+      next[key] = source[key];
+    });
+    if (isAnalyticsTrialVisit()) {
+      next.traffic_type = "afm_essai";
+      next.debug_mode = true;
+    }
+    return next;
   }
 
   function analyticsAllowed() {
@@ -37,7 +90,7 @@
 
   function trackEvent(name, params) {
     if (!name || !analyticsAllowed()) return false;
-    var payload = params && typeof params === "object" ? params : {};
+    var payload = withTrialParams(params && typeof params === "object" ? params : {});
     if (payloadHasFormFields(payload) || payloadHasPersonalData(payload)) return false;
     if (isLocalTrial()) {
       window.__AFM_ANALYTICS_LOCAL = window.__AFM_ANALYTICS_LOCAL || [];
@@ -69,7 +122,8 @@
   window.AFM_ANALYTICS = {
     track: trackEvent,
     allowed: analyticsAllowed,
-    localTrial: isLocalTrial
+    localTrial: isLocalTrial,
+    trialVisit: isAnalyticsTrialVisit
   };
 
   function setChoice(value) {
@@ -188,10 +242,11 @@
       if (isSoumissionPath()) {
         return location.origin + location.pathname;
       }
+      return location.origin + location.pathname + location.search;
     } catch (e) {
       /* ignore */
     }
-    return location.href;
+    return location.origin + location.pathname;
   }
 
   function stripUrlQuery(value) {
@@ -329,12 +384,17 @@
       if (typeof window.gtag === "function") {
         try {
           window.gtag("consent", "update", { analytics_storage: "granted" });
-          window.gtag("config", GA_ID, {
+          var again = {
             send_page_view: true,
             page_location: analyticsPageLocation(),
             page_path: location.pathname,
             page_referrer: analyticsPageReferrer()
-          });
+          };
+          if (isAnalyticsTrialVisit()) {
+            again.traffic_type = "afm_essai";
+            again.debug_mode = true;
+          }
+          window.gtag("config", GA_ID, again);
         } catch (e) {
           /* ignore */
         }
@@ -357,7 +417,7 @@
       ad_personalization: "denied",
     });
     gtag("js", new Date());
-    gtag("config", GA_ID, {
+    var gaConfig = {
       anonymize_ip: true,
       allow_google_signals: false,
       allow_ad_personalization_signals: false,
@@ -365,7 +425,12 @@
       page_location: analyticsPageLocation(),
       page_path: location.pathname,
       page_referrer: analyticsPageReferrer()
-    });
+    };
+    if (isAnalyticsTrialVisit()) {
+      gaConfig.traffic_type = "afm_essai";
+      gaConfig.debug_mode = true;
+    }
+    gtag("config", GA_ID, gaConfig);
 
     var script = document.createElement("script");
     script.async = true;
@@ -498,6 +563,11 @@
         loadAnalytics();
       } else if (action === "refuse") {
         setChoice(REFUSED);
+        try {
+          sessionStorage.removeItem("afm_essai");
+        } catch (eClear) {
+          /* ignore */
+        }
         stopAnalytics();
         hideBanner(banner);
       }

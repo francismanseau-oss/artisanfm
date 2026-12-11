@@ -114,6 +114,95 @@
     }
   }
 
+  var readingPoint = null;
+  var readingButton = null;
+  var topButton = null;
+
+  function pageScroller() {
+    return document.scrollingElement || document.documentElement;
+  }
+
+  function ensurePrivacyControls() {
+    if (!readingButton) {
+      readingButton = document.createElement("button");
+      readingButton.type = "button";
+      readingButton.className = "privacy-return-read";
+      readingButton.id = "privacy-return-read";
+      readingButton.textContent = "Retour à la lecture";
+      readingButton.setAttribute("aria-label", "Retour à la lecture");
+      readingButton.hidden = true;
+      readingButton.addEventListener("click", function () {
+        if (!readingPoint) return;
+        var scroller = pageScroller();
+        var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (typeof scroller.scrollTo === "function") {
+          scroller.scrollTo({ top: readingPoint.top, left: 0, behavior: reduce ? "auto" : "smooth" });
+        } else {
+          scroller.scrollTop = readingPoint.top;
+        }
+        if (readingPoint.id) {
+          var call = document.getElementById(readingPoint.id);
+          if (call && typeof call.focus === "function") {
+            try {
+              call.focus({ preventScroll: true });
+            } catch (e) {
+              try { call.focus(); } catch (e2) {}
+            }
+          }
+        }
+        readingButton.hidden = true;
+      });
+      document.body.appendChild(readingButton);
+    }
+    if (!topButton) {
+      topButton = document.createElement("button");
+      topButton.type = "button";
+      topButton.className = "privacy-back-top";
+      topButton.id = "privacy-back-top";
+      topButton.setAttribute("aria-label", "Remonter en haut");
+      topButton.title = "Remonter en haut";
+      topButton.textContent = "↑";
+      topButton.hidden = true;
+      topButton.addEventListener("click", function () {
+        var scroller = pageScroller();
+        var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (typeof scroller.scrollTo === "function") {
+          scroller.scrollTo({ top: 0, left: 0, behavior: reduce ? "auto" : "smooth" });
+        } else {
+          scroller.scrollTop = 0;
+        }
+        try {
+          window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
+        } catch (e) {}
+      });
+      document.body.appendChild(topButton);
+    }
+  }
+
+  function syncTopButton() {
+    if (!topButton) return;
+    var top = pageScroller().scrollTop || window.scrollY || 0;
+    if (top > 280) topButton.hidden = false;
+    else topButton.hidden = true;
+  }
+
+  function rememberReading(link) {
+    var call = link.closest("[id^='appel-']") || link;
+    readingPoint = {
+      top: pageScroller().scrollTop || window.scrollY || 0,
+      id: call && call.id ? call.id : ""
+    };
+    ensurePrivacyControls();
+    readingButton.hidden = false;
+  }
+
+  function initPrivacyControls() {
+    ensurePrivacyControls();
+    syncTopButton();
+    window.addEventListener("scroll", syncTopButton, { passive: true });
+    document.addEventListener("scroll", syncTopButton, { passive: true });
+  }
+
   function initHashScroll() {
     document.addEventListener("click", function (event) {
       var link = event.target.closest('a[href^="#"]');
@@ -122,9 +211,11 @@
       if (href.length < 2) return;
       var id = href.slice(1);
       if (!document.getElementById(id)) return;
+      if (id.indexOf("ref-") === 0) rememberReading(link);
       event.preventDefault();
       window.location.hash = href;
       scrollToHash(href);
+      syncTopButton();
     });
     window.addEventListener("hashchange", function () {
       scrollToHash(window.location.hash);
@@ -138,6 +229,7 @@
     var target = resolveFromParam() || ALLOWED.atelier;
     applyReturn(target);
     initLectureMode();
+    initPrivacyControls();
     initHashScroll();
   }
 
