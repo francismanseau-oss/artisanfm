@@ -1,5 +1,5 @@
 (function () {
-    var DATA_URL = "/data/services-catalogue.json?v=cat-1386-1";
+    var DATA_URL = "/data/services-catalogue.json?v=cat-1386-2";
     var PAGE_SIZE = 20;
     var CART_KEY = "afm.catalogueCart";
     var VIEW_KEY = "afm.catalogueView";

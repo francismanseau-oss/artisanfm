@@ -18,52 +18,122 @@ const GENERIC_CONDITION = "Les conditions du mandat sont précisées après l’
 const SEO = {
   depannage: {
     title: "Dépannage numérique au Québec | Artisan FM",
-    description: "Dépannage numérique pour PME au Québec : boutons, affichage, accès et outils qui ne répondent plus."
+    description:
+      "Site cassé, page blanche, formulaire qui n’envoie plus ou menu bloqué ? Dépannage numérique pour PME au Québec, à distance."
   },
   modifications: {
-    title: "Modifications de sites Web | Artisan FM",
-    description: "Modifications de sites Web au Québec : contenu, formulaires, accessibilité et ajustements ciblés."
+    title: "Modifications de sites Web au Québec | Artisan FM",
+    description:
+      "Modifier un site existant au Québec : contenu, pages, formulaires, accessibilité, mobile et petits ajustements ciblés."
   },
   "modifications-code": {
-    title: "Modifications de logiciels | Artisan FM",
-    description: "Modifications de logiciels et d’applications au Québec, lorsque le code et l’autorisation le permettent."
+    title: "Modifier un logiciel ou une app | Artisan FM",
+    description:
+      "Ajouter ou corriger une fonction dans un logiciel ou une application existants, lorsque le code et l’autorisation le permettent."
   },
   "sites-web": {
-    title: "Création de sites Web au Québec | Artisan FM",
-    description: "Création de sites Web sur mesure pour PME, travailleurs autonomes et professionnels au Québec."
+    title: "Création de sites Web pour PME | Artisan FM",
+    description:
+      "Création de sites Web sur mesure au Québec : vitrine, pages de services, référencement de départ et mise en ligne."
   },
   logiciels: {
-    title: "Logiciels sur mesure au Québec | Artisan FM",
-    description: "Développement de logiciels sur mesure pour les besoins d’une PME ou d’un professionnel au Québec."
+    title: "Logiciels sur mesure pour PME | Artisan FM",
+    description:
+      "Logiciel sur mesure au Québec pour remplacer les ressaisies et suivre votre façon de travailler, sans outil générique forcé."
   },
   applications: {
     title: "Applications sur mesure au Québec | Artisan FM",
-    description: "Développement d’applications sur mesure pour un usage professionnel au Québec."
+    description:
+      "Application web, mobile ou de terrain sur mesure pour PME et professionnels du Québec, conçue pour un usage précis."
   },
   plateformes: {
-    title: "Plateformes numériques au Québec | Artisan FM",
-    description: "Conception et évolution de plateformes numériques adaptées à un usage professionnel au Québec."
+    title: "Plateformes et portails numériques | Artisan FM",
+    description:
+      "Portail client, membres, réservation ou plateforme multi-rôles : conception et évolution pour un usage professionnel au Québec."
   },
   interconnexion: {
-    title: "Interconnexion d’outils numériques | Artisan FM",
-    description: "Interconnexion d’outils numériques pour faire circuler l’information entre les services déjà utilisés."
+    title: "Intégration et synchronisation d’outils | Artisan FM",
+    description:
+      "Connecter vos logiciels, synchroniser les données et limiter la double saisie entre les outils déjà utilisés au Québec."
   },
   automatisation: {
-    title: "Automatisation des processus | Artisan FM",
-    description: "Automatisation des processus répétitifs pour les PME et professionnels au Québec."
+    title: "Automatisation des processus PME | Artisan FM",
+    description:
+      "Automatiser relances, formulaires, rapports et tâches répétitives pour les PME et professionnels du Québec."
   }
 };
 
 const INTROS = {
-  depannage: "Ce département regroupe les interventions qui remettent en service un outil numérique déjà utilisé.",
-  modifications: "Ce département regroupe les ajustements apportés à un site Web existant.",
-  "modifications-code": "Ce département regroupe les modifications de logiciels et d’applications, sous réserve du code disponible et des autorisations requises.",
-  "sites-web": "Ce département regroupe la création de sites Web adaptés à une activité professionnelle.",
-  logiciels: "Ce département regroupe le développement de logiciels conçus pour un besoin précis.",
-  applications: "Ce département regroupe le développement d’applications conçues pour un usage professionnel.",
-  plateformes: "Ce département regroupe la conception et l’évolution de plateformes numériques.",
-  interconnexion: "Ce département regroupe les liens entre outils numériques déjà en place.",
-  automatisation: "Ce département regroupe l’automatisation de tâches et de suivis répétitifs."
+  depannage:
+    "Quand un outil numérique déjà en service ne répond plus — site inaccessible, affichage cassé, formulaire muet ou accès bloqué — ce département vise la remise en service. Il se distingue des modifications planifiées et de la création d’un nouveau site.",
+  modifications:
+    "Ce département couvre les ajustements d’un site Web qui fonctionne déjà : contenu, navigation, formulaires, mobile ou accessibilité. Ce n’est pas une panne urgente, ni la création d’un site neuf.",
+  "modifications-code":
+    "Ici, on modifie un logiciel ou une application existants lorsque le code source et les autorisations le permettent. Ce n’est ni un logiciel neuf, ni une application conçue de zéro.",
+  "sites-web":
+    "Création d’une présence web adaptée à une activité professionnelle au Québec : structure, contenus, identité et mise en ligne. Pour faire évoluer une plateforme multi-rôles, voir plutôt le département des plateformes.",
+  logiciels:
+    "Conception de logiciels métier sur mesure — gestion, soumissions, outils internes — quand un tableur ou un produit du commerce ne suffit plus. Les applications mobiles et les portails multi-utilisateurs sont traités ailleurs.",
+  applications:
+    "Applications web, mobiles ou de terrain conçues pour un usage précis. On parle ici d’applications installables ou utilisables au quotidien, pas d’un site vitrine ni d’un portail multi-rôles complet.",
+  plateformes:
+    "Conception et évolution de plateformes numériques : portails clients ou membres, réservation, collaboration ou échanges multi-rôles. Distinct d’un site vitrine simple et d’une application mobile ponctuelle.",
+  interconnexion:
+    "Faire circuler l’information entre des outils déjà en place : synchronisation, API, échanges de fichiers ou liaisons métier. Distinct de l’automatisation d’une tâche qui se déclenche toute seule.",
+  automatisation:
+    "Automatiser des tâches et des suivis répétitifs — relances, classements, rapports, enchaînements — pour réduire la ressaisie. Distinct de la seule connexion technique entre deux logiciels."
+};
+
+const INDEX_SEO = {
+  title: "Départements de services numériques | Artisan FM",
+  description:
+    "Parcourez les services Artisan FM par département : dépannage, sites Web, logiciels, applications, plateformes, interconnexion et automatisation au Québec."
+};
+
+const INDEX_INTRO =
+  "Parcourez les services d’Artisan FM par département. Chaque page regroupe les interventions d’une même intention — panne, modification, création, outil métier, échange de données ou automatisation — avant une demande d’évaluation dans le catalogue interactif.";
+
+/** Contextualisation d’affichage SEO seulement ; les noms JSON restent inchangés. */
+const FAMILY_CONTEXT = {
+  depannage: {
+    Formulaires: "Formulaires — panne et réparation",
+    Accessibilité: "Accessibilité — panne et réparation"
+  },
+  modifications: {
+    Formulaires: "Formulaires — modification de site",
+    Accessibilité: "Accessibilité — modification de site",
+    Communication: "Communication — modification de site"
+  },
+  logiciels: {
+    "Gestion documentaire": "Gestion documentaire — logiciels",
+    "Intelligence artificielle": "Intelligence artificielle — logiciels"
+  },
+  applications: {
+    "Intelligence artificielle": "Intelligence artificielle — applications"
+  },
+  plateformes: {
+    "Gestion documentaire": "Gestion documentaire — plateformes",
+    Communication: "Communication — plateformes",
+    "Intelligence artificielle": "Intelligence artificielle — plateformes"
+  },
+  interconnexion: {
+    "Intelligence artificielle": "Intelligence artificielle — interconnexion"
+  },
+  automatisation: {
+    "Intelligence artificielle": "Intelligence artificielle — automatisation"
+  }
+};
+
+const RELATED = {
+  depannage: ["modifications", "sites-web"],
+  modifications: ["depannage", "sites-web"],
+  "modifications-code": ["logiciels", "applications"],
+  "sites-web": ["modifications", "plateformes"],
+  logiciels: ["applications", "plateformes"],
+  applications: ["logiciels", "plateformes"],
+  plateformes: ["applications", "interconnexion"],
+  interconnexion: ["automatisation", "logiciels"],
+  automatisation: ["interconnexion", "logiciels"]
 };
 
 function esc(value) {
@@ -105,8 +175,15 @@ function writeIfChanged(file, content) {
   return true;
 }
 
+function isImportantPublicCondition(sentence) {
+  return /faisabilit|code source|autorisation|admissible|dysfonctionnement|conformit|loi\s*25|validation humaine|aucune signature|accès|sauvegarde|hébergement|taxe|paiement|rabais|lancement|matériel|magasin|store|play|app store|tiers|propriété|données personnelles/i.test(
+    sentence
+  );
+}
+
 function isInternalConditionSentence(sentence) {
-  return /se référenc|référencent|reste au département|relève du département|identifiant|fusion (de|du|approuvée)|fusionné|ajouté au département|reste historique|distinct de|sous-section|conservé dans/i.test(
+  if (isImportantPublicCondition(sentence)) return false;
+  return /se référenc|référencent|reste au département|relève du département|identifiant|fusion (de|du|approuvée)|fusionné|ajouté au département|reste historique|distinct de|sous-section|conservé dans|conservé distinct/i.test(
     sentence
   );
 }
@@ -132,6 +209,22 @@ function publicCondition(service) {
     .map((part) => part.trim())
     .filter((part) => part && !isInternalConditionSentence(part));
   return kept.join(" ").trim();
+}
+
+function familyDisplayName(categoryId, familyName) {
+  const map = FAMILY_CONTEXT[categoryId] || {};
+  return map[familyName] || familyName;
+}
+
+function relatedLinks(categories, categoryId) {
+  const byId = Object.fromEntries(categories.map((category) => [category.id, category]));
+  const ids = RELATED[categoryId] || [];
+  const links = ids
+    .map((id) => byId[id])
+    .filter(Boolean)
+    .map((category) => `<a href="/services/departements/${esc(category.id)}/">${esc(category.label)}</a>`);
+  if (!links.length) return "";
+  return `        <p class="departement-page__related">Voir aussi : ${links.join(" · ")} · <a href="/services/departements/">Tous les départements</a></p>`;
 }
 
 function assetPrefix(depth) {
@@ -244,24 +337,24 @@ const changedLocs = new Set();
 const stamp = today();
 
 const indexBody = [
-  `        <p><a href="/services/">Retour au catalogue</a></p>`,
+  `        <p><a href="/services/">Retour au catalogue interactif</a> · <a href="/soumission/">Demander une évaluation</a></p>`,
   `        <h1>Départements du catalogue</h1>`,
-  `        <p class="departement-page__lead">Parcourez les services d’Artisan FM par département. Le catalogue interactif permet aussi la recherche, les filtres et la préparation d’une demande d’évaluation.</p>`,
+  `        <p class="departement-page__lead">${esc(INDEX_INTRO)}</p>`,
   departmentNav(categories, ""),
   `        <div class="departement-cards">`,
   ...categories.map((category) => {
     const count = services.filter((service) => service.category === category.id).length;
-    const intro = INTROS[category.id] || category.label;
-    return `            <a class="departement-card" href="/services/departements/${esc(category.id)}/"><strong>${esc(category.label)}</strong><span>${esc(intro)} ${count} services.</span></a>`;
+    const cardText = (INTROS[category.id] || category.label).split(/(?<=\.)\s+/)[0];
+    return `            <a class="departement-card" href="/services/departements/${esc(category.id)}/"><strong>${esc(category.label)}</strong><span>${esc(cardText)} ${count} services.</span></a>`;
   }),
   `        </div>`,
-  `        <p><a href="/soumission/">Demander une évaluation</a></p>`
+  `        <p><a href="/services/">Ouvrir le catalogue interactif</a> · <a href="/soumission/">Demander une évaluation</a></p>`
 ].join("\n");
 
 const indexHtml = chrome(
   2,
-  "Départements de services | Artisan FM",
-  "Départements du catalogue Artisan FM : dépannage, sites Web, logiciels, applications, plateformes, interconnexion et automatisation.",
+  INDEX_SEO.title,
+  INDEX_SEO.description,
   "https://artisanfm.ca/services/departements/",
   indexBody
 );
@@ -296,12 +389,18 @@ for (const category of categories) {
 
   const toc = grouped
     .filter((group) => group.items.length)
-    .map((group) => `<a href="#famille-${esc(slug(group.family.id || group.family.nom))}">${esc(group.family.nom)}</a>`)
+    .map((group) => {
+      const anchor = slug(group.family.id || group.family.nom);
+      const label = familyDisplayName(category.id, group.family.nom);
+      return `<a href="#famille-${esc(anchor)}">${esc(label)}</a>`;
+    })
     .join("\n            ");
 
   const sections = grouped
     .filter((group) => group.items.length)
     .map((group) => {
+      const anchor = slug(group.family.id || group.family.nom);
+      const heading = familyDisplayName(category.id, group.family.nom);
       const items = group.items
         .map((service) => {
           const note = publicCondition(service);
@@ -317,8 +416,8 @@ for (const category of categories) {
         })
         .join("\n");
       return [
-        `        <section class="departement-block" id="famille-${esc(slug(group.family.id || group.family.nom))}">`,
-        `            <h2>${esc(group.family.nom)}</h2>`,
+        `        <section class="departement-block" id="famille-${esc(anchor)}">`,
+        `            <h2>${esc(heading)}</h2>`,
         items,
         `        </section>`
       ].join("\n");
@@ -326,13 +425,14 @@ for (const category of categories) {
     .join("\n");
 
   const body = [
-    `        <p><a href="/services/">Catalogue interactif</a> · <a href="/services/?departement=${esc(category.id)}">Ouvrir ce département dans le catalogue</a></p>`,
+    `        <p><a href="/services/">Catalogue interactif</a> · <a href="/services/?departement=${esc(category.id)}">Ouvrir ce département dans le catalogue</a> · <a href="/services/departements/">Tous les départements</a></p>`,
     `        <h1>${esc(category.label)}</h1>`,
     `        <p class="departement-page__lead">${esc(INTROS[category.id] || category.label)} Les services ci-dessous peuvent être ajoutés à une demande d’évaluation depuis le catalogue.</p>`,
     departmentNav(categories, category.id),
     `        <nav class="departement-toc" aria-label="Sous-familles">\n            ${toc}\n        </nav>`,
     sections,
-    `        <p><a href="/soumission/">Demander une évaluation</a></p>`
+    relatedLinks(categories, category.id),
+    `        <p><a href="/soumission/">Demander une évaluation</a> · <a href="/services/">Retour au catalogue</a></p>`
   ].join("\n");
 
   const html = chrome(
@@ -349,12 +449,23 @@ for (const category of categories) {
   }
 }
 
+const obsolete = [];
 if (fs.existsSync(outDir)) {
+  const outAbs = path.resolve(outDir);
   for (const name of fs.readdirSync(outDir)) {
     if (kept.has(name)) continue;
-    const target = path.join(outDir, name);
-    fs.rmSync(target, { recursive: true, force: true });
+    const target = path.resolve(outDir, name);
+    if (target !== outAbs && !target.startsWith(outAbs + path.sep)) {
+      console.warn(`Ignore chemin hors cible: ${target}`);
+      continue;
+    }
+    obsolete.push(name);
   }
+}
+if (obsolete.length) {
+  console.warn(
+    `Dossiers ou fichiers obsolètes détectés sous services/departements (aucune suppression automatique) : ${obsolete.join(", ")}`
+  );
 }
 
 const servicesHtml = readIfExists(servicesPath);
