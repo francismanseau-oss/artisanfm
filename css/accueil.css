@@ -876,6 +876,11 @@ body.page-atelier.theme-lumineux .accueil-offre .btn-primary:hover {
     color: var(--profond-soft);
 }
 
+.accueil-offre__echeance {
+    font-weight: 700;
+    color: #C34E00;
+}
+
 .accueil-offre .btn {
     margin-top: 0.2rem;
 }

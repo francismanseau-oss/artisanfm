@@ -121,6 +121,18 @@
         return active[0] || null;
     }
 
+    var MOIS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"];
+
+    function endDateLabel(promotion) {
+        var raw = String((promotion && (promotion.endInclusive || promotion.monthDayEnd)) || "");
+        var match = raw.match(/(?:(\d{4})-)?(\d{2})-(\d{2})/);
+        if (!match) return "";
+        var month = Number(match[2]);
+        var day = Number(match[3]);
+        if (!day || !MOIS[month - 1]) return "";
+        return String(day) + " " + MOIS[month - 1];
+    }
+
     function publicOffer(now) {
         var promotion = resolve(now);
         if (!promotion) return { enabled: false };
@@ -135,6 +147,7 @@
             promoRate: promotion.promoRate,
             text: promotion.exclusiveText,
             validityText: promotion.validityText,
+            endDateLabel: endDateLabel(promotion),
             retentionText: promotion.retentionText,
             buttonLabel: promotion.buttonLabel,
             buttonHref: "",

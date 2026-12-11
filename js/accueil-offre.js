@@ -55,12 +55,7 @@
             section.appendChild(text);
         }
 
-        if (offre.validityText) {
-            var validity = document.createElement("p");
-            validity.className = "accueil-offre__date";
-            validity.textContent = offre.validityText;
-            section.appendChild(validity);
-        }
+        appendValidity(section, offre);
 
         if (offre.retentionText) {
             var retention = document.createElement("p");
@@ -76,6 +71,39 @@
         section.appendChild(link);
         mount.appendChild(section);
         watchPromotion(section, link, offre);
+    }
+
+    function appendValidity(section, offre) {
+        var label = offre && offre.endDateLabel ? String(offre.endDateLabel) : "";
+        var text = offre && offre.validityText ? String(offre.validityText) : "";
+        if (!text && !label) return;
+        var validity = document.createElement("p");
+        validity.className = "accueil-offre__date";
+        if (!text) {
+            validity.appendChild(markEndDate(label));
+            section.appendChild(validity);
+            return;
+        }
+        var index = label ? text.indexOf(label) : -1;
+        if (index < 0) {
+            validity.textContent = text;
+            section.appendChild(validity);
+            return;
+        }
+        var end = index + label.length;
+        var inclusive = text.slice(end).match(/^\s+inclusivement/);
+        if (inclusive) end += inclusive[0].length;
+        if (index > 0) validity.appendChild(document.createTextNode(text.slice(0, index)));
+        validity.appendChild(markEndDate(text.slice(index, end)));
+        if (end < text.length) validity.appendChild(document.createTextNode(text.slice(end)));
+        section.appendChild(validity);
+    }
+
+    function markEndDate(value) {
+        var mark = document.createElement("strong");
+        mark.className = "accueil-offre__echeance";
+        mark.textContent = value;
+        return mark;
     }
 
     function promotionParams(offre) {
