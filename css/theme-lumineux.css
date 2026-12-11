@@ -111,9 +111,9 @@ body.theme-lumineux .site-header {
     width: 100%;
     margin: 0;
     padding: 0.45rem max(1rem, calc((100% - var(--page)) / 2));
-    background: rgba(255, 255, 255, 0.78);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
+    background: #F4FBFF;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
     border-bottom: 1px solid transparent;
 }
 
