@@ -286,7 +286,7 @@ function chrome(depth, title, description, canonical, body) {
     <meta name="twitter:image" content="https://artisanfm.ca/assets/brand/og-artisan-fm.png?v=og-frame-1">
     <link rel="icon" href="${prefix}assets/brand/favicon.png?v=logo-hex-1" type="image/png">
     <link rel="apple-touch-icon" href="${prefix}assets/brand/apple-touch-icon.png?v=logo-hex-1">
-    <link rel="stylesheet" href="${prefix}css/theme-lumineux.css?v=header-opaque-1">
+    <link rel="stylesheet" href="${prefix}css/theme-lumineux.css?v=contrast-7">
     <link rel="stylesheet" href="${prefix}css/afm-audio-nav.css?v=tap-1">
     <link rel="stylesheet" href="${prefix}css/services.css?v=catalogue-qual-1">
 </head>
@@ -314,7 +314,7 @@ ${body}
     </main>
     <footer class="site-footer">
         <p class="site-footer__copy">&copy; ArtisanFM 2026</p>
-        <p class="site-footer__links"><a href="/services/departements/">Départements</a><a href="/politique-confidentialite/?from=services">Politique de confidentialité</a><a href="#afm-privacy-choices" data-afm-privacy-choices>Gérer mes choix de confidentialité</a></p>
+        <p class="site-footer__links"><a href="/politique-confidentialite/?from=services">Politique de confidentialité</a><a href="#afm-privacy-choices" data-afm-privacy-choices>Gérer mes choix de confidentialité</a></p>
     </footer>
     <script src="${prefix}js/afm-audio.js?v=music-stats-1"></script>
     <script src="${prefix}js/nav.js?v=promo-date-1"></script>
