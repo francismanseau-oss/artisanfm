@@ -7,6 +7,9 @@
     --privacy-muted: #4a647c;
     --privacy-line: rgba(0, 45, 88, 0.12);
     --privacy-measure: 42rem;
+    /* Contour orange du surlignage :target (#e07a00), légèrement assombri pour les liens de retour */
+    --privacy-ref-back: #c56b00;
+    --privacy-ref-back-hover: #a85800;
 }
 
 .privacy-hero {
@@ -134,8 +137,12 @@
     text-decoration: none;
     padding: 0.1em 0.25em;
     border-radius: 0.25em;
-    color: var(--privacy-navy);
+    color: var(--privacy-ref-back);
     background: rgba(0, 173, 239, 0.12);
+}
+
+.privacy-doc sup a:hover {
+    color: var(--privacy-ref-back-hover);
 }
 
 .privacy-doc sup a:hover,
@@ -171,6 +178,36 @@
 .privacy-refs p:has(> [id^="ref-"]:target) {
     background: #fff4c2;
     border-color: #e07a00;
+}
+
+/* Liens législatifs externes : bleu + symbole externe */
+.privacy-refs a[href^="http"] {
+    color: var(--azur-vif, var(--privacy-cyan));
+}
+
+.privacy-refs a[href^="http"]::after {
+    content: "\00a0↗";
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.privacy-refs a[href^="http"]:hover {
+    color: var(--profond, var(--privacy-navy));
+}
+
+/* Liens de retour vers les chiffres romains : orange du contour + ↩ */
+.privacy-refs a[href^="#appel-"] {
+    color: var(--privacy-ref-back);
+}
+
+.privacy-refs a[href^="#appel-"]::after {
+    content: "\00a0↩";
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.privacy-refs a[href^="#appel-"]:hover {
+    color: var(--privacy-ref-back-hover);
 }
 
 .privacy-back {
