@@ -63,7 +63,7 @@ body.page-atelier.theme-lumineux main#contenu {
     line-height: 1.4;
     color: var(--profond-soft);
     text-align: center;
-    border-bottom: 1px solid var(--bord-tech-soft);
+    border-bottom: 1px solid var(--cyan);
 }
 
 .hero-assemble__titre-suite {
