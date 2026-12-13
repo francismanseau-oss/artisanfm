@@ -364,7 +364,8 @@
         return !!target.closest(
             "input, textarea, select, option, button, [contenteditable='true'], " +
                 ".real-carrousel, .real-lightbox, .site-nav, .nav-toggle, .afm-nav-audio, " +
-                ".catalogue-more, .catalogue-pager, .catalogue-card__add, .catalogue-cart"
+                ".catalogue-more, .catalogue-pager, .catalogue-card__add, .catalogue-cart, " +
+                ".site-page-chrome, .site-page-dock, .site-page-dots"
         );
     }
 
@@ -416,35 +417,72 @@
         var prev = pageIndex > 0 ? PAGE_ORDER[pageIndex - 1] : null;
         var next = pageIndex < PAGE_ORDER.length - 1 ? PAGE_ORDER[pageIndex + 1] : null;
 
+        var dotsHtml = PAGE_ORDER.map(function (item, i) {
+            var activeDot = i === pageIndex;
+            return (
+                '<button type="button" class="site-page-dot' +
+                (activeDot ? " is-active" : "") +
+                '" data-page-index="' +
+                i +
+                '" aria-label="' +
+                item.label +
+                '"' +
+                (activeDot ? ' aria-current="page"' : "") +
+                "></button>"
+            );
+        }).join("");
+
+        var prevHtml = prev
+            ? '<a class="site-page-arrow site-page-arrow--prev" href="' +
+              pageHref(prev) +
+              '" aria-label="Page précédente : ' +
+              prev.label +
+              '" title="' +
+              prev.label +
+              '">' +
+              CHEV_PREV +
+              "</a>"
+            : '<span class="site-page-arrow site-page-arrow--prev is-disabled" aria-hidden="true">' +
+              CHEV_PREV +
+              "</span>";
+
+        var nextHtml = next
+            ? '<a class="site-page-arrow site-page-arrow--next" href="' +
+              pageHref(next) +
+              '" aria-label="Page suivante : ' +
+              next.label +
+              '" title="' +
+              next.label +
+              '">' +
+              CHEV_NEXT +
+              "</a>"
+            : '<span class="site-page-arrow site-page-arrow--next is-disabled" aria-hidden="true">' +
+              CHEV_NEXT +
+              "</span>";
+
         var chrome = document.createElement("div");
         chrome.id = "site-page-chrome";
         chrome.className = "site-page-chrome";
         chrome.innerHTML =
-            (prev
-                ? '<a class="site-page-arrow site-page-arrow--prev" href="' +
-                  pageHref(prev) +
-                  '" aria-label="Page précédente : ' +
-                  prev.label +
-                  '" title="' +
-                  prev.label +
-                  '">' +
-                  CHEV_PREV +
-                  "</a>"
-                : "") +
-            (next
-                ? '<a class="site-page-arrow site-page-arrow--next" href="' +
-                  pageHref(next) +
-                  '" aria-label="Page suivante : ' +
-                  next.label +
-                  '" title="' +
-                  next.label +
-                  '">' +
-                  CHEV_NEXT +
-                  "</a>"
-                : "") +
+            '<nav class="site-page-dock" aria-label="Navigation entre les pages">' +
+            prevHtml +
+            '<div class="site-page-dots" role="group" aria-label="Pages">' +
+            dotsHtml +
+            "</div>" +
+            nextHtml +
+            "</nav>" +
             '<button type="button" class="site-back-top" id="site-back-top" aria-label="Remonter en haut" hidden>↑</button>';
 
         document.body.appendChild(chrome);
+
+        var dots = chrome.querySelectorAll(".site-page-dot[data-page-index]");
+        for (var d = 0; d < dots.length; d++) {
+            dots[d].addEventListener("click", function (e) {
+                var idx = parseInt(e.currentTarget.getAttribute("data-page-index"), 10);
+                if (isNaN(idx)) return;
+                goToIndex(idx);
+            });
+        }
 
         var backTop = document.getElementById("site-back-top");
         var showAfter = 280;
