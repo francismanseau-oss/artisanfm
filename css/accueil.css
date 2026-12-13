@@ -950,9 +950,9 @@ body.page-atelier.theme-lumineux main#contenu {
     padding: 0;
     border-radius: 1rem;
     overflow: hidden;
-    background: #fff8ee;
-    border: 1px solid var(--promo, #e9a23b);
-    box-shadow: 0 10px 24px rgba(185, 75, 0, 0.1);
+    background: #FEF2F2;
+    border: 1px solid #DC2626;
+    box-shadow: 0 10px 24px rgba(220, 38, 38, 0.1);
 }
 
 .accueil-offre__label {
@@ -965,7 +965,7 @@ body.page-atelier.theme-lumineux main#contenu {
     text-transform: uppercase;
     line-height: 1.3;
     color: #ffffff;
-    background: #c45a0a;
+    background: #DC2626;
     text-align: center;
 }
 
@@ -988,9 +988,9 @@ body.page-atelier.theme-lumineux main#contenu {
     font-size: clamp(1.55rem, 2.55vw, 1.85rem);
     line-height: 1.15;
     letter-spacing: -0.01em;
-    color: #c34e00;
-    background: rgba(195, 78, 0, 0.08);
-    border-left: 4px solid #c34e00;
+    color: #DC2626;
+    background: rgba(220, 38, 38, 0.08);
+    border-left: 4px solid #DC2626;
     border-radius: 0.55rem;
 }
 
@@ -1017,7 +1017,7 @@ body.page-atelier.theme-lumineux main#contenu {
 .accueil-offre__stat-emphase {
     font-weight: 700;
     font-size: 1.08em;
-    color: #c34e00;
+    color: #DC2626;
 }
 
 .accueil-offre__punch {
@@ -1052,19 +1052,19 @@ body.page-atelier.theme-lumineux main#contenu {
 }
 
 .accueil-offre__source a:hover {
-    color: #c34e00;
+    color: #DC2626;
 }
 
 body.page-atelier.theme-lumineux .accueil-offre .btn-primary {
-    background: #b94b00;
-    color: #fff;
-    box-shadow: 0 8px 20px rgba(185, 75, 0, 0.22);
+    background: #DC2626;
+    color: #FFFFFF;
+    box-shadow: 0 8px 20px rgba(220, 38, 38, 0.22);
 }
 
 body.page-atelier.theme-lumineux .accueil-offre .btn-primary:hover {
-    background: #a34200;
-    color: #fff;
-    box-shadow: 0 10px 24px rgba(185, 75, 0, 0.28);
+    background: #B91C1C;
+    color: #FFFFFF;
+    box-shadow: 0 10px 24px rgba(185, 28, 28, 0.28);
 }
 
 .accueil-offre__texte,
@@ -1090,7 +1090,7 @@ body.page-atelier.theme-lumineux .accueil-offre .btn-primary:hover {
 
 .accueil-offre__echeance {
     font-weight: 700;
-    color: #c34e00;
+    color: #DC2626;
 }
 
 /* Marges latérales = padding du bloc texte (1.25rem). display:flex prime sur theme inline-flex. */
