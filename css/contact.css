@@ -189,7 +189,7 @@ body.page-contact.theme-lumineux main#contenu {
 .contact-heures__canaux {
     display: inline-flex;
     align-items: center;
-    gap: 0.35rem;
+    gap: 6px;
 }
 
 .contact-heures__icon {
@@ -198,7 +198,11 @@ body.page-contact.theme-lumineux main#contenu {
     flex-shrink: 0;
 }
 
-.contact-heures__icon--email,
+.contact-heures__icon--email {
+    width: 26px;
+    height: 16px;
+}
+
 .contact-heures__icon--signal {
     width: 1.2rem;
     height: 1.2rem;
