@@ -228,29 +228,6 @@ body.page-atelier.theme-lumineux main#contenu {
     color: var(--cyan, #00adef);
 }
 
-.accueil-approche__lecture {
-    width: 100%;
-    margin: 0 0 1.05rem;
-    padding: 0 0 0.85rem;
-    border-bottom: 1px solid rgba(185, 140, 80, 0.2);
-}
-
-.accueil-approche__lecture-titre {
-    margin: 0 0 0.28rem;
-    font-family: var(--display);
-    font-weight: 600;
-    font-size: clamp(0.98rem, 1.4vw, 1.06rem);
-    line-height: 1.35;
-    color: var(--marine, #002d58);
-}
-
-.accueil-approche__lecture-texte {
-    margin: 0;
-    font-size: clamp(0.92rem, 1.25vw, 0.98rem);
-    line-height: 1.55;
-    color: var(--profond-soft, #1a4568);
-}
-
 .accueil-approche__grille {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
