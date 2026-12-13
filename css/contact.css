@@ -220,12 +220,23 @@ body.page-contact.theme-lumineux main#contenu {
 }
 
 .contact-heures__urgent-title {
-    margin: 0 0 0.4rem;
+    margin: 0 0 0.65rem;
     font-family: var(--display);
-    font-size: 1.02rem;
-    font-weight: 600;
+    font-size: clamp(1.05rem, 2.2vw, 1.15rem);
+    font-weight: 700;
     color: var(--profond);
     letter-spacing: -0.01em;
+}
+
+.contact-heures__urgent-body {
+    display: grid;
+    gap: 0.65rem;
+}
+
+.contact-heures__urgent-body .contact-panel__text strong {
+    font-weight: 700;
+    color: var(--profond);
+    letter-spacing: 0.02em;
 }
 
 .contact-panel__head {

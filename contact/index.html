@@ -26,7 +26,7 @@
     <link rel="apple-touch-icon" href="../assets/brand/apple-touch-icon.png?v=logo-hex-1">
     <link rel="stylesheet" href="../css/theme-lumineux.css?v=header-gutter-1">
     <link rel="stylesheet" href="../css/afm-audio-nav.css?v=tap-1">
-    <link rel="stylesheet" href="../css/contact.css?v=heures-email-png-1">
+    <link rel="stylesheet" href="../css/contact.css?v=urgences-1">
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -180,10 +180,17 @@
                     <dd>Fermé</dd>
                 </div>
             </dl>
-            <div class="contact-heures__urgent">
-                <h3 class="contact-heures__urgent-title">Demandes urgentes</h3>
-                <p class="contact-panel__text">En dehors des heures d’ouverture, les demandes urgentes peuvent être transmises par courriel ou par Signal. Elles seront traitées selon leur nature et mes disponibilités.</p>
-            </div>
+            <section class="contact-heures__urgent" aria-labelledby="urgences-titre">
+                <h3 id="urgences-titre" class="contact-heures__urgent-title">Urgences hors des heures d’ouverture</h3>
+                <div class="contact-heures__urgent-body">
+                    <p class="contact-panel__text">Vous pouvez me laisser un message en tout temps, par courriel ou Signal.</p>
+                    <p class="contact-panel__text">En dehors des heures d’ouverture, seules les urgences de mes clients actuels pourront être traitées.</p>
+                    <p class="contact-panel__text">Une urgence est un problème qui ne peut pas attendre sans entraîner des pertes financières importantes, compromettre la santé ou la sécurité des personnes, ou perturber gravement les activités de votre entreprise.</p>
+                    <p class="contact-panel__text">Dans ce cas, inscrivez la mention <strong>URGENT</strong> et expliquez brièvement la situation.</p>
+                    <p class="contact-panel__text">Artisan FM n’offre toutefois pas de service d’assistance 24&nbsp;heures sur&nbsp;24. Une réponse immédiate n’est pas garantie.</p>
+                    <p class="contact-panel__text">Si le problème peut attendre la prochaine ouverture, il ne constitue pas une urgence.</p>
+                </div>
+            </section>
         </article>
     </main>
 
