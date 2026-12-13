@@ -168,11 +168,14 @@ body.page-contact.theme-lumineux main#contenu {
 }
 
 .contact-heures__ouvert {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4rem;
     font-weight: 500;
     color: var(--profond-soft);
+}
+
+.contact-heures__lieu {
+    font-weight: 700;
+    color: var(--profond);
+    margin-right: 0.35rem;
 }
 
 .contact-heures__sep {
@@ -193,11 +196,6 @@ body.page-contact.theme-lumineux main#contenu {
     display: block;
     object-fit: contain;
     flex-shrink: 0;
-}
-
-.contact-heures__icon--ordinateur {
-    width: 1.2rem;
-    height: 1.2rem;
 }
 
 .contact-heures__icon--email {
