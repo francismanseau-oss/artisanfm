@@ -54,7 +54,13 @@
     line-height: 1.2;
     letter-spacing: -0.025em;
     color: var(--afm-navy);
-    max-width: 22ch;
+    max-width: none;
+}
+
+@media (min-width: 960px) {
+    .soumission-page-title {
+        white-space: nowrap;
+    }
 }
 
 .soumission-page-lead {
@@ -475,7 +481,7 @@
     padding: 0.85rem 1rem;
     border-radius: var(--afm-radius);
     border: 1px solid var(--afm-line);
-    background: rgba(0, 173, 239, 0.04);
+    background: #002d58;
 }
 
 .aside-follow__title {
@@ -483,14 +489,14 @@
     font-family: var(--display);
     font-size: 0.95rem;
     font-weight: 700;
-    color: var(--afm-navy);
+    color: #f5f1e7;
 }
 
 .aside-follow p {
     margin: 0;
     font-size: 0.92rem;
     line-height: 1.5;
-    color: var(--afm-navy);
+    color: #f5f1e7;
 }
 
 .billing-list strong {

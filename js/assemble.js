@@ -2,7 +2,9 @@
     var scene = document.getElementById("assemble-scene");
     if (!scene) return;
 
-    var visual = document.querySelector(".hero-assemble__visual");
+    var visual = document.querySelector(".hero-assemble__col--gauche") || document.querySelector(".hero-assemble__visual");
+    /* Colonne en display:contents (grille desktop) → largeur via un vrai item de colonne. */
+    var widthSource = document.querySelector(".accueil-services") || visual;
     var ASPECT = 1024 / 682;
     var mqMobile = window.matchMedia("(max-width: 980px)");
 
@@ -13,9 +15,12 @@
             return;
         }
 
-        var availWidth = visual
-            ? visual.getBoundingClientRect().width
+        var availWidth = widthSource
+            ? widthSource.getBoundingClientRect().width
             : 0;
+        if (!availWidth && visual) {
+            availWidth = visual.getBoundingClientRect().width;
+        }
         if (!availWidth) return;
 
         // Largeur de la colonne visuelle, hauteur selon le ratio image.
@@ -61,9 +66,9 @@
     fitScene();
     window.addEventListener("resize", fitScene);
     var ro = null;
-    if (typeof ResizeObserver !== "undefined" && visual) {
+    if (typeof ResizeObserver !== "undefined" && widthSource) {
         ro = new ResizeObserver(fitScene);
-        ro.observe(visual);
+        ro.observe(widthSource);
     }
     if (typeof mqMobile.addEventListener === "function") {
         mqMobile.addEventListener("change", fitScene);

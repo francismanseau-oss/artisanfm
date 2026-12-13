@@ -749,8 +749,9 @@
         });
     }
 
-    bindCounter("needDescription", 5000);
-    bindCounter("featuresDescription", 5000);
+    var LONG_TEXT_MAX = 50000;
+    bindCounter("needDescription", LONG_TEXT_MAX);
+    bindCounter("featuresDescription", LONG_TEXT_MAX);
 
     var catalogueItems = [];
 

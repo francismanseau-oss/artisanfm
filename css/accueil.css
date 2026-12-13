@@ -25,19 +25,108 @@ body.page-atelier.theme-lumineux main#contenu {
     text-align: center;
 }
 
+.hero-assemble__corps {
+    display: block;
+}
+
 .hero-assemble__colonnes {
     display: grid;
-    grid-template-columns: minmax(0, 1.02fr) minmax(0, 1.08fr);
-    gap: clamp(1.35rem, 3vw, 2.6rem);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 1rem;
     align-items: stretch;
 }
 
-.hero-assemble__copy {
+.hero-assemble__col {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    min-width: 0;
+    height: 100%;
+}
+
+.hero-assemble__col--gauche {
+    position: relative;
+    z-index: 1;
+}
+
+.hero-assemble__col--droite {
     position: relative;
     z-index: 2;
-    max-width: none;
-    min-width: 0;
-    padding: 0 0.1rem 0;
+}
+
+/* Ordinateur : offre = hauteur illu+services ; catalogue = lecteur */
+@media (min-width: 981px) {
+    .hero-assemble__colonnes {
+        grid-template-rows: auto auto auto;
+        column-gap: clamp(1.35rem, 3vw, 2.6rem);
+        row-gap: 1rem;
+    }
+
+    .hero-assemble__col--gauche,
+    .hero-assemble__col--droite {
+        display: contents;
+    }
+
+    .assemble-scene {
+        grid-column: 1;
+        grid-row: 1;
+    }
+
+    .accueil-services {
+        grid-column: 1;
+        grid-row: 2;
+    }
+
+    .accueil-catalogue {
+        grid-column: 1;
+        grid-row: 3;
+        margin-top: 0;
+        height: 100%;
+        box-sizing: border-box;
+        align-self: stretch;
+    }
+
+    #accueil-offre {
+        grid-column: 2;
+        grid-row: 1 / span 2;
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+        min-height: 0;
+    }
+
+    #accueil-offre .accueil-offre {
+        flex: 1 1 auto;
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+        box-sizing: border-box;
+    }
+
+    #accueil-offre .accueil-offre .btn {
+        margin-top: auto;
+    }
+
+    .accueil-audio {
+        grid-column: 2;
+        grid-row: 3;
+        margin-top: 0;
+        height: 100%;
+        box-sizing: border-box;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-self: stretch;
+    }
+}
+
+.hero-assemble__sep {
+    width: 100%;
+    height: 0;
+    margin: clamp(1.35rem, 2.8vw, 1.85rem) 0;
+    border: 0;
+    border-top: 1px solid var(--cyan);
 }
 
 .hero-assemble__titre {
@@ -72,85 +161,123 @@ body.page-atelier.theme-lumineux main#contenu {
     color: var(--profond-soft);
 }
 
-.hero-assemble__presentation {
+.accueil-services {
     margin: 0;
+    padding: 0.95rem 1.05rem 1.05rem;
+    border-radius: 1.05rem;
+    background: rgba(255, 255, 255, 0.72);
+    border: 1px solid var(--bord-tech-soft);
+    box-shadow: 0 10px 24px rgba(36, 75, 105, 0.05);
 }
 
-.hero-assemble__lead,
-.hero-assemble__p {
-    margin: 0 0 0.85rem;
-    color: var(--profond-soft);
-    font-size: clamp(1.02rem, 1.45vw, 1.12rem);
-    line-height: 1.68;
-}
-
-.hero-assemble__p {
-    color: var(--profond);
-}
-
-.hero-assemble__presentation .hero-assemble__p:last-child {
-    margin-bottom: 0;
-}
-
-.hero-assemble__suite {
-    margin: 1.2rem 0 0;
-    padding: 0;
-    background: transparent;
-    border: 0;
-}
-
-.hero-assemble__suite-titre {
-    margin: 0 0 0.55rem;
+.accueil-services__titre {
+    margin: 0 0 0.45rem;
     font-family: var(--display);
     font-weight: 700;
-    font-size: clamp(1.15rem, 2.2vw, 1.4rem);
-    line-height: 1.3;
-    color: var(--profond);
+    font-size: clamp(1.15rem, 2.1vw, 1.38rem);
+    line-height: 1.28;
+    color: var(--cyan, #00adef);
 }
 
-.hero-assemble__suite .hero-assemble__p:last-child {
+.accueil-services__intro {
+    margin: 0 0 0.65rem;
+    color: var(--profond);
+    font-size: clamp(1.02rem, 1.4vw, 1.1rem);
+    line-height: 1.55;
+}
+
+.accueil-services__liste {
+    margin: 0 0 0.75rem;
+    padding: 0 0 0 1.15rem;
+    color: var(--profond);
+    font-size: clamp(0.98rem, 1.35vw, 1.06rem);
+    line-height: 1.55;
+}
+
+.accueil-services__liste li {
+    margin: 0 0 0.35rem;
+}
+
+.accueil-services__liste li:last-child {
     margin-bottom: 0;
 }
 
-.hero-assemble__lead {
+.accueil-services__promesse {
+    margin: 0;
     color: var(--profond);
-    font-weight: 600;
-    font-size: clamp(1.06rem, 1.55vw, 1.18rem);
+    font-size: clamp(1rem, 1.4vw, 1.08rem);
+    line-height: 1.55;
 }
 
-.hero-assemble__visual {
+.accueil-approche {
+    margin: 0;
+    padding: clamp(1.05rem, 2.2vw, 1.45rem) clamp(1.1rem, 2.4vw, 1.55rem) clamp(1.15rem, 2.4vw, 1.5rem);
+    border-radius: 1.05rem;
+    background: #fff8ee;
+    border: 1px solid rgba(185, 140, 80, 0.22);
+    box-shadow: 0 10px 24px rgba(36, 75, 105, 0.04);
+    box-sizing: border-box;
+}
+
+.accueil-approche__titre {
+    margin: 0 0 0.95rem;
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: clamp(1.2rem, 2.2vw, 1.42rem);
+    line-height: 1.28;
+    color: var(--cyan, #00adef);
+}
+
+.accueil-approche__lecture {
+    width: 100%;
+    margin: 0 0 1.05rem;
+    padding: 0 0 0.85rem;
+    border-bottom: 1px solid rgba(185, 140, 80, 0.2);
+}
+
+.accueil-approche__lecture-titre {
+    margin: 0 0 0.28rem;
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: clamp(0.98rem, 1.4vw, 1.06rem);
+    line-height: 1.35;
+    color: var(--marine, #002d58);
+}
+
+.accueil-approche__lecture-texte {
+    margin: 0;
+    font-size: clamp(0.92rem, 1.25vw, 0.98rem);
+    line-height: 1.55;
+    color: var(--profond-soft, #1a4568);
+}
+
+.accueil-approche__grille {
     display: grid;
-    gap: 0.95rem;
-    align-content: start;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(1.2rem, 3vw, 2.4rem);
+    align-items: start;
+}
+
+.accueil-approche__col {
     min-width: 0;
 }
 
-.hero-assemble__noyau {
-    max-width: none;
-    margin: 0;
-    padding: 0 0.1rem;
-}
-
-.hero-assemble__noyau-titre {
-    margin: 0 0 0.5rem;
-    font-family: var(--display);
-    font-weight: 700;
-    font-size: clamp(1.15rem, 2.2vw, 1.4rem);
-    line-height: 1.3;
+.accueil-approche__p {
+    margin: 0 0 1rem;
     color: var(--profond);
+    font-size: clamp(0.98rem, 1.35vw, 1.06rem);
+    line-height: 1.7;
 }
 
-.hero-assemble__noyau-lead,
-.hero-assemble__noyau-result {
-    margin: 0 0 0.65rem;
-    color: var(--profond-soft);
-    font-size: clamp(0.98rem, 1.4vw, 1.06rem);
-    line-height: 1.65;
-}
-
-.hero-assemble__noyau-result {
+.accueil-approche__p:last-child {
     margin-bottom: 0;
-    color: var(--profond);
+}
+
+.accueil-approche__p strong {
+    font-size: 1.1em;
+    font-weight: 750;
+    line-height: 1.55;
+    color: #002d58;
 }
 
 .hero-assemble__p--invite {
@@ -177,8 +304,8 @@ body.page-atelier.theme-lumineux main#contenu {
 /* ——— Lecteur chanson de présentation ——— */
 
 .accueil-audio {
-    margin: 0.95rem 0 0;
-    padding: 0.75rem 0.9rem 0.8rem;
+    margin: 0;
+    padding: 0.95rem 1.05rem;
     border-radius: 1rem;
     background: rgba(255, 255, 255, 0.52);
     border: 1px solid var(--bord-tech-soft);
@@ -186,19 +313,21 @@ body.page-atelier.theme-lumineux main#contenu {
 }
 
 .accueil-audio__intro {
-    margin: 0 0 0.6rem;
+    margin: 0 0 0.7rem;
     font-family: var(--display);
-    font-weight: 500;
-    font-size: clamp(0.95rem, 1.3vw, 1.02rem);
+    font-weight: 600;
+    font-size: clamp(0.98rem, 1.35vw, 1.06rem);
     line-height: 1.4;
-    color: var(--profond-soft);
+    color: var(--profond);
+    text-align: center;
 }
 
 .accueil-audio__player {
     display: grid;
     grid-template-columns: auto minmax(0, 1fr) auto;
     gap: 0.65rem 0.75rem;
-    align-items: start;
+    align-items: center;
+    width: 100%;
 }
 
 .accueil-audio__player audio {
@@ -388,10 +517,12 @@ body.page-atelier.theme-lumineux main#contenu {
     width: min(100%, 36rem);
     max-width: 100%;
     margin-inline: auto;
+    box-sizing: border-box;
+    /* Contour bleu glacial uniforme (réf. marges latérales) */
+    padding: 0.7rem;
     border-radius: 1.35rem;
     overflow: hidden;
     isolation: isolate;
-    /* Teinte proche des bords de l’image (anti-frange coins arrondis) */
     background-color: rgb(178, 222, 253);
     border: 1px solid var(--bord-tech-soft);
     box-shadow: 0 18px 42px rgba(36, 75, 105, 0.1);
@@ -423,7 +554,7 @@ body.page-atelier.theme-lumineux main#contenu {
 
 .assemble-ref {
     position: absolute;
-    inset: 0;
+    inset: 0.7rem;
     z-index: 1;
     display: flex;
     align-items: center;
@@ -442,9 +573,9 @@ body.page-atelier.theme-lumineux main#contenu {
 
 .assemble-overlay {
     position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
+    inset: 0.7rem;
+    width: auto;
+    height: auto;
     z-index: 2;
     pointer-events: none;
 }
@@ -584,21 +715,36 @@ body.page-atelier.theme-lumineux main#contenu {
         margin-bottom: 0.9rem;
     }
 
-    .hero-assemble__colonnes {
-        grid-template-columns: 1fr;
+    .hero-assemble__corps {
+        display: flex;
+        flex-direction: column;
         gap: 1.15rem;
-        align-items: start;
     }
 
-    .hero-assemble__visual {
-        order: 0;
-        width: 100%;
-        max-width: none;
-        margin-inline: 0;
-        gap: 0.85rem;
+    .hero-assemble__colonnes {
+        display: contents;
+    }
+
+    .hero-assemble__col--gauche,
+    .hero-assemble__col--droite {
+        display: contents;
+    }
+
+    .accueil-services {
+        order: 1;
+    }
+
+    .accueil-catalogue {
+        order: 2;
+        margin-top: 0;
+    }
+
+    #accueil-offre {
+        order: 3;
     }
 
     .assemble-scene {
+        order: 4;
         position: relative;
         top: auto;
         width: min(100%, 32rem);
@@ -607,17 +753,27 @@ body.page-atelier.theme-lumineux main#contenu {
         margin-inline: auto;
     }
 
-    .hero-assemble__copy {
-        order: -1;
-        max-width: none;
+    .accueil-audio {
+        order: 5;
+        margin-top: 0;
+    }
+
+    .hero-assemble__sep {
+        order: 6;
+        margin: 0.35rem 0 0.15rem;
+    }
+
+    .accueil-approche {
+        order: 7;
+    }
+
+    .accueil-approche__grille {
+        grid-template-columns: 1fr;
+        gap: 1rem;
     }
 
     .hero-assemble__titre {
         font-size: clamp(1.45rem, 5.8vw, 1.95rem);
-    }
-
-    .hero-assemble__noyau {
-        max-width: none;
     }
 }
 
@@ -629,10 +785,6 @@ body.page-atelier.theme-lumineux main#contenu {
 
     .hero-assemble__colonnes {
         gap: 0.95rem;
-    }
-
-    .hero-assemble__copy {
-        padding: 0 0 0.2rem;
     }
 
     .hero-assemble__entete {
@@ -805,6 +957,12 @@ body.page-atelier.theme-lumineux main#contenu {
     margin: 0 0 1rem;
 }
 
+@media (min-width: 981px) {
+    #accueil-offre {
+        margin: 0;
+    }
+}
+
 #accueil-offre:empty {
     display: none;
     margin: 0;
@@ -836,7 +994,7 @@ body.page-atelier.theme-lumineux main#contenu {
 
 .accueil-offre__titre {
     margin: 0;
-    padding: 0.85rem 1.1rem 0.2rem;
+    padding: 1.1rem 1.25rem 0.4rem;
     font-family: var(--display);
     font-weight: 700;
     font-size: clamp(1.1rem, 1.85vw, 1.28rem);
@@ -846,18 +1004,22 @@ body.page-atelier.theme-lumineux main#contenu {
 
 .accueil-offre__rabais {
     display: block;
-    margin: 0;
-    padding: 0.15rem 1.1rem 0.55rem;
+    margin: 0.25rem 1.15rem 0.75rem;
+    padding: 0.55rem 0.95rem;
     font-family: var(--display);
-    font-weight: 700;
-    font-size: clamp(1.38rem, 2.3vw, 1.61rem); /* ~+15 % */
-    line-height: 1.2;
+    font-weight: 800;
+    font-size: clamp(1.55rem, 2.55vw, 1.85rem);
+    line-height: 1.15;
+    letter-spacing: -0.01em;
     color: #c34e00;
+    background: rgba(195, 78, 0, 0.08);
+    border-left: 4px solid #c34e00;
+    border-radius: 0.55rem;
 }
 
 .accueil-offre__question {
     margin: 0;
-    padding: 0 1.1rem 0.55rem;
+    padding: 0 1.25rem 0.8rem;
     font-family: var(--display);
     font-weight: 700;
     font-size: clamp(1.14rem, 1.75vw, 1.28rem); /* ~+12 % */
@@ -867,7 +1029,7 @@ body.page-atelier.theme-lumineux main#contenu {
 
 .accueil-offre__stat {
     margin: 0;
-    padding: 0 1.1rem 0.55rem;
+    padding: 0 1.25rem 0.8rem;
     font-family: var(--display);
     font-weight: 600;
     font-size: clamp(1.06rem, 1.65vw, 1.18rem);
@@ -883,7 +1045,7 @@ body.page-atelier.theme-lumineux main#contenu {
 
 .accueil-offre__punch {
     margin: 0;
-    padding: 0.1rem 1.1rem 0.55rem;
+    padding: 0.2rem 1.25rem 0.8rem;
     font-family: var(--display);
     font-size: clamp(1.02rem, 1.5vw, 1.12rem);
     line-height: 1.45;
@@ -897,7 +1059,7 @@ body.page-atelier.theme-lumineux main#contenu {
 
 .accueil-offre__source {
     margin: 0;
-    padding: 0 1.1rem 0.55rem;
+    padding: 0 1.25rem 0.8rem;
     font-size: clamp(0.78rem, 1.1vw, 0.86rem);
     line-height: 1.45;
     color: var(--profond-soft, #1a4568);
@@ -931,8 +1093,8 @@ body.page-atelier.theme-lumineux .accueil-offre .btn-primary:hover {
 .accueil-offre__texte,
 .accueil-offre__date {
     margin: 0;
-    padding: 0 1.1rem 0.55rem;
-    line-height: 1.55;
+    padding: 0 1.25rem 0.8rem;
+    line-height: 1.6;
     font-size: clamp(0.98rem, 1.4vw, 1.05rem);
 }
 
@@ -955,7 +1117,7 @@ body.page-atelier.theme-lumineux .accueil-offre .btn-primary:hover {
 }
 
 .accueil-offre .btn {
-    margin: 0.15rem 1.1rem 1rem;
+    margin: 0.45rem 1.25rem 1.25rem;
 }
 
 @media (max-width: 640px) {
