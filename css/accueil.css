@@ -860,9 +860,60 @@ body.page-atelier.theme-lumineux main#contenu {
     padding: 0 1.1rem 0.55rem;
     font-family: var(--display);
     font-weight: 700;
-    font-size: clamp(1.02rem, 1.55vw, 1.12rem);
+    font-size: clamp(1.14rem, 1.75vw, 1.28rem); /* ~+12 % */
+    line-height: 1.4;
+    color: var(--marine, #002d58);
+}
+
+.accueil-offre__stat {
+    margin: 0;
+    padding: 0 1.1rem 0.55rem;
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: clamp(1.06rem, 1.65vw, 1.18rem);
     line-height: 1.45;
     color: var(--marine, #002d58);
+}
+
+.accueil-offre__stat-emphase {
+    font-weight: 700;
+    font-size: 1.08em;
+    color: #c34e00;
+}
+
+.accueil-offre__punch {
+    margin: 0;
+    padding: 0.1rem 1.1rem 0.55rem;
+    font-family: var(--display);
+    font-size: clamp(1.02rem, 1.5vw, 1.12rem);
+    line-height: 1.45;
+    color: var(--marine, #002d58);
+}
+
+.accueil-offre__punch strong {
+    font-weight: 700;
+    color: var(--marine, #002d58);
+}
+
+.accueil-offre__source {
+    margin: 0;
+    padding: 0 1.1rem 0.55rem;
+    font-size: clamp(0.78rem, 1.1vw, 0.86rem);
+    line-height: 1.45;
+    color: var(--profond-soft, #1a4568);
+    font-style: italic;
+}
+
+.accueil-offre__source a {
+    color: var(--marine, #002d58);
+    font-weight: 600;
+    font-style: normal;
+    text-decoration: underline;
+    text-underline-offset: 0.14em;
+}
+
+.accueil-offre__source a:hover {
+    color: #c34e00;
 }
 
 body.page-atelier.theme-lumineux .accueil-offre .btn-primary {
@@ -916,7 +967,10 @@ body.page-atelier.theme-lumineux .accueil-offre .btn-primary:hover {
     .accueil-offre__titre,
     .accueil-offre__rabais,
     .accueil-offre__question,
+    .accueil-offre__stat,
     .accueil-offre__texte,
+    .accueil-offre__punch,
+    .accueil-offre__source,
     .accueil-offre__date {
         padding-left: 0.95rem;
         padding-right: 0.95rem;

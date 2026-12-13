@@ -55,6 +55,13 @@
             section.appendChild(question);
         }
 
+        if (offre.statText) {
+            var stat = document.createElement("p");
+            stat.className = "accueil-offre__stat";
+            appendRichText(stat, offre.statText, "accueil-offre__stat-emphase");
+            section.appendChild(stat);
+        }
+
         if (offre.bodyText) {
             String(offre.bodyText).split(/\n\n+/).forEach(function (paragraph) {
                 var trimmed = paragraph.trim();
@@ -64,6 +71,29 @@
                 appendRichText(body, trimmed);
                 section.appendChild(body);
             });
+        }
+
+        if (offre.closingText) {
+            var closing = document.createElement("p");
+            closing.className = "accueil-offre__punch";
+            var closingStrong = document.createElement("strong");
+            closingStrong.textContent = offre.closingText;
+            closing.appendChild(closingStrong);
+            section.appendChild(closing);
+        }
+
+        if (offre.sourceLabel && offre.sourceUrl) {
+            var source = document.createElement("p");
+            source.className = "accueil-offre__source";
+            source.appendChild(document.createTextNode("Source : "));
+            var sourceLink = document.createElement("a");
+            sourceLink.href = offre.sourceUrl;
+            sourceLink.target = "_blank";
+            sourceLink.rel = "noopener noreferrer";
+            sourceLink.textContent = offre.sourceLabel;
+            source.appendChild(sourceLink);
+            source.appendChild(document.createTextNode("."));
+            section.appendChild(source);
         }
 
         if (offre.text) {
@@ -86,11 +116,12 @@
         watchPromotion(section, link, offre);
     }
 
-    function appendRichText(el, text) {
+    function appendRichText(el, text, strongClass) {
         String(text || "").split(/(\*\*[^*]+\*\*)/g).forEach(function (part) {
             if (!part) return;
             if (/^\*\*[^*]+\*\*$/.test(part)) {
                 var strong = document.createElement("strong");
+                if (strongClass) strong.className = strongClass;
                 strong.textContent = part.slice(2, -2);
                 el.appendChild(strong);
                 return;
