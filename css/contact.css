@@ -204,7 +204,7 @@ body.page-contact.theme-lumineux main#contenu {
     height: 1.1rem;
 }
 
-.contact-heures__jusqua {
+.contact-heures__reponse {
     font-weight: 600;
     color: var(--profond);
 }
@@ -539,6 +539,18 @@ body.page-contact.theme-lumineux .contact-panel__signal-help a:hover {
 
     .contact-heures__sep {
         height: 1rem;
+    }
+
+    .contact-heures__row--semaine .contact-heures__visuel {
+        row-gap: 0.45rem;
+    }
+
+    .contact-heures__ouvert {
+        flex: 1 1 100%;
+    }
+
+    .contact-heures__sep {
+        display: none;
     }
 
     .contact-panel__signal-row {
