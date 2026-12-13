@@ -198,13 +198,7 @@ body.page-contact.theme-lumineux main#contenu {
     flex-shrink: 0;
 }
 
-.contact-heures__icon--email {
-    /* PNG à forte marge : boîte plus grande + marge négative pour ne pas gonfler la ligne */
-    width: 2rem;
-    height: 2rem;
-    margin: -0.4rem -0.2rem;
-}
-
+.contact-heures__icon--email,
 .contact-heures__icon--signal {
     width: 1.2rem;
     height: 1.2rem;
