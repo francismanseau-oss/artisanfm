@@ -535,6 +535,11 @@ body.theme-lumineux .btn-ghost:hover {
     pointer-events: auto;
 }
 
+/* Fond opaque pleine largeur sous la barre (masque le contenu aux coins / côtés) */
+.site-page-chrome::before {
+    content: none;
+}
+
 .site-page-dock {
     display: none;
 }
@@ -688,6 +693,21 @@ a.site-page-arrow:hover {
         padding-bottom: calc(0.85rem + var(--afm-page-dock-h) + env(safe-area-inset-bottom, 0px) + 24px);
     }
 
+    .site-page-chrome::before {
+        content: "";
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 59;
+        width: 100%;
+        height: calc(var(--afm-page-dock-h) + env(safe-area-inset-bottom, 0px));
+        margin: 0;
+        padding: 0;
+        background: var(--sable, #dcd2c0);
+        pointer-events: none;
+    }
+
     .site-page-dock {
         display: flex;
         align-items: center;
@@ -785,6 +805,11 @@ a.site-page-arrow:hover {
 }
 
 @media (hover: hover) and (pointer: fine) and (min-width: 1025px) {
+    .site-page-chrome::before {
+        content: none !important;
+        display: none !important;
+    }
+
     .site-page-dock {
         display: none !important;
     }
