@@ -1,8 +1,8 @@
 /* Politique de confidentialité — lisibilité, mobile, identité Artisan FM */
 
 .privacy-page {
-    --privacy-navy: #002d58;
-    --privacy-cyan: #00adef;
+    --privacy-navy: var(--marine, #002d58);
+    --privacy-cyan: var(--cyan, #00adef);
     --privacy-ink: #1a3048;
     --privacy-muted: #4a647c;
     --privacy-line: rgba(0, 45, 88, 0.12);
@@ -325,7 +325,7 @@ html.privacy-lecture .privacy-doc [id^="appel-"] {
     margin: 0;
     padding: 0;
     border-radius: 999px;
-    border: 1px solid rgba(139, 207, 244, 0.55);
+    border: 1px solid var(--bord-tech);
     background: rgba(94, 184, 232, 0.92);
     color: #ffffff;
     font-size: 1.15rem;

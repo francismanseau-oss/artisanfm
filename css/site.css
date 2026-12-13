@@ -2582,7 +2582,7 @@ body.livre-photo-overlay-actif {
     padding: 1rem 1.1rem 1.05rem;
     border-radius: 1.1rem;
     background: rgba(255, 255, 255, 0.96);
-    border: 1px solid rgba(139, 207, 244, 0.5);
+    border: 1px solid var(--bord-tech);
     box-shadow: 0 16px 40px rgba(36, 75, 105, 0.16);
     box-sizing: border-box;
 }

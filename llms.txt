@@ -28,6 +28,7 @@ Tarif : 95 $ CA / heure (tous services)
 - [Conception et évolution de plateformes numériques](https://artisanfm.ca/services/departements/plateformes/) : 269 services.
 - [Interconnexion d’outils numériques](https://artisanfm.ca/services/departements/interconnexion/) : 203 services.
 - [Automatisation des processus](https://artisanfm.ca/services/departements/automatisation/) : 232 services.
+- [Maintenance et mises à jour](https://artisanfm.ca/services/departements/maintenance/) : 58 services.
 
 ## Zone desservie
 

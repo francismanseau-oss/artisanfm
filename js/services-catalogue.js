@@ -1,5 +1,5 @@
 (function () {
-    var DATA_URL = "/data/services-catalogue.json?v=cat-1386-6";
+    var DATA_URL = "/data/services-catalogue.json?v=cat-dept10-1444";
     var PAGE_SIZE = 20;
     var GENERIC_CONDITION =
         "Les conditions du mandat sont précisées après l’évaluation de la demande. La faisabilité, les droits d’accès et l’environnement disponible sont confirmés avant engagement.";

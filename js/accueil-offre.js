@@ -48,21 +48,30 @@
             section.appendChild(discount);
         }
 
+        if (offre.leadQuestion) {
+            var question = document.createElement("p");
+            question.className = "accueil-offre__question";
+            question.textContent = offre.leadQuestion;
+            section.appendChild(question);
+        }
+
+        if (offre.bodyText) {
+            var body = document.createElement("p");
+            body.className = "accueil-offre__texte";
+            body.textContent = offre.bodyText;
+            section.appendChild(body);
+        }
+
         if (offre.text) {
             var text = document.createElement("p");
-            text.className = "accueil-offre__texte";
+            text.className = "accueil-offre__texte accueil-offre__exclusif";
             text.textContent = offre.text;
             section.appendChild(text);
         }
 
         appendValidity(section, offre);
 
-        if (offre.retentionText) {
-            var retention = document.createElement("p");
-            retention.className = "accueil-offre__texte accueil-offre__conditions";
-            retention.textContent = offre.retentionText;
-            section.appendChild(retention);
-        }
+        /* Paragraphe administratif retiré de l’affichage ; règles d’admissibilité inchangées. */
 
         var link = document.createElement("a");
         link.className = "btn btn-primary";

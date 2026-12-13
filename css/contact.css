@@ -14,7 +14,7 @@ body.page-contact.theme-lumineux main#contenu {
     text-align: center;
     border-radius: 1.35rem;
     background: linear-gradient(155deg, rgba(255, 255, 255, 0.78), rgba(241, 250, 255, 0.48));
-    border: 1px solid rgba(139, 207, 244, 0.28);
+    border: 1px solid var(--bord-tech-soft);
     box-shadow: 0 16px 40px rgba(36, 75, 105, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.9);
 }
 
@@ -51,7 +51,7 @@ body.page-contact.theme-lumineux main#contenu {
     padding: 1.2rem 1.3rem 1.25rem;
     border-radius: 1.25rem;
     background: #ffffff;
-    border: 1px solid rgba(139, 207, 244, 0.42);
+    border: 1px solid var(--bord-tech);
     box-shadow:
         0 14px 34px rgba(36, 75, 105, 0.07),
         0 0 0 1px rgba(255, 255, 255, 0.8) inset;
@@ -123,7 +123,7 @@ body.page-contact.theme-lumineux main#contenu {
     padding: 0.55rem 0.75rem;
     border-radius: 0.75rem;
     background: rgba(241, 250, 255, 0.72);
-    border: 1px solid rgba(139, 207, 244, 0.28);
+    border: 1px solid var(--bord-tech-soft);
 }
 
 .contact-heures__row dt {
@@ -146,7 +146,7 @@ body.page-contact.theme-lumineux main#contenu {
 .contact-heures__urgent {
     margin-top: 1rem;
     padding-top: 0.95rem;
-    border-top: 1px solid rgba(139, 207, 244, 0.32);
+    border-top: 1px solid var(--bord-tech-soft);
 }
 
 .contact-heures__urgent-title {

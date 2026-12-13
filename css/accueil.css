@@ -1,11 +1,8 @@
 /* Accueil — présentation courte + illustration réseau */
 
 body.page-atelier.theme-lumineux {
-    background:
-        radial-gradient(120% 90% at 88% -8%, rgba(139, 207, 244, 0.26) 0%, transparent 64%),
-        radial-gradient(95% 70% at -8% 32%, rgba(217, 240, 255, 0.62) 0%, transparent 62%),
-        linear-gradient(180deg, #f3faff 0%, #f6fbfe 46%, #f8fcfe 100%);
-    background-attachment: fixed;
+    background-color: var(--sable);
+    background-image: none;
 }
 
 body.page-atelier.theme-lumineux main#contenu {
@@ -32,7 +29,7 @@ body.page-atelier.theme-lumineux main#contenu {
     display: grid;
     grid-template-columns: minmax(0, 1.02fr) minmax(0, 1.08fr);
     gap: clamp(1.35rem, 3vw, 2.6rem);
-    align-items: start;
+    align-items: stretch;
 }
 
 .hero-assemble__copy {
@@ -64,9 +61,9 @@ body.page-atelier.theme-lumineux main#contenu {
     font-weight: 500;
     font-size: clamp(1.08rem, 2vw, 1.28rem);
     line-height: 1.4;
-    color: var(--profond-soft, #3d6a8c);
+    color: var(--profond-soft);
     text-align: center;
-    border-bottom: 1px solid rgba(89, 136, 166, 0.42);
+    border-bottom: 1px solid var(--bord-tech-soft);
 }
 
 .hero-assemble__titre-suite {
@@ -160,8 +157,8 @@ body.page-atelier.theme-lumineux main#contenu {
     margin: 1.15rem 0 0;
     padding: 0.95rem 1.05rem;
     border-radius: 0.95rem;
-    background: rgba(217, 240, 255, 0.42);
-    border: 1px solid rgba(139, 207, 244, 0.28);
+    background: var(--blanc);
+    border: 1px solid var(--bord-tech-soft);
     color: var(--profond);
     font-size: clamp(1rem, 1.4vw, 1.08rem);
 }
@@ -184,7 +181,7 @@ body.page-atelier.theme-lumineux main#contenu {
     padding: 0.75rem 0.9rem 0.8rem;
     border-radius: 1rem;
     background: rgba(255, 255, 255, 0.52);
-    border: 1px solid rgba(139, 207, 244, 0.3);
+    border: 1px solid var(--bord-tech-soft);
     box-shadow: none;
 }
 
@@ -396,7 +393,7 @@ body.page-atelier.theme-lumineux main#contenu {
     isolation: isolate;
     /* Teinte proche des bords de l’image (anti-frange coins arrondis) */
     background-color: rgb(178, 222, 253);
-    border: 1px solid rgba(139, 207, 244, 0.4);
+    border: 1px solid var(--bord-tech-soft);
     box-shadow: 0 18px 42px rgba(36, 75, 105, 0.1);
 }
 
@@ -688,7 +685,7 @@ body.page-atelier.theme-lumineux main#contenu {
 .accueil-mobile {
     margin: 0.95rem 0 0;
     padding-top: 0.85rem;
-    border-top: 1px solid rgba(139, 207, 244, 0.28);
+    border-top: 1px solid var(--bord-tech-soft);
 }
 
 .accueil-mobile__titre {
@@ -705,6 +702,10 @@ body.page-atelier.theme-lumineux main#contenu {
     color: var(--profond-soft);
     font-size: clamp(0.98rem, 1.4vw, 1.06rem);
     line-height: 1.6;
+}
+
+.accueil-mobile__texte:last-of-type {
+    margin-bottom: 0.9rem;
 }
 
 .accueil-mobile .btn,
@@ -761,7 +762,7 @@ body.page-atelier.theme-lumineux main#contenu {
     width: 2.35rem;
     height: 2.35rem;
     border-radius: 0.7rem;
-    background: rgba(139, 207, 244, 0.14);
+    background: rgba(0, 173, 239, 0.12);
 }
 
 .accueil-catalogue__fleche {
@@ -811,78 +812,121 @@ body.page-atelier.theme-lumineux main#contenu {
 
 .accueil-offre {
     margin: 0;
-    padding: 0.95rem 1.05rem 1rem;
+    padding: 0;
     border-radius: 1rem;
-    background: #FFF5E6;
-    border: 1px solid #E9A23B;
-    box-shadow: 0 10px 24px rgba(185, 75, 0, 0.08);
+    overflow: hidden;
+    background: #fff8ee;
+    border: 1px solid var(--promo, #e9a23b);
+    box-shadow: 0 10px 24px rgba(185, 75, 0, 0.1);
 }
 
 .accueil-offre__label {
-    margin: 0 0 0.28rem;
+    margin: 0;
+    padding: 0.55rem 1.05rem;
     font-family: var(--display);
-    font-weight: 600;
-    font-size: 0.82rem;
-    letter-spacing: 0.04em;
+    font-weight: 700;
+    font-size: clamp(0.92rem, 1.5vw, 1.02rem);
+    letter-spacing: 0.06em;
     text-transform: uppercase;
     line-height: 1.3;
-    color: var(--profond);
+    color: #ffffff;
+    background: #c45a0a;
+    text-align: center;
 }
 
 .accueil-offre__titre {
-    margin: 0 0 0.4rem;
+    margin: 0;
+    padding: 0.85rem 1.1rem 0.2rem;
     font-family: var(--display);
     font-weight: 700;
-    font-size: clamp(1.08rem, 1.8vw, 1.22rem);
-    line-height: 1.35;
-    color: var(--profond);
+    font-size: clamp(1.1rem, 1.85vw, 1.28rem);
+    line-height: 1.3;
+    color: var(--marine, #002d58);
 }
 
 .accueil-offre__rabais {
-    display: inline-block;
-    margin: 0 0 0.55rem;
-    padding: 0.08rem 0;
+    display: block;
+    margin: 0;
+    padding: 0.15rem 1.1rem 0.55rem;
     font-family: var(--display);
     font-weight: 700;
-    font-size: clamp(1.2rem, 2vw, 1.4rem);
-    line-height: 1.25;
-    color: #C34E00;
+    font-size: clamp(1.38rem, 2.3vw, 1.61rem); /* ~+15 % */
+    line-height: 1.2;
+    color: #c34e00;
+}
+
+.accueil-offre__question {
+    margin: 0;
+    padding: 0 1.1rem 0.55rem;
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: clamp(1.02rem, 1.55vw, 1.12rem);
+    line-height: 1.45;
+    color: var(--marine, #002d58);
 }
 
 body.page-atelier.theme-lumineux .accueil-offre .btn-primary {
-    background: #B94B00;
+    background: #b94b00;
     color: #fff;
     box-shadow: 0 8px 20px rgba(185, 75, 0, 0.22);
 }
 
 body.page-atelier.theme-lumineux .accueil-offre .btn-primary:hover {
-    background: #A34200;
+    background: #a34200;
     color: #fff;
     box-shadow: 0 10px 24px rgba(185, 75, 0, 0.28);
 }
 
 .accueil-offre__texte,
 .accueil-offre__date {
-    margin: 0 0 0.5rem;
+    margin: 0;
+    padding: 0 1.1rem 0.55rem;
     line-height: 1.55;
-    font-size: clamp(0.98rem, 1.4vw, 1.06rem);
+    font-size: clamp(0.98rem, 1.4vw, 1.05rem);
 }
 
 .accueil-offre__texte {
-    color: var(--profond);
+    color: var(--marine, #002d58);
+}
+
+.accueil-offre__exclusif {
+    color: var(--profond-soft, #1a4568);
+    font-size: clamp(0.94rem, 1.3vw, 1rem);
 }
 
 .accueil-offre__date {
-    color: var(--profond-soft);
+    color: var(--profond-soft, #1a4568);
 }
 
 .accueil-offre__echeance {
     font-weight: 700;
-    color: #C34E00;
+    color: #c34e00;
 }
 
 .accueil-offre .btn {
-    margin-top: 0.2rem;
+    margin: 0.15rem 1.1rem 1rem;
+}
+
+@media (max-width: 640px) {
+    .accueil-offre__label {
+        padding: 0.5rem 0.9rem;
+        letter-spacing: 0.05em;
+    }
+
+    .accueil-offre__titre,
+    .accueil-offre__rabais,
+    .accueil-offre__question,
+    .accueil-offre__texte,
+    .accueil-offre__date {
+        padding-left: 0.95rem;
+        padding-right: 0.95rem;
+    }
+
+    .accueil-offre .btn {
+        margin-left: 0.95rem;
+        margin-right: 0.95rem;
+        width: calc(100% - 1.9rem);
+    }
 }
 
 @media (max-width: 520px) {

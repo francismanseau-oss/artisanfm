@@ -749,7 +749,7 @@
     border-radius: var(--afm-radius-sm);
     overflow: hidden;
     border: 1px solid var(--afm-line);
-    background: #eef6fb;
+    background: var(--blanc);
     display: grid;
     grid-template-rows: 6.5rem auto;
 }

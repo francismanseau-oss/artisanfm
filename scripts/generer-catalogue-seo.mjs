@@ -61,6 +61,11 @@ const SEO = {
     title: "Automatisation des processus PME | Artisan FM",
     description:
       "Automatiser relances, formulaires, rapports et tâches répétitives pour les PME et professionnels du Québec."
+  },
+  maintenance: {
+    title: "Maintenance et mises à jour numériques | Artisan FM",
+    description:
+      "Entretien planifié de sites, logiciels, apps et plateformes, et gestion des mises à jour (OS, dépendances) au Québec."
   }
 };
 
@@ -82,17 +87,19 @@ const INTROS = {
   interconnexion:
     "Faire circuler l’information entre des outils déjà en place : synchronisation, API, échanges de fichiers ou liaisons métier. Distinct de l’automatisation d’une tâche qui se déclenche toute seule.",
   automatisation:
-    "Automatiser des tâches et des suivis répétitifs — relances, classements, rapports, enchaînements — pour réduire la ressaisie. Distinct de la seule connexion technique entre deux logiciels."
+    "Automatiser des tâches et des suivis répétitifs — relances, classements, rapports, enchaînements — pour réduire la ressaisie. Distinct de la seule connexion technique entre deux logiciels.",
+  maintenance:
+    "Entretien préventif et planifié des produits numériques déjà en service, et gestion des mises à jour (systèmes, dépendances, composants). Distinct du dépannage d’une panne en cours et de la création ou modification fonctionnelle majeure."
 };
 
 const INDEX_SEO = {
   title: "Départements de services numériques | Artisan FM",
   description:
-    "Parcourez les services Artisan FM par département : dépannage, sites Web, logiciels, applications, plateformes, interconnexion et automatisation au Québec."
+    "Parcourez les services Artisan FM par département : dépannage, sites Web, logiciels, applications, plateformes, interconnexion, automatisation et maintenance au Québec."
 };
 
 const INDEX_INTRO =
-  "Parcourez les services d’Artisan FM par département. Chaque page regroupe les interventions d’une même intention — panne, modification, création, outil métier, échange de données ou automatisation — avant une demande d’évaluation dans le catalogue interactif.";
+  "Parcourez les services d’Artisan FM par département. Chaque page regroupe les interventions d’une même intention — panne, modification, création, outil métier, échange de données, automatisation ou entretien planifié — avant une demande d’évaluation dans le catalogue interactif.";
 
 /** Contextualisation d’affichage SEO seulement ; les noms JSON restent inchangés. */
 const FAMILY_CONTEXT = {
@@ -134,7 +141,8 @@ const RELATED = {
   applications: ["logiciels", "plateformes"],
   plateformes: ["applications", "interconnexion"],
   interconnexion: ["automatisation", "logiciels"],
-  automatisation: ["interconnexion", "logiciels"]
+  automatisation: ["interconnexion", "logiciels"],
+  maintenance: ["depannage", "modifications"]
 };
 
 function esc(value) {
