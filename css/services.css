@@ -1068,6 +1068,31 @@ body.page-services.theme-lumineux main#contenu {
     gap: 1.25rem;
 }
 
+/* Mobile/tablette : reprendre --afm-read-inline (theme-lumineux) — annule le shorthand .departement-page. */
+@media (max-width: 720px) {
+    body.page-services.theme-lumineux main#contenu.departement-page {
+        padding-left: var(--afm-read-inline, 1.6rem);
+        padding-right: var(--afm-read-inline, 1.6rem);
+        padding-top: 1rem;
+        padding-bottom: calc(1.1rem + var(--afm-page-dock-h, 46px) + env(safe-area-inset-bottom, 0px));
+    }
+}
+
+@media (min-width: 721px) and (max-width: 1024px) {
+    body.page-services.theme-lumineux main#contenu.departement-page {
+        padding-left: max(
+            calc(var(--page-inline) + var(--afm-box-pad-x, 1.25rem)),
+            env(safe-area-inset-left, 0px)
+        );
+        padding-right: max(
+            calc(var(--page-inline) + var(--afm-box-pad-x, 1.25rem)),
+            env(safe-area-inset-right, 0px)
+        );
+        padding-top: 1rem;
+        padding-bottom: calc(1.1rem + var(--afm-page-dock-h, 46px) + env(safe-area-inset-bottom, 0px));
+    }
+}
+
 .departement-page h1,
 .departement-page h2,
 .departement-page h3 {

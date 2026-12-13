@@ -656,6 +656,13 @@ a.site-page-arrow:hover {
         --page-inline: 2vw;
         --afm-page-dock-h: 46px;
         --afm-page-box-w: 96%;
+        /* Pad horizontal des boîtes (réf. .accueil-approche) + léger retrait colonne */
+        --afm-box-pad-x: clamp(1.1rem, 2.4vw, 1.55rem);
+        --afm-read-inline: max(
+            calc(0.5rem + var(--afm-box-pad-x)),
+            env(safe-area-inset-left, 0px),
+            env(safe-area-inset-right, 0px)
+        );
     }
 
     body.theme-lumineux main#contenu,
@@ -801,6 +808,53 @@ a.site-page-arrow:hover {
     body.page-atelier.theme-lumineux main#contenu {
         padding-top: 0.65rem;
         padding-bottom: calc(1rem + var(--afm-page-dock-h, 46px) + env(safe-area-inset-bottom, 0px));
+    }
+}
+
+/*
+ * Marges de lecture communes — pages « à plat » (sans carte enveloppante).
+ * Aligne le texte sur le retrait intérieur des boîtes principales.
+ * Ordinateur (≥1025px) : inchangé.
+ */
+@media (max-width: 720px) {
+    body.page-privacy.theme-lumineux main#contenu,
+    body.page-services.theme-lumineux main#contenu.departement-page {
+        padding-left: var(--afm-read-inline);
+        padding-right: var(--afm-read-inline);
+        box-sizing: border-box;
+    }
+
+    body.page-privacy.theme-lumineux .privacy-hero,
+    body.page-privacy.theme-lumineux .privacy-doc,
+    body.page-privacy.theme-lumineux .privacy-back,
+    body.page-privacy.theme-lumineux .privacy-closing {
+        max-width: none;
+        width: 100%;
+        box-sizing: border-box;
+    }
+}
+
+@media (min-width: 721px) and (max-width: 1024px) {
+    body.page-privacy.theme-lumineux main#contenu,
+    body.page-services.theme-lumineux main#contenu.departement-page {
+        padding-left: max(
+            calc(var(--page-inline) + var(--afm-box-pad-x)),
+            env(safe-area-inset-left, 0px)
+        );
+        padding-right: max(
+            calc(var(--page-inline) + var(--afm-box-pad-x)),
+            env(safe-area-inset-right, 0px)
+        );
+        box-sizing: border-box;
+    }
+
+    body.page-privacy.theme-lumineux .privacy-hero,
+    body.page-privacy.theme-lumineux .privacy-doc,
+    body.page-privacy.theme-lumineux .privacy-back,
+    body.page-privacy.theme-lumineux .privacy-closing {
+        max-width: none;
+        width: 100%;
+        box-sizing: border-box;
     }
 }
 
