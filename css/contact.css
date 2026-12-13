@@ -1,15 +1,19 @@
-/* Page Contact — intro centrée + duo Courriel / Signal + disponibilité */
+/* Page Contact — intro centrée + duo Courriel / Signal + heures */
 
 body.page-contact.theme-lumineux main#contenu {
     width: min(64rem, 100%);
     margin: 0 auto;
     padding: 0.75rem var(--page-inline) 3.5rem;
     box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: 1.15rem;
 }
 
 .contact-intro {
     max-width: 36rem;
-    margin: 0 auto 1.75rem;
+    width: 100%;
+    margin: 0 auto;
     padding: 1.15rem 1.35rem 1.3rem;
     text-align: center;
     border-radius: 1.35rem;
@@ -39,7 +43,7 @@ body.page-contact.theme-lumineux main#contenu {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 1.15rem;
-    margin: 0 0 1.15rem;
+    margin: 0;
     align-items: stretch;
 }
 
@@ -95,14 +99,10 @@ body.page-contact.theme-lumineux main#contenu {
         0 0 0 1px rgba(255, 255, 255, 0.85) inset;
 }
 
-.contact-panel--heures,
-.contact-panel--dispo {
-    width: 100%;
-    padding: 1.15rem 1.35rem 1.25rem;
-}
-
 .contact-panel--heures {
-    margin-bottom: 1.15rem;
+    width: 100%;
+    margin: 0;
+    padding: 1.15rem 1.35rem 1.25rem;
 }
 
 .contact-panel--heures .contact-panel__title {
@@ -417,10 +417,6 @@ body.page-contact.theme-lumineux .contact-panel__signal-help a:hover {
     color: #1a3a52;
 }
 
-
-.contact-panel--dispo .contact-panel__title {
-    margin-bottom: 0.55rem;
-}
 
 @media (max-width: 820px) {
     .contact-duo {
