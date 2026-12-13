@@ -168,6 +168,9 @@ body.page-contact.theme-lumineux main#contenu {
 }
 
 .contact-heures__ouvert {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
     font-weight: 500;
     color: var(--profond-soft);
 }
@@ -188,20 +191,25 @@ body.page-contact.theme-lumineux main#contenu {
 
 .contact-heures__icon {
     display: block;
-    width: 1.15rem;
-    height: 1.15rem;
     object-fit: contain;
     flex-shrink: 0;
 }
 
-.contact-heures__icon--email {
+.contact-heures__icon--ordinateur {
     width: 1.2rem;
     height: 1.2rem;
 }
 
+.contact-heures__icon--email {
+    /* PNG à forte marge : boîte plus grande + marge négative pour ne pas gonfler la ligne */
+    width: 2rem;
+    height: 2rem;
+    margin: -0.4rem -0.2rem;
+}
+
 .contact-heures__icon--signal {
-    width: 1.1rem;
-    height: 1.1rem;
+    width: 1.2rem;
+    height: 1.2rem;
 }
 
 .contact-heures__reponse {
