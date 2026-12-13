@@ -25,8 +25,8 @@
             eligibleServiceIds: ELIGIBLE.slice(),
             start: "2026-12-10T00:00:00",
             endInclusive: "2027-03-31T23:59:59",
-            leadQuestion: "Saviez-vous que la majorité du trafic Web mondial provient des appareils mobiles ?",
-            bodyText: "Un site mal adapté aux téléphones et aux tablettes peut vous faire perdre des clients potentiels. Offrez à vos visiteurs une expérience fluide, agréable et professionnelle, peu importe leur appareil.",
+            leadQuestion: "Votre site Web vous fait-il perdre des clients sans que vous le sachiez ?",
+            bodyText: "Lorsqu’un visiteur doit agrandir l’écran pour lire vos textes, chercher vos coordonnées ou lutter pour naviguer sur votre site, il risque de se tourner vers un concurrent.\n\nOffrez à vos clients une expérience simple, rapide et agréable sur mobile et tablette. **Ne laissez pas votre site Web devenir un obstacle à vos ventes.**",
             exclusiveText: "Le rabais s’applique exclusivement aux travaux d’adaptation mobile, et non à une refonte complète du site.",
             validityText: "Offre valide jusqu’au 31 mars inclusivement.",
             /* Conservé pour les règles d’admissibilité — non affiché dans l’encadré public. */
@@ -48,8 +48,8 @@
             eligibleServiceIds: ELIGIBLE.slice(),
             monthDayStart: "01-01T00:00:00",
             monthDayEnd: "03-31T23:59:59",
-            leadQuestion: "Saviez-vous que la majorité du trafic Web mondial provient des appareils mobiles ?",
-            bodyText: "Un site mal adapté aux téléphones et aux tablettes peut vous faire perdre des clients potentiels. Offrez à vos visiteurs une expérience fluide, agréable et professionnelle, peu importe leur appareil.",
+            leadQuestion: "Votre site Web vous fait-il perdre des clients sans que vous le sachiez ?",
+            bodyText: "Lorsqu’un visiteur doit agrandir l’écran pour lire vos textes, chercher vos coordonnées ou lutter pour naviguer sur votre site, il risque de se tourner vers un concurrent.\n\nOffrez à vos clients une expérience simple, rapide et agréable sur mobile et tablette. **Ne laissez pas votre site Web devenir un obstacle à vos ventes.**",
             exclusiveText: "Le rabais s’applique exclusivement aux travaux d’adaptation mobile, et non à une refonte complète du site.",
             validityText: "Offre valide jusqu’au 31 mars inclusivement.",
             /* Conservé pour les règles d’admissibilité — non affiché dans l’encadré public. */

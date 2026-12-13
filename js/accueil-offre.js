@@ -51,15 +51,19 @@
         if (offre.leadQuestion) {
             var question = document.createElement("p");
             question.className = "accueil-offre__question";
-            question.textContent = offre.leadQuestion;
+            appendRichText(question, offre.leadQuestion);
             section.appendChild(question);
         }
 
         if (offre.bodyText) {
-            var body = document.createElement("p");
-            body.className = "accueil-offre__texte";
-            body.textContent = offre.bodyText;
-            section.appendChild(body);
+            String(offre.bodyText).split(/\n\n+/).forEach(function (paragraph) {
+                var trimmed = paragraph.trim();
+                if (!trimmed) return;
+                var body = document.createElement("p");
+                body.className = "accueil-offre__texte";
+                appendRichText(body, trimmed);
+                section.appendChild(body);
+            });
         }
 
         if (offre.text) {
@@ -80,6 +84,19 @@
         section.appendChild(link);
         mount.appendChild(section);
         watchPromotion(section, link, offre);
+    }
+
+    function appendRichText(el, text) {
+        String(text || "").split(/(\*\*[^*]+\*\*)/g).forEach(function (part) {
+            if (!part) return;
+            if (/^\*\*[^*]+\*\*$/.test(part)) {
+                var strong = document.createElement("strong");
+                strong.textContent = part.slice(2, -2);
+                el.appendChild(strong);
+                return;
+            }
+            el.appendChild(document.createTextNode(part));
+        });
     }
 
     function appendValidity(section, offre) {
