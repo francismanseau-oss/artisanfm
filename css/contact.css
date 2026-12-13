@@ -143,6 +143,10 @@ body.page-contact.theme-lumineux main#contenu {
     white-space: nowrap;
 }
 
+.contact-heures__note {
+    margin: 0.85rem 0 0;
+}
+
 .contact-heures__urgent {
     margin-top: 1rem;
     padding-top: 0.95rem;
