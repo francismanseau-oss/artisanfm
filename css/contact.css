@@ -115,11 +115,23 @@ body.page-contact.theme-lumineux main#contenu {
     gap: 0.55rem;
 }
 
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
 .contact-heures__row {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
     gap: 0.75rem 1.25rem;
-    align-items: baseline;
+    align-items: center;
     padding: 0.55rem 0.75rem;
     border-radius: 0.75rem;
     background: rgba(241, 250, 255, 0.72);
@@ -143,8 +155,58 @@ body.page-contact.theme-lumineux main#contenu {
     white-space: nowrap;
 }
 
-.contact-heures__note {
-    margin: 0.85rem 0 0;
+.contact-heures__dd--semaine {
+    white-space: normal;
+}
+
+.contact-heures__visuel {
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 0.45rem 0.55rem;
+}
+
+.contact-heures__ouvert {
+    font-weight: 500;
+    color: var(--profond-soft);
+}
+
+.contact-heures__sep {
+    display: inline-block;
+    width: 1px;
+    height: 1.15rem;
+    background: var(--cyan);
+    flex-shrink: 0;
+}
+
+.contact-heures__canaux {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+}
+
+.contact-heures__icon {
+    display: block;
+    width: 1.15rem;
+    height: 1.15rem;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+.contact-heures__icon--email {
+    width: 1.2rem;
+    height: 1.2rem;
+}
+
+.contact-heures__icon--signal {
+    width: 1.1rem;
+    height: 1.1rem;
+}
+
+.contact-heures__jusqua {
+    font-weight: 600;
+    color: var(--profond);
 }
 
 .contact-heures__urgent {
@@ -463,11 +525,20 @@ body.page-contact.theme-lumineux .contact-panel__signal-help a:hover {
 
     .contact-heures__row {
         grid-template-columns: 1fr;
-        gap: 0.2rem;
+        gap: 0.35rem;
     }
 
     .contact-heures__row dd {
         text-align: left;
+    }
+
+    .contact-heures__visuel {
+        justify-content: flex-start;
+        gap: 0.4rem 0.5rem;
+    }
+
+    .contact-heures__sep {
+        height: 1rem;
     }
 
     .contact-panel__signal-row {
