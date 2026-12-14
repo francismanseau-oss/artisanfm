@@ -321,7 +321,7 @@ body.page-services.theme-lumineux main#contenu {
     max-width: 100%;
     min-height: 2.35rem;
     padding: 0.4rem 0.75rem;
-    border-radius: 999px;
+    border-radius: var(--btn-rayon, var(--rayon, 1.25rem));
     border: 1px solid var(--bord-tech);
     background: rgba(255, 255, 255, 0.92);
     color: var(--profond);
@@ -611,7 +611,7 @@ body.page-services.theme-lumineux main#contenu {
     gap: 0.4rem;
     min-height: 2.35rem;
     padding: 0.3rem 0.7rem 0.3rem 0.55rem;
-    border-radius: 999px;
+    border-radius: var(--btn-rayon, var(--rayon, 1.25rem));
     border: 1px solid rgba(62, 142, 184, 0.45);
     background: linear-gradient(145deg, rgba(255, 255, 255, 0.92), rgba(255, 255, 255, 0.95));
     color: var(--profond);
@@ -916,7 +916,7 @@ body.page-services.theme-lumineux main#contenu {
     min-width: 2.7rem;
     min-height: 2.6rem;
     padding: 0.45rem 0.85rem;
-    border-radius: 999px;
+    border-radius: var(--btn-rayon, var(--rayon, 1.25rem));
     border: 1px solid var(--bord-tech);
     background: rgba(255, 255, 255, 0.92);
     color: var(--profond);

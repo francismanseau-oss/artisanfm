@@ -290,7 +290,7 @@ html.privacy-lecture .privacy-doc [id^="appel-"] {
     max-width: calc(100vw - 5.4rem);
     margin: 0;
     padding: 0.45rem 0.9rem;
-    border-radius: 999px;
+    border-radius: var(--btn-rayon, var(--rayon, 1.25rem));
     border: 1px solid rgba(0, 45, 88, 0.16);
     background: #002d58;
     color: #ffffff;

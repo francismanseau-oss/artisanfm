@@ -311,7 +311,7 @@ h2 {
 .btn {
     display: inline-block;
     text-decoration: none;
-    border-radius: 999px;
+    border-radius: var(--btn-rayon, var(--radius, 14px));
     padding: 0.75rem 1.2rem;
     border: 1px solid var(--accent);
     font: inherit;
@@ -1541,7 +1541,7 @@ textarea {
 .livre-detail__lien {
     display: inline-block;
     padding: 0.28em 0.85em;
-    border-radius: 999px;
+    border-radius: var(--btn-rayon, var(--radius, 14px));
     background: linear-gradient(145deg, #fff0c2, #d4a84a 45%, #a67c2a);
     color: #1a120c;
     text-decoration: none;
@@ -1703,7 +1703,7 @@ textarea {
     display: inline-block;
     margin-top: 0.7rem;
     padding: 0.35rem 0.8rem;
-    border-radius: 999px;
+    border-radius: var(--btn-rayon, var(--radius, 14px));
     background: linear-gradient(145deg, #fff0c2, #d4a84a 45%, #a67c2a);
     color: #1a120c;
     text-decoration: none;
@@ -2608,7 +2608,7 @@ body.livre-photo-overlay-actif {
     appearance: none;
     min-height: 44px;
     padding: 0.55rem 1rem;
-    border-radius: 999px;
+    border-radius: var(--btn-rayon, var(--radius, 14px));
     font: inherit;
     font-weight: 600;
     cursor: pointer;

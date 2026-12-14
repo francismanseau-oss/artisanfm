@@ -513,7 +513,7 @@
     max-width: 100%;
     margin: 0;
     padding: 0.45rem 0.75rem;
-    border-radius: 999px;
+    border-radius: var(--btn-rayon, var(--rayon, 1.25rem));
     border: 1px solid var(--afm-line);
     background: var(--afm-surface);
     color: var(--afm-navy);
@@ -1331,7 +1331,7 @@
     justify-content: center;
     min-height: 2.75rem;
     padding: 0.65rem 1.25rem;
-    border-radius: 999px;
+    border-radius: var(--btn-rayon, var(--rayon, 1.25rem));
     font-family: var(--display);
     font-weight: 700;
     font-size: 0.95rem;
@@ -1655,7 +1655,7 @@
 .afm-privacy-reader__close {
     min-height: 2.4rem;
     padding: 0.35rem 0.85rem;
-    border-radius: 999px;
+    border-radius: var(--btn-rayon, var(--rayon, 1.25rem));
     border: 1.5px solid rgba(0, 45, 88, 0.22);
     background: #fff;
     color: var(--afm-navy, #002d58);

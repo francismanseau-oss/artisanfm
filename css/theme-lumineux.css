@@ -34,6 +34,8 @@
     --font: "Source Sans 3", "Segoe UI", sans-serif;
     --display: "Outfit", "Segoe UI", sans-serif;
     --rayon: 1.25rem;
+    /* Boutons rectangulaires = même arrondi que les boîtes de contenu */
+    --btn-rayon: var(--rayon);
     --header-h: 5.5rem;
 }
 
@@ -373,7 +375,7 @@ body.theme-lumineux .btn {
     justify-content: center;
     gap: 0.4rem;
     padding: 0.7rem 1.35rem;
-    border-radius: 999px;
+    border-radius: var(--btn-rayon);
     font-family: var(--display);
     font-weight: 600;
     font-size: 0.95rem;
@@ -619,6 +621,7 @@ a.site-page-arrow:hover {
     outline-offset: 4px;
 }
 
+/* Exception circulaire 1 — remonter en haut (ne pas appliquer --btn-rayon) */
 .site-back-top {
     position: fixed;
     right: max(0.85rem, env(safe-area-inset-right, 0px));
@@ -998,7 +1001,7 @@ a.site-page-arrow:hover {
     appearance: none;
     min-height: 44px;
     padding: 0.55rem 1rem;
-    border-radius: 999px;
+    border-radius: var(--btn-rayon);
     font: inherit;
     font-size: 0.92rem;
     font-weight: 600;

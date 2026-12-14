@@ -311,6 +311,7 @@ body.page-atelier.theme-lumineux main#contenu {
     display: none;
 }
 
+/* Exception circulaire 2 — Play/Pause Media Player (ne pas appliquer --btn-rayon) */
 .accueil-audio__play {
     width: 2.5rem;
     height: 2.5rem;

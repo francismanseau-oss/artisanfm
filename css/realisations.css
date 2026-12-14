@@ -501,7 +501,7 @@ body.is-lightbox {
     font-family: var(--display);
     font-size: 0.92rem;
     font-weight: 600;
-    border-radius: 999px;
+    border-radius: var(--btn-rayon, var(--rayon, 1.25rem));
     padding: 0.45rem 0.95rem;
     cursor: pointer;
 }

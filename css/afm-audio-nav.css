@@ -1,5 +1,6 @@
 /* Mini bouton musique — un seul exemplaire ; emplacement selon largeur */
 
+/* Exception circulaire 3 — Play/Pause en-tête (ne pas appliquer --btn-rayon) */
 .afm-nav-audio {
     display: inline-flex;
     align-items: center;
