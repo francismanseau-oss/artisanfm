@@ -34,8 +34,8 @@
     --font: "Source Sans 3", "Segoe UI", sans-serif;
     --display: "Outfit", "Segoe UI", sans-serif;
     --rayon: 1.25rem;
-    /* Boutons rectangulaires = même arrondi que les boîtes de contenu */
-    --btn-rayon: var(--rayon);
+    /* Boutons rectangulaires — validé visuellement (réf. Suivant Évaluation) */
+    --btn-rayon: 8px;
     --header-h: 5.5rem;
 }
 
