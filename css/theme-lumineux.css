@@ -53,10 +53,32 @@
     );
     --btn-relief-shadow: 0 10px 24px rgba(0, 45, 88, 0.26);
     --btn-relief-shadow-hover: 0 14px 30px rgba(0, 45, 88, 0.32);
-    /* Cercles en-tête — bleu glacial (inspiré du Play Media Player) */
-    --header-circle-bg: linear-gradient(160deg, #c8ebfa 0%, #8fd0ef 48%, #6ec4ef 100%);
-    --header-circle-border: rgba(110, 184, 220, 0.38);
-    --header-circle-shadow: 0 6px 16px rgba(62, 142, 184, 0.16);
+    /* Quatre commandes circulaires (Play lecteur, Play en-tête, hamburger, remonter) —
+       un seul relief 3D partagé (réf. Play Media Player). */
+    --circle-control-bg: linear-gradient(
+        180deg,
+        #9ad8f2 0%,
+        #6ec4ef 30%,
+        #3d8eb8 60%,
+        #1e6a94 100%
+    );
+    --circle-control-bg-hover: linear-gradient(
+        180deg,
+        #aee0f5 0%,
+        #7ecced 30%,
+        #4a9bc4 60%,
+        #2878a4 100%
+    );
+    --circle-control-shadow: 0 8px 16px -2px rgba(30, 106, 148, 0.28);
+    --circle-control-shadow-hover: 0 10px 20px -2px rgba(30, 106, 148, 0.34);
+    --circle-control-icon: #ffffff;
+    /* Alias historiques / composants */
+    --circle-relief-player: var(--circle-control-bg);
+    --circle-relief-player-hover: var(--circle-control-bg-hover);
+    --header-circle-bg: var(--circle-control-bg);
+    --header-circle-bg-hover: var(--circle-control-bg-hover);
+    --header-circle-shadow: var(--circle-control-shadow);
+    --header-circle-shadow-hover: var(--circle-control-shadow-hover);
     --header-h: 5.5rem;
 }
 
@@ -194,24 +216,25 @@ body.theme-lumineux .nav-toggle {
     height: 2.6rem;
     margin: 0;
     padding: 0;
-    background: var(--header-circle-bg);
-    border: 1px solid var(--header-circle-border);
-    border-radius: 999px;
+    background: var(--circle-control-bg);
+    border: none;
+    border-radius: 50%;
     font: inherit;
-    color: var(--profond);
+    color: var(--circle-control-icon);
     cursor: pointer;
-    box-shadow: var(--header-circle-shadow);
+    box-shadow: var(--circle-control-shadow);
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
     flex: 0 0 auto;
     position: relative;
     z-index: 2;
-    transition: background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    transition: background 0.2s ease, box-shadow 0.2s ease, color 0.2s ease;
 }
 
 body.theme-lumineux .nav-toggle:hover {
-    border-color: rgba(110, 184, 220, 0.55);
-    box-shadow: 0 8px 18px rgba(62, 142, 184, 0.22);
+    background: var(--circle-control-bg-hover);
+    color: var(--circle-control-icon);
+    box-shadow: var(--circle-control-shadow-hover);
 }
 
 body.theme-lumineux .nav-toggle__bars {
@@ -415,14 +438,15 @@ body.theme-lumineux .btn {
 body.theme-lumineux .btn-primary {
     background: var(--btn-relief);
     color: var(--blanc);
-    border-color: transparent;
+    /* Pas de bordure transparente : l’ombre externe filtrait au bord haut (ligne sombre). */
+    border: none;
     box-shadow: var(--btn-relief-shadow);
 }
 
 body.theme-lumineux .btn-primary:hover {
     color: var(--blanc);
     background: var(--btn-relief-hover);
-    border-color: transparent;
+    border: none;
     transform: translateY(-1px);
     box-shadow: var(--btn-relief-shadow-hover);
 }
@@ -658,7 +682,7 @@ a.site-page-arrow:hover {
     outline-offset: 4px;
 }
 
-/* Exception circulaire 1 — remonter en haut (ne pas appliquer --btn-rayon) */
+/* Exception circulaire 1 — remonter en haut (même relief que Play Media Player) */
 .site-back-top {
     position: fixed;
     right: max(0.85rem, env(safe-area-inset-right, 0px));
@@ -670,20 +694,22 @@ a.site-page-arrow:hover {
     height: 2.55rem;
     margin: 0;
     padding: 0;
-    border-radius: 999px;
-    border: 1px solid var(--bord-tech);
-    background: rgba(0, 173, 239, 0.92);
-    color: #ffffff;
+    border-radius: 50%;
+    border: none;
+    background: var(--circle-control-bg);
+    color: var(--circle-control-icon);
     font-size: 1.15rem;
     font-weight: 700;
     line-height: 1;
     cursor: pointer;
-    box-shadow: 0 12px 28px rgba(36, 75, 105, 0.18);
-    transition: opacity 0.2s ease, transform 0.2s ease;
+    box-shadow: var(--circle-control-shadow);
+    transition: opacity 0.2s ease, transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
 }
 
 .site-back-top:hover {
-    background: var(--azur-vif);
+    background: var(--circle-control-bg-hover);
+    color: var(--circle-control-icon);
+    box-shadow: var(--circle-control-shadow-hover);
 }
 
 .site-back-top[hidden] {
@@ -1049,13 +1075,13 @@ a.site-page-arrow:hover {
 .afm-consent__btn--accept {
     background: var(--btn-relief);
     color: #fff;
-    border-color: transparent;
+    border: none;
     box-shadow: var(--btn-relief-shadow);
 }
 
 .afm-consent__btn--accept:hover {
     background: var(--btn-relief-hover);
-    border-color: transparent;
+    border: none;
     box-shadow: var(--btn-relief-shadow-hover);
 }
 

@@ -1,6 +1,6 @@
 /* Mini bouton musique — un seul exemplaire ; emplacement selon largeur */
 
-/* Exception circulaire 3 — Play/Pause en-tête (forme ronde ; fond glacial partagé avec hamburger) */
+/* Exception circulaire 3 — Play/Pause en-tête (même relief / icône blanche que le Play lecteur) */
 .afm-nav-audio {
     display: inline-flex;
     align-items: center;
@@ -9,23 +9,23 @@
     height: 2rem;
     margin: 0;
     padding: 0;
-    border-radius: 999px;
-    border: 1px solid var(--header-circle-border, rgba(110, 184, 220, 0.38));
-    background: var(--header-circle-bg, linear-gradient(160deg, #c8ebfa 0%, #8fd0ef 48%, #6ec4ef 100%));
-    color: var(--profond, #244b69);
+    border-radius: 50%;
+    border: none;
+    background: var(--circle-control-bg, var(--header-circle-bg));
+    color: var(--circle-control-icon, #ffffff);
     font-size: 0.78rem;
     line-height: 1;
     cursor: pointer;
-    box-shadow: var(--header-circle-shadow, 0 6px 16px rgba(62, 142, 184, 0.16));
+    box-shadow: var(--circle-control-shadow, var(--header-circle-shadow));
     flex: 0 0 auto;
-    transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+    transition: background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
     -webkit-tap-highlight-color: transparent;
 }
 
 .afm-nav-audio:hover {
-    border-color: rgba(110, 184, 220, 0.55);
-    color: #1e4460;
-    box-shadow: 0 8px 18px rgba(62, 142, 184, 0.22);
+    background: var(--circle-control-bg-hover, var(--header-circle-bg-hover));
+    color: var(--circle-control-icon, #ffffff);
+    box-shadow: var(--circle-control-shadow-hover, var(--header-circle-shadow-hover));
 }
 
 .afm-nav-audio:focus:not(:focus-visible) {
@@ -37,7 +37,7 @@
     outline-offset: 2px;
 }
 
-/* Icônes CSS (pas d'emoji) — couleur = currentColor = bleu du site */
+/* Icônes CSS (pas d'emoji) — blanc, comme le Play Media Player */
 .afm-nav-audio__icon {
     display: block;
     width: 0;

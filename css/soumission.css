@@ -1345,13 +1345,13 @@
 .page-soumission .btn-primary {
     background: var(--btn-relief);
     color: #fff;
-    border: 1px solid transparent;
+    border: none;
     box-shadow: var(--btn-relief-shadow);
 }
 
 .page-soumission .btn-primary:hover {
     background: var(--btn-relief-hover);
-    border-color: transparent;
+    border: none;
     box-shadow: var(--btn-relief-shadow-hover);
 }
 
@@ -1732,13 +1732,13 @@ html:has(body.page-soumission) {
 body.page-soumission.theme-lumineux .btn-primary {
     background: var(--btn-relief);
     color: #fff;
-    border: 1px solid transparent;
+    border: none;
     box-shadow: var(--btn-relief-shadow);
 }
 
 body.page-soumission.theme-lumineux .btn-primary:hover {
     background: var(--btn-relief-hover);
-    border-color: transparent;
+    border: none;
     color: #fff;
     box-shadow: var(--btn-relief-shadow-hover);
 }
