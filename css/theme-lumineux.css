@@ -821,10 +821,21 @@ a.site-page-arrow:hover {
     }
 
     .site-page-dock {
+        /* Pleine largeur écran — cyan haut/bas sur toute la bande */
+        left: 0;
+        right: 0;
+        width: 100%;
+        max-width: 100%;
+        transform: none;
         border-radius: 0;
-        /* Cyan ×2 haut/bas — symétrie, pas de bords latéraux */
         border-top: 2px solid var(--cyan);
         border-bottom: 2px solid var(--cyan);
+        border-left: 0;
+        border-right: 0;
+        /* Espacement actuel (0.2rem) + 5 mm vers le centre */
+        padding-left: calc(0.2rem + 5mm);
+        padding-right: calc(0.2rem + 5mm);
+        padding-bottom: env(safe-area-inset-bottom, 0px);
     }
 
     .site-page-dock .site-page-arrow__svg path {
