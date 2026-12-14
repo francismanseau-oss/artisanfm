@@ -126,7 +126,7 @@ body.page-atelier.theme-lumineux main#contenu {
     height: 0;
     margin: clamp(1.35rem, 2.8vw, 1.85rem) 0;
     border: 0;
-    border-top: 1px solid var(--cyan);
+    /* Ligne cyan centrale retirée — l’espacement vertical est conservé via margin */
 }
 
 .hero-assemble__titre {
