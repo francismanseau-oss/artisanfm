@@ -158,6 +158,11 @@ body.page-prototype-atelier .atelier-aside-block {
     box-sizing: border-box;
 }
 
+/* Même respiration intérieure que .atelier-aside-block (évite volume collé au bord) */
+body.page-prototype-atelier .accueil-audio {
+    padding: 0.85rem 0.95rem 0.95rem;
+}
+
 /* ——— Blocs textuels colonne droite (stores sur mobile uniquement) ——— */
 
 .atelier-aside-block {
@@ -284,6 +289,11 @@ body.page-prototype-atelier .accueil-audio__vol {
         --afm-audio-inset-x: 0.6rem; /* 0.4 + 0.2 */
         padding-left: 0.4rem;
         gap: 0.45rem 0.55rem;
+    }
+
+    /* Volume en pleine largeur : un peu plus d’air sous la piste */
+    body.page-prototype-atelier .accueil-audio {
+        padding-bottom: 1.15rem;
     }
 }
 
@@ -420,7 +430,8 @@ body.page-prototype-atelier .accueil-audio__vol {
     }
 
     body.page-prototype-atelier.theme-lumineux main#contenu {
-        padding: 0 max(0.85rem, calc((100% - var(--page)) / 2)) 1.25rem;
+        /* Même écart qu’entre deux boîtes (.atelier-proto gap: 1rem) */
+        padding: 1rem max(0.85rem, calc((100% - var(--page)) / 2)) 1.25rem;
         overflow-x: hidden;
     }
 
