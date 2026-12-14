@@ -748,7 +748,9 @@ a.site-page-arrow:hover {
     }
 
     body.theme-lumineux .site-page-dock .site-page-arrow.is-disabled {
-        color: #8295a8;
+        visibility: hidden;
+        pointer-events: none;
+        color: transparent;
     }
 
     body.theme-lumineux .site-page-dock a.site-page-arrow:hover,
@@ -819,6 +821,12 @@ a.site-page-arrow:hover {
 
     .site-page-dock .site-page-arrow__svg path {
         stroke-width: 2.75;
+    }
+
+    /* Flèches désactivées : masquées, emplacement conservé */
+    body.theme-lumineux .site-page-dock .site-page-arrow.is-disabled {
+        visibility: hidden;
+        pointer-events: none;
     }
 }
 
