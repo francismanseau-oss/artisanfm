@@ -36,6 +36,27 @@
     --rayon: 1.25rem;
     /* Boutons rectangulaires — validé visuellement (réf. Suivant Évaluation) */
     --btn-rayon: 8px;
+    /* Relief 3D des boutons d’action bleus (dégradé vertical validé) */
+    --btn-relief: linear-gradient(
+        180deg,
+        #66b9e3 0%,
+        #3294cc 30%,
+        #11659e 60%,
+        #002d58 100%
+    );
+    --btn-relief-hover: linear-gradient(
+        180deg,
+        #78c3e9 0%,
+        #3ea0d4 30%,
+        #1874ad 60%,
+        #003a6e 100%
+    );
+    --btn-relief-shadow: 0 10px 24px rgba(0, 45, 88, 0.26);
+    --btn-relief-shadow-hover: 0 14px 30px rgba(0, 45, 88, 0.32);
+    /* Cercles en-tête — bleu glacial (inspiré du Play Media Player) */
+    --header-circle-bg: linear-gradient(160deg, #c8ebfa 0%, #8fd0ef 48%, #6ec4ef 100%);
+    --header-circle-border: rgba(110, 184, 220, 0.38);
+    --header-circle-shadow: 0 6px 16px rgba(62, 142, 184, 0.16);
     --header-h: 5.5rem;
 }
 
@@ -173,17 +194,24 @@ body.theme-lumineux .nav-toggle {
     height: 2.6rem;
     margin: 0;
     padding: 0;
-    background: var(--verre);
-    border: 1px solid var(--verre-bord);
+    background: var(--header-circle-bg);
+    border: 1px solid var(--header-circle-border);
     border-radius: 999px;
     font: inherit;
     color: var(--profond);
     cursor: pointer;
-    -webkit-backdrop-filter: blur(8px);
-    backdrop-filter: blur(8px);
+    box-shadow: var(--header-circle-shadow);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
     flex: 0 0 auto;
     position: relative;
     z-index: 2;
+    transition: background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+body.theme-lumineux .nav-toggle:hover {
+    border-color: rgba(110, 184, 220, 0.55);
+    box-shadow: 0 8px 18px rgba(62, 142, 184, 0.22);
 }
 
 body.theme-lumineux .nav-toggle__bars {
@@ -385,15 +413,24 @@ body.theme-lumineux .btn {
 }
 
 body.theme-lumineux .btn-primary {
-    background: linear-gradient(135deg, #3dc4f0 0%, #008fc4 100%);
+    background: var(--btn-relief);
     color: var(--blanc);
-    box-shadow: 0 10px 28px rgba(62, 142, 184, 0.28);
+    border-color: transparent;
+    box-shadow: var(--btn-relief-shadow);
 }
 
 body.theme-lumineux .btn-primary:hover {
     color: var(--blanc);
+    background: var(--btn-relief-hover);
+    border-color: transparent;
     transform: translateY(-1px);
-    box-shadow: 0 14px 32px rgba(62, 142, 184, 0.36);
+    box-shadow: var(--btn-relief-shadow-hover);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body.theme-lumineux .btn-primary:hover {
+        transform: none;
+    }
 }
 
 body.theme-lumineux .btn-ghost {
@@ -1010,13 +1047,16 @@ a.site-page-arrow:hover {
 }
 
 .afm-consent__btn--accept {
-    background: var(--azur-vif);
+    background: var(--btn-relief);
     color: #fff;
-    border-color: var(--azur-vif);
+    border-color: transparent;
+    box-shadow: var(--btn-relief-shadow);
 }
 
 .afm-consent__btn--accept:hover {
-    background: #0099d4;
+    background: var(--btn-relief-hover);
+    border-color: transparent;
+    box-shadow: var(--btn-relief-shadow-hover);
 }
 
 .afm-consent__btn--refuse {

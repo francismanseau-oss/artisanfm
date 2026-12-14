@@ -1,6 +1,6 @@
 /* Mini bouton musique — un seul exemplaire ; emplacement selon largeur */
 
-/* Exception circulaire 3 — Play/Pause en-tête (ne pas appliquer --btn-rayon) */
+/* Exception circulaire 3 — Play/Pause en-tête (forme ronde ; fond glacial partagé avec hamburger) */
 .afm-nav-audio {
     display: inline-flex;
     align-items: center;
@@ -10,22 +10,22 @@
     margin: 0;
     padding: 0;
     border-radius: 999px;
-    border: 1px solid var(--bord-tech);
-    background: rgba(255, 255, 255, 0.92);
+    border: 1px solid var(--header-circle-border, rgba(110, 184, 220, 0.38));
+    background: var(--header-circle-bg, linear-gradient(160deg, #c8ebfa 0%, #8fd0ef 48%, #6ec4ef 100%));
     color: var(--profond, #244b69);
     font-size: 0.78rem;
     line-height: 1;
     cursor: pointer;
-    box-shadow: 0 6px 16px rgba(36, 75, 105, 0.08);
+    box-shadow: var(--header-circle-shadow, 0 6px 16px rgba(62, 142, 184, 0.16));
     flex: 0 0 auto;
-    transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
     -webkit-tap-highlight-color: transparent;
 }
 
 .afm-nav-audio:hover {
-    background: #ffffff;
-    border-color: rgba(62, 142, 184, 0.85);
+    border-color: rgba(110, 184, 220, 0.55);
     color: #1e4460;
+    box-shadow: 0 8px 18px rgba(62, 142, 184, 0.22);
 }
 
 .afm-nav-audio:focus:not(:focus-visible) {

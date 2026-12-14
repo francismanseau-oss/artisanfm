@@ -1343,16 +1343,16 @@
 }
 
 .page-soumission .btn-primary {
-    background: var(--afm-navy);
+    background: var(--btn-relief);
     color: #fff;
-    border: 2px solid var(--afm-navy);
-    box-shadow: none;
+    border: 1px solid transparent;
+    box-shadow: var(--btn-relief-shadow);
 }
 
 .page-soumission .btn-primary:hover {
-    background: #003a6e;
-    border-color: #003a6e;
-    box-shadow: 0 6px 18px rgba(0, 45, 88, 0.18);
+    background: var(--btn-relief-hover);
+    border-color: transparent;
+    box-shadow: var(--btn-relief-shadow-hover);
 }
 
 .page-soumission .btn-primary:focus-visible {
@@ -1730,17 +1730,17 @@ html:has(body.page-soumission) {
 }
 
 body.page-soumission.theme-lumineux .btn-primary {
-    background: var(--afm-navy);
+    background: var(--btn-relief);
     color: #fff;
-    border: 2px solid var(--afm-navy);
-    box-shadow: none;
+    border: 1px solid transparent;
+    box-shadow: var(--btn-relief-shadow);
 }
 
 body.page-soumission.theme-lumineux .btn-primary:hover {
-    background: #003a6e;
-    border-color: #003a6e;
+    background: var(--btn-relief-hover);
+    border-color: transparent;
     color: #fff;
-    box-shadow: 0 6px 18px rgba(0, 45, 88, 0.18);
+    box-shadow: var(--btn-relief-shadow-hover);
 }
 
 body.page-soumission.theme-lumineux .btn-primary:focus-visible {
