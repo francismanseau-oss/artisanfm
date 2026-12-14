@@ -774,6 +774,15 @@ body.page-atelier.theme-lumineux main#contenu {
         --afm-accueil-space-footer: 1.25rem; /* dernière boîte → pied */
     }
 
+    /* Après « Vos idées… » : offre en vedette, puis catalogue (tablette inchangée) */
+    #accueil-offre {
+        order: 2;
+    }
+
+    .accueil-catalogue {
+        order: 3;
+    }
+
     .hero-assemble {
         padding-bottom: 0.55rem;
     }
