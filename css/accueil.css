@@ -693,9 +693,11 @@ body.page-atelier.theme-lumineux main#contenu {
     }
 
     .hero-assemble__corps {
+        /* Espacement unique entre boîtes — pas de marges verticales cumulées */
+        --afm-accueil-stack-gap: 1.15rem;
         display: flex;
         flex-direction: column;
-        gap: 1.15rem;
+        gap: var(--afm-accueil-stack-gap);
     }
 
     .hero-assemble__colonnes {
@@ -718,6 +720,8 @@ body.page-atelier.theme-lumineux main#contenu {
 
     #accueil-offre {
         order: 3;
+        /* Annule margin-bottom: 1rem (base) qui doublait le gap vers l’illustration */
+        margin: 0;
     }
 
     .assemble-scene {
@@ -726,7 +730,7 @@ body.page-atelier.theme-lumineux main#contenu {
         top: auto;
         width: min(100%, 32rem);
         max-width: 100%;
-        margin-top: 0.1rem;
+        margin-top: 0;
         margin-inline: auto;
     }
 
@@ -931,13 +935,8 @@ body.page-atelier.theme-lumineux main#contenu {
 }
 
 #accueil-offre {
-    margin: 0 0 1rem;
-}
-
-@media (min-width: 981px) {
-    #accueil-offre {
-        margin: 0;
-    }
+    /* Espacement géré par gap flex/grid du parent — pas de marge verticale */
+    margin: 0;
 }
 
 #accueil-offre:empty {
