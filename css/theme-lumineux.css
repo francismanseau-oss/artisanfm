@@ -787,23 +787,25 @@ a.site-page-arrow:hover {
         justify-content: space-between;
         gap: 0.25rem;
         position: fixed;
-        left: 50%;
+        left: 0;
+        right: 0;
         bottom: 0;
         z-index: 60;
-        width: var(--afm-page-box-w);
-        max-width: var(--afm-page-box-w);
+        /* Pleine largeur écran — portrait et paysage (sans arrondi) */
+        width: 100%;
+        max-width: 100%;
         height: calc(var(--afm-page-dock-h) + env(safe-area-inset-bottom, 0px));
         margin: 0;
         padding: 0 0.2rem env(safe-area-inset-bottom, 0px);
         box-sizing: border-box;
         border: 0;
         border-top: 1px solid rgba(255, 255, 255, 0.14);
-        border-radius: 0 0 var(--rayon, 1.25rem) var(--rayon, 1.25rem);
+        border-radius: 0;
         background: #082441;
         box-shadow: none;
         backdrop-filter: none;
         -webkit-backdrop-filter: none;
-        transform: translateX(-50%);
+        transform: none;
     }
 
     body.theme-lumineux .site-page-dock .site-page-arrow,
@@ -867,8 +869,12 @@ a.site-page-arrow:hover {
     }
 
     .site-page-dock {
-        width: min(var(--afm-page-box-w), calc(100% - 2 * var(--page-inline)));
-        max-width: min(var(--page), var(--afm-page-box-w));
+        left: 0;
+        right: 0;
+        width: 100%;
+        max-width: 100%;
+        transform: none;
+        border-radius: 0;
     }
 }
 
