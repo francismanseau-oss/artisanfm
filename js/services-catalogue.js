@@ -1,5 +1,5 @@
 (function () {
-    var DATA_URL = "/data/services-catalogue.json?v=cat-dept10-1444";
+    var DATA_URL = "/data/services-catalogue.json?v=cat-desc-2026-12-14";
     var PAGE_SIZE_DESKTOP = 20;
     var PAGE_SIZE_MOBILE = 3;
     var PAGE_SIZE_MQ = "(max-width: 980px)";

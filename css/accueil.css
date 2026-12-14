@@ -1562,6 +1562,11 @@ body.theme-lumineux .accueil-offre .btn,
         padding-right: 0.95rem;
     }
 
+    /* « 31 mars inclusivement » reste un seul bloc ; le groupe passe à la ligne si besoin. */
+    .accueil-offre__echeance {
+        white-space: nowrap;
+    }
+
     /* Même inset horizontal que le texte mobile (0.95rem). */
     body.theme-lumineux .accueil-offre .btn,
     .accueil-offre .btn {
