@@ -82,12 +82,13 @@
     }
 
     body.theme-lumineux .afm-nav-audio--header {
-        width: 2.4rem;
-        height: 2.4rem;
-        margin: 0 0.4rem 0 0;
-        font-size: 0.9rem;
+        width: 2.35rem;
+        height: 2.35rem;
+        margin: 0;
+        font-size: 0.88rem;
         position: relative;
         z-index: 2;
+        flex: 0 0 auto;
     }
 
     /* Jamais dans le panneau déroulant */

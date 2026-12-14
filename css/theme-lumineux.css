@@ -508,6 +508,46 @@ body.theme-lumineux .btn-ghost:hover {
         align-items: center;
         padding-top: 0.45rem;
         padding-bottom: 0.45rem;
+        column-gap: 0.45rem;
+        row-gap: 0.35rem;
+    }
+
+    /* Avec Play en-tête : une seule ligne logo | Play | Menu (nav sous-jacente) */
+    body.theme-lumineux .site-header:has(.afm-nav-audio--header) {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto auto;
+        grid-template-rows: auto auto;
+        align-items: center;
+        justify-content: stretch;
+    }
+
+    body.theme-lumineux .site-header:has(.afm-nav-audio--header) .brand {
+        grid-column: 1;
+        grid-row: 1;
+        margin-right: 0;
+        min-width: 0;
+        max-width: 100%;
+        width: auto;
+    }
+
+    body.theme-lumineux .site-header:has(.afm-nav-audio--header) .afm-nav-audio--header {
+        grid-column: 2;
+        grid-row: 1;
+        justify-self: end;
+        align-self: center;
+        margin: 0;
+    }
+
+    body.theme-lumineux .site-header:has(.afm-nav-audio--header) .nav-toggle {
+        grid-column: 3;
+        grid-row: 1;
+        justify-self: end;
+        align-self: center;
+    }
+
+    body.theme-lumineux .site-header:has(.afm-nav-audio--header) .site-nav {
+        grid-column: 1 / -1;
+        grid-row: 2;
     }
 
     body.theme-lumineux .brand-logo {
@@ -516,7 +556,8 @@ body.theme-lumineux .btn-ghost:hover {
     }
 
     body.theme-lumineux .site-header:has(.afm-nav-audio--header) .brand-logo {
-        width: min(calc(6.5rem * 1024 / 341), calc(100vw - 11.5rem));
+        width: 100%;
+        max-width: min(calc(6.5rem * 1024 / 341), 100%);
     }
 
     body.theme-lumineux .site-nav {
@@ -552,19 +593,20 @@ body.theme-lumineux .btn-ghost:hover {
     }
 }
 
-/* Cellulaire : logo plus grand, signature lisible, menu sur une ligne */
+/* Cellulaire étroit : logo + pastilles stables (compense html 115 %) */
 @media (max-width: 640px) {
     body.theme-lumineux .site-header {
-        padding-left: 0.7rem;
-        padding-right: 0.65rem;
-        gap: 0.4rem 0.5rem;
+        padding-left: 0.65rem;
+        padding-right: 0.55rem;
+        column-gap: 0.35rem;
+        row-gap: 0.3rem;
     }
 
-    /* Rem / 1.15 : compense html 115 % — logo et pastilles d’en-tête stables */
     body.theme-lumineux .brand {
-        flex: 0 1 auto;
-        width: min(calc(100% - 3.2rem / 1.15), calc((6.5rem / 1.15) * 1024 / 341));
-        max-width: calc(100% - 3.2rem / 1.15);
+        flex: 1 1 auto;
+        min-width: 0;
+        width: auto;
+        max-width: calc(100% - 3.1rem);
         margin-right: auto;
     }
 
@@ -581,24 +623,26 @@ body.theme-lumineux .btn-ghost:hover {
     }
 
     body.theme-lumineux .site-header:has(.afm-nav-audio--header) .brand {
-        width: min(calc(100% - 6.85rem / 1.15), calc((6.5rem / 1.15) * 1024 / 341));
-        max-width: calc(100% - 6.85rem / 1.15);
+        max-width: 100%;
+        margin-right: 0;
     }
 
     body.theme-lumineux .site-header:has(.afm-nav-audio--header) .brand-logo {
         width: 100%;
+        max-width: min(calc((6.5rem / 1.15) * 1024 / 341), 100%);
     }
 
     body.theme-lumineux .nav-toggle {
-        width: calc(2.6rem / 1.15);
-        height: calc(2.6rem / 1.15);
-        min-width: calc(2.6rem / 1.15);
-        min-height: calc(2.6rem / 1.15);
+        width: calc(2.45rem / 1.15);
+        height: calc(2.45rem / 1.15);
+        min-width: calc(2.45rem / 1.15);
+        min-height: calc(2.45rem / 1.15);
     }
 
-    body.theme-lumineux .afm-nav-audio {
-        width: calc(2rem / 1.15);
-        height: calc(2rem / 1.15);
+    body.theme-lumineux .afm-nav-audio,
+    body.theme-lumineux .afm-nav-audio--header {
+        width: calc(2.45rem / 1.15);
+        height: calc(2.45rem / 1.15);
     }
 }
 
