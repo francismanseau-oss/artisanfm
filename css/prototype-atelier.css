@@ -302,13 +302,16 @@ body.page-prototype-atelier .accueil-audio__vol {
     body.page-prototype-atelier .accueil-audio__player {
         --afm-audio-inset-x: 0;
         grid-template-columns: auto minmax(0, 1fr);
-        gap: 12px;
+        grid-template-rows: auto auto;
+        gap: 10px 12px;
         padding-left: 0;
         padding-right: 0;
         align-items: center;
     }
 
     body.page-prototype-atelier .accueil-audio__play {
+        grid-column: 1;
+        grid-row: 1;
         margin-left: 0;
         margin-right: 0;
         justify-self: start;
@@ -317,8 +320,10 @@ body.page-prototype-atelier .accueil-audio__vol {
     }
 
     body.page-prototype-atelier .accueil-audio__meta {
+        grid-column: 2;
+        grid-row: 1;
         padding-right: 0;
-        gap: 6px;
+        gap: 5px;
         align-content: center;
         min-width: 0;
     }
@@ -330,17 +335,21 @@ body.page-prototype-atelier .accueil-audio__vol {
     }
 
     body.page-prototype-atelier .accueil-audio__times {
-        margin-top: 1px;
+        margin-top: 0;
     }
 
+    /* Volume secondaire : ~33 % de la largeur du lecteur, à droite sous la durée */
     body.page-prototype-atelier .accueil-audio__volume {
         grid-column: 1 / -1;
-        width: 100%;
-        max-width: 100%;
+        grid-row: 2;
+        width: 33%;
+        max-width: 35%;
+        min-width: 5.5rem; /* poignée + libellé utilisables */
         margin: 0;
-        padding: 0 10px 0 0; /* air à droite pour la poignée */
-        justify-self: stretch;
-        gap: 6px;
+        padding: 0 4px 2px 0; /* air droite / bas pour la poignée */
+        justify-self: end;
+        align-self: start;
+        gap: 4px;
         box-sizing: border-box;
     }
 
@@ -351,6 +360,7 @@ body.page-prototype-atelier .accueil-audio__vol {
     body.page-prototype-atelier .accueil-audio__vol {
         width: 100%;
         max-width: 100%;
+        min-height: 28px; /* cible tactile confortable */
     }
 }
 
