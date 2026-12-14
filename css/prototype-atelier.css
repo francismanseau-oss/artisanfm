@@ -284,48 +284,50 @@ body.page-prototype-atelier .accueil-audio__vol {
     }
 }
 
-/* ——— Téléphone : lecteur compact, marges 12–16 px, contrôles aérés ——— */
+/* ——— Téléphone : 2 colonnes compactes (Play | Durée+Volume), hauteur minimale ——— */
 @media (max-width: 640px) {
     body.page-prototype-atelier .accueil-audio {
-        padding: 14px 14px 16px;
+        padding: 12px 12px 12px;
     }
 
     body.page-prototype-atelier .accueil-audio__intro {
-        margin: 0 0 12px;
+        margin: 0 0 8px;
         padding: 0 2px;
         white-space: nowrap;
         overflow: hidden;
         text-overflow: ellipsis;
-        line-height: 1.35;
+        line-height: 1.3;
     }
 
     body.page-prototype-atelier .accueil-audio__player {
         --afm-audio-inset-x: 0;
         grid-template-columns: auto minmax(0, 1fr);
         grid-template-rows: auto auto;
-        gap: 10px 12px;
+        column-gap: 10px;
+        row-gap: 6px;
         padding-left: 0;
         padding-right: 0;
-        align-items: center;
+        align-items: stretch;
     }
 
+    /* Play centré verticalement face à Durée + Volume */
     body.page-prototype-atelier .accueil-audio__play {
         grid-column: 1;
-        grid-row: 1;
-        margin-left: 0;
-        margin-right: 0;
+        grid-row: 1 / -1;
+        margin: 0;
         justify-self: start;
         align-self: center;
-        /* taille inchangée (2.5rem via accueil.css) — zone tactile confortable */
+        /* taille inchangée (2.5rem via accueil.css) */
     }
 
     body.page-prototype-atelier .accueil-audio__meta {
         grid-column: 2;
         grid-row: 1;
         padding-right: 0;
-        gap: 5px;
-        align-content: center;
+        gap: 2px;
+        align-content: start;
         min-width: 0;
+        width: 100%;
     }
 
     body.page-prototype-atelier .accueil-audio__seek {
@@ -336,20 +338,21 @@ body.page-prototype-atelier .accueil-audio__vol {
 
     body.page-prototype-atelier .accueil-audio__times {
         margin-top: 0;
+        line-height: 1.2;
     }
 
-    /* Volume secondaire : ~33 % de la largeur du lecteur, à droite sous la durée */
+    /* Même colonne / même largeur que la barre de durée */
     body.page-prototype-atelier .accueil-audio__volume {
-        grid-column: 1 / -1;
+        grid-column: 2;
         grid-row: 2;
-        width: 33%;
-        max-width: 35%;
-        min-width: 5.5rem; /* poignée + libellé utilisables */
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
         margin: 0;
-        padding: 0 4px 2px 0; /* air droite / bas pour la poignée */
-        justify-self: end;
+        padding: 0;
+        justify-self: stretch;
         align-self: start;
-        gap: 4px;
+        gap: 2px;
         box-sizing: border-box;
     }
 
@@ -360,7 +363,7 @@ body.page-prototype-atelier .accueil-audio__vol {
     body.page-prototype-atelier .accueil-audio__vol {
         width: 100%;
         max-width: 100%;
-        min-height: 28px; /* cible tactile confortable */
+        min-height: 1.35rem; /* poignée tactile sans gonfler la hauteur */
     }
 }
 
