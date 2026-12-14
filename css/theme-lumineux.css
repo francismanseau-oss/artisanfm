@@ -94,6 +94,16 @@ html {
        both-edges laissait un « trou » beige à gauche dans l’en-tête. */
     scrollbar-gutter: stable;
     background-color: var(--sable);
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+}
+
+/* Téléphone uniquement : texte courant +15 % (échelle rem).
+   Tablette (>640px) et ordinateur inchangés. Open Graph / meta non concernés. */
+@media (max-width: 640px) {
+    html {
+        font-size: 115%;
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -550,10 +560,11 @@ body.theme-lumineux .btn-ghost:hover {
         gap: 0.4rem 0.5rem;
     }
 
+    /* Rem / 1.15 : compense html 115 % — logo et pastilles d’en-tête stables */
     body.theme-lumineux .brand {
         flex: 0 1 auto;
-        width: min(calc(100% - 3.2rem), calc(6.5rem * 1024 / 341));
-        max-width: calc(100% - 3.2rem);
+        width: min(calc(100% - 3.2rem / 1.15), calc((6.5rem / 1.15) * 1024 / 341));
+        max-width: calc(100% - 3.2rem / 1.15);
         margin-right: auto;
     }
 
@@ -570,12 +581,24 @@ body.theme-lumineux .btn-ghost:hover {
     }
 
     body.theme-lumineux .site-header:has(.afm-nav-audio--header) .brand {
-        width: min(calc(100% - 6.85rem), calc(6.5rem * 1024 / 341));
-        max-width: calc(100% - 6.85rem);
+        width: min(calc(100% - 6.85rem / 1.15), calc((6.5rem / 1.15) * 1024 / 341));
+        max-width: calc(100% - 6.85rem / 1.15);
     }
 
     body.theme-lumineux .site-header:has(.afm-nav-audio--header) .brand-logo {
         width: 100%;
+    }
+
+    body.theme-lumineux .nav-toggle {
+        width: calc(2.6rem / 1.15);
+        height: calc(2.6rem / 1.15);
+        min-width: calc(2.6rem / 1.15);
+        min-height: calc(2.6rem / 1.15);
+    }
+
+    body.theme-lumineux .afm-nav-audio {
+        width: calc(2rem / 1.15);
+        height: calc(2rem / 1.15);
     }
 }
 
