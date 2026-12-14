@@ -693,7 +693,7 @@ body.page-atelier.theme-lumineux main#contenu {
     }
 
     .hero-assemble__corps {
-        /* Espacement unique entre boîtes — pas de marges verticales cumulées */
+        /* Espacement unique entre boîtes — référence à conserver */
         --afm-accueil-stack-gap: 1.15rem;
         display: flex;
         flex-direction: column;
@@ -720,7 +720,6 @@ body.page-atelier.theme-lumineux main#contenu {
 
     #accueil-offre {
         order: 3;
-        /* Annule margin-bottom: 1rem (base) qui doublait le gap vers l’illustration */
         margin: 0;
     }
 
@@ -758,23 +757,44 @@ body.page-atelier.theme-lumineux main#contenu {
     }
 }
 
-@media (max-width: 520px) {
-    body.page-atelier.theme-lumineux main#contenu {
-        padding-top: 0.65rem;
-        padding-bottom: 1.8rem;
+/* Mobile seul : rythme vertical titres / lignes cyan / pied — boîtes inchangées */
+@media (max-width: 720px) {
+    body.page-atelier.theme-lumineux {
+        --afm-accueil-space-sm: 0.9rem; /* sous-titre → ligne cyan */
+        --afm-accueil-space-md: 1.1rem; /* ligne cyan → 1re boîte */
+        --afm-accueil-space-footer: 1.25rem; /* dernière boîte → pied */
     }
 
-    .hero-assemble__colonnes {
-        gap: 0.95rem;
-    }
-
-    .hero-assemble__entete {
-        margin-bottom: 0.8rem;
+    .hero-assemble {
+        padding-bottom: 0.55rem;
     }
 
     .hero-assemble__engagement {
         margin-bottom: 0;
-        padding-bottom: 0.6rem;
+        padding-bottom: var(--afm-accueil-space-sm);
+    }
+
+    .hero-assemble__entete {
+        margin-bottom: var(--afm-accueil-space-md);
+    }
+
+    .hero-assemble__sep {
+        /* Un seul gap flex de chaque côté — pas de marges cumulées */
+        margin: 0;
+    }
+
+    body.page-atelier.theme-lumineux main#contenu {
+        padding-bottom: var(--afm-accueil-space-footer);
+    }
+}
+
+@media (max-width: 520px) {
+    body.page-atelier.theme-lumineux main#contenu {
+        padding-top: 0.65rem;
+    }
+
+    .hero-assemble__colonnes {
+        gap: 0.95rem;
     }
 
     .hero-assemble__p--invite {
