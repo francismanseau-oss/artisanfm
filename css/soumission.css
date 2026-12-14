@@ -225,10 +225,21 @@ body.page-soumission.theme-lumineux main#contenu.soumission,
     .page-soumission .soumission {
         padding-left: max(0.85rem, calc((100% - var(--page)) / 2));
         padding-right: max(0.85rem, calc((100% - var(--page)) / 2));
+        /* Même écart qu’entre deux boîtes (.soumission-main / aside gap) */
+        padding-bottom: 0.85rem;
     }
 
     .soumission-layout {
         grid-template-columns: minmax(0, 1fr);
+    }
+
+    /* Pas de réserve vide sous le formulaire (évite un trou avant la ligne aqua) */
+    #formError:empty {
+        min-height: 0;
+        margin: 0;
+        padding: 0;
+        border: 0;
+        line-height: 0;
     }
 }
 

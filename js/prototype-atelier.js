@@ -102,4 +102,50 @@
     }
     waitCatalogueOptions();
 
+    /* Mobile : stores présentation fermés par défaut ; ordinateur : toujours ouverts */
+    var storeMq = null;
+    try {
+        storeMq = window.matchMedia("(max-width: 980px)");
+    } catch (e) {
+        storeMq = null;
+    }
+    var stores = Array.prototype.slice.call(document.querySelectorAll("[data-atelier-store]"));
+    var storeWasMobile = storeMq ? storeMq.matches : false;
+
+    function syncAsideStores() {
+        var mobile = storeMq ? storeMq.matches : false;
+        stores.forEach(function (el) {
+            if (!mobile) {
+                el.open = true;
+                return;
+            }
+            if (!storeWasMobile && mobile) {
+                el.open = false;
+                el.removeAttribute("data-user-toggled");
+                return;
+            }
+            if (!el.hasAttribute("data-user-toggled")) {
+                el.open = false;
+            }
+        });
+        storeWasMobile = mobile;
+    }
+
+    stores.forEach(function (el) {
+        el.addEventListener("toggle", function () {
+            if (storeMq && storeMq.matches) {
+                el.setAttribute("data-user-toggled", "1");
+            }
+        });
+    });
+
+    syncAsideStores();
+    if (storeMq) {
+        if (typeof storeMq.addEventListener === "function") {
+            storeMq.addEventListener("change", syncAsideStores);
+        } else if (typeof storeMq.addListener === "function") {
+            storeMq.addListener(syncAsideStores);
+        }
+    }
+
 })();

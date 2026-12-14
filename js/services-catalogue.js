@@ -1,6 +1,8 @@
 (function () {
     var DATA_URL = "/data/services-catalogue.json?v=cat-dept10-1444";
-    var PAGE_SIZE = 20;
+    var PAGE_SIZE_DESKTOP = 20;
+    var PAGE_SIZE_MOBILE = 3;
+    var PAGE_SIZE_MQ = "(max-width: 980px)";
     var GENERIC_CONDITION =
         "Les conditions du mandat sont précisées après l’évaluation de la demande. La faisabilité, les droits d’accès et l’environnement disponible sont confirmés avant engagement.";
     var CART_KEY = "afm.catalogueCart";
@@ -8,6 +10,23 @@
     var AUTRE_KEY = "afm.demandeAutre";
     var root = document.getElementById("services-catalogue");
     if (!root) return;
+
+    function getPageSize() {
+        try {
+            if (window.matchMedia && window.matchMedia(PAGE_SIZE_MQ).matches) {
+                return PAGE_SIZE_MOBILE;
+            }
+        } catch (e) {}
+        return PAGE_SIZE_DESKTOP;
+    }
+
+    var pageSize = getPageSize();
+    var pageSizeMq = null;
+    try {
+        pageSizeMq = window.matchMedia(PAGE_SIZE_MQ);
+    } catch (e) {
+        pageSizeMq = null;
+    }
 
     var searchInput = root.querySelector("[data-catalogue-search]");
     var clearBtn = root.querySelector("[data-catalogue-clear]");
@@ -407,12 +426,15 @@
         if (open && cartCloseBtn) cartCloseBtn.focus();
     }
 
+    var restoredPage = null;
+
     function saveView() {
         try {
             sessionStorage.setItem(VIEW_KEY, JSON.stringify({
                 category: filterSelect ? filterSelect.value : "",
                 sousFamille: familySelect ? familySelect.value : "",
-                q: searchInput ? searchInput.value : ""
+                q: searchInput ? searchInput.value : "",
+                page: page
             }));
         } catch (e) {}
     }
@@ -429,7 +451,20 @@
             fillFamilies();
             if (view.sousFamille && familySelect) familySelect.value = view.sousFamille;
             if (view.q && searchInput && !searchInput.value) searchInput.value = view.q;
+            if (view.page && view.page > 1) restoredPage = view.page;
         } catch (e) {}
+    }
+
+    function onPageSizeChange() {
+        var nextSize = getPageSize();
+        if (nextSize === pageSize) return;
+        var firstIndex = (page - 1) * pageSize;
+        pageSize = nextSize;
+        page = Math.floor(firstIndex / pageSize) + 1;
+        if (filtered && filtered.length) {
+            render();
+            saveView();
+        }
     }
 
     function fillFamilies() {
@@ -541,7 +576,12 @@
         var engine = window.AFM_CATALOGUE_SEARCH;
         var matches = engine.search(data, q, { category: cat, sousFamille: family });
         filtered = matches.map(function (item) { return item.service; });
-        page = 1;
+        if (restoredPage && restoredPage > 1) {
+            page = restoredPage;
+            restoredPage = null;
+        } else {
+            page = 1;
+        }
         render();
         updateAutre(!filtered.length || !q ? !filtered.length && String(q || "").trim().length > 0 : false);
         if (backBtn) backBtn.hidden = !(cat || family || String(q || "").trim());
@@ -662,10 +702,11 @@
     }
 
     function goToPage(nextPage) {
-        var pages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+        var pages = Math.max(1, Math.ceil(filtered.length / pageSize));
         if (nextPage < 1 || nextPage > pages || nextPage === page) return;
         page = nextPage;
         render();
+        saveView();
         if (resultsEl && typeof resultsEl.scrollIntoView === "function") {
             resultsEl.scrollIntoView({ behavior: "smooth", block: "start" });
         }
@@ -673,6 +714,7 @@
 
     function render() {
         var total = filtered.length;
+        pageSize = getPageSize();
         if (countEl) {
             countEl.textContent = total === 0 ? "Aucun résultat" : total === 1 ? "1 résultat" : formatCount(total) + " résultats";
         }
@@ -685,11 +727,11 @@
             return;
         }
         if (emptyEl) emptyEl.hidden = true;
-        var pages = Math.max(1, Math.ceil(total / PAGE_SIZE));
+        var pages = Math.max(1, Math.ceil(total / pageSize));
         if (page > pages) page = pages;
         if (page < 1) page = 1;
-        var start = (page - 1) * PAGE_SIZE;
-        var end = Math.min(start + PAGE_SIZE, total);
+        var start = (page - 1) * pageSize;
+        var end = Math.min(start + pageSize, total);
         var html = "";
         for (var i = start; i < end; i++) html += cardHtml(filtered[i]);
         resultsEl.innerHTML = html;
@@ -699,6 +741,7 @@
             var viewKey = [
                 service.id,
                 page,
+                pageSize,
                 filterSelect ? filterSelect.value : "",
                 familySelect ? familySelect.value : "",
                 searchInput ? String(searchInput.value || "").trim() : ""
@@ -899,6 +942,14 @@
         syncClearButton();
         syncCartUi();
         applyFilters();
+        if (pageSizeMq) {
+            if (typeof pageSizeMq.addEventListener === "function") {
+                pageSizeMq.addEventListener("change", onPageSizeChange);
+            } else if (typeof pageSizeMq.addListener === "function") {
+                pageSizeMq.addListener(onPageSizeChange);
+            }
+        }
+        window.addEventListener("orientationchange", onPageSizeChange);
         if (searchInput && String(searchInput.value || "").trim().length >= 2) scheduleSearchTrack();
     }
 
@@ -920,6 +971,14 @@
         window.AFM_CLEANUPS.push(function () {
             document.removeEventListener("keydown", onDocKey);
             root.removeEventListener("click", onRootClick);
+            window.removeEventListener("orientationchange", onPageSizeChange);
+            if (pageSizeMq) {
+                if (typeof pageSizeMq.removeEventListener === "function") {
+                    pageSizeMq.removeEventListener("change", onPageSizeChange);
+                } else if (typeof pageSizeMq.removeListener === "function") {
+                    pageSizeMq.removeListener(onPageSizeChange);
+                }
+            }
             data = null;
             filtered = [];
             cart = [];

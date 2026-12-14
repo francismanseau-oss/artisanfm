@@ -158,7 +158,7 @@ body.page-prototype-atelier .atelier-aside-block {
     box-sizing: border-box;
 }
 
-/* ——— Blocs textuels colonne droite (toujours visibles, sans store) ——— */
+/* ——— Blocs textuels colonne droite (stores sur mobile uniquement) ——— */
 
 .atelier-aside-block {
     margin: 0;
@@ -170,6 +170,22 @@ body.page-prototype-atelier .atelier-aside-block {
     box-shadow: 0 8px 20px rgba(36, 75, 105, 0.05);
 }
 
+.atelier-aside-block__summary {
+    display: block;
+    list-style: none;
+    cursor: default;
+    margin: 0;
+    padding: 0;
+}
+
+.atelier-aside-block__summary::-webkit-details-marker {
+    display: none;
+}
+
+.atelier-aside-block__summary::marker {
+    content: "";
+}
+
 .atelier-aside-block__title {
     margin: 0 0 0.65rem;
     color: var(--marine, #002d58);
@@ -177,6 +193,10 @@ body.page-prototype-atelier .atelier-aside-block {
     font-size: clamp(1.02rem, 1.55vw, 1.18rem);
     font-weight: 700;
     line-height: 1.3;
+}
+
+.atelier-aside-block__body {
+    margin: 0;
 }
 
 body.page-prototype-atelier .atelier-aside-block .accueil-services__titre,
@@ -375,12 +395,33 @@ body.page-prototype-atelier .accueil-audio__vol {
     .atelier-proto__explore-form {
         display: none;
     }
+
+    /* Ordinateur : présentation toujours déployée (pas de store) */
+    .atelier-aside-block__summary {
+        pointer-events: none;
+        cursor: default;
+    }
+
+    .atelier-aside-block__summary::after {
+        display: none;
+    }
+
+    .atelier-aside-block__title {
+        margin-bottom: 0.65rem;
+    }
 }
 
 /* ——— Tablette / mobile : une colonne, flux naturel ——— */
 @media (max-width: 980px) {
+    html.page-prototype-atelier-scroll,
+    html.page-prototype-atelier-scroll body.page-prototype-atelier {
+        overflow-x: hidden;
+        overflow-y: auto;
+    }
+
     body.page-prototype-atelier.theme-lumineux main#contenu {
         padding: 0 max(0.85rem, calc((100% - var(--page)) / 2)) 1.25rem;
+        overflow-x: hidden;
     }
 
     body.page-prototype-atelier.theme-lumineux .site-footer {
@@ -419,9 +460,44 @@ body.page-prototype-atelier .accueil-audio__vol {
         height: auto;
     }
 
+    /* Remonte les enfants pour ordonner : catalogue → offre → musique → stores → CTA */
     .atelier-proto__pane--catalogue,
     .atelier-proto__pane--aside {
+        display: contents;
         padding: 0;
+    }
+
+    .atelier-proto__divider {
+        display: none;
+    }
+
+    .atelier-proto__explore-head {
+        order: 1;
+    }
+
+    #services-catalogue {
+        order: 2;
+    }
+
+    #accueil-offre {
+        order: 3;
+    }
+
+    body.page-prototype-atelier .accueil-audio {
+        order: 4;
+    }
+
+    body.page-prototype-atelier .accueil-services {
+        order: 5;
+    }
+
+    body.page-prototype-atelier .accueil-approche {
+        order: 6;
+    }
+
+    body.page-prototype-atelier .services-footer-cta {
+        order: 7;
+        margin-top: 0.35rem;
     }
 
     /* Un seul moteur : le formulaire Explorez pilote le catalogue */
@@ -438,5 +514,62 @@ body.page-prototype-atelier .accueil-audio__vol {
     .atelier-proto__explore-form .accueil-recherche__select,
     .atelier-proto__explore-form .accueil-recherche__submit {
         min-height: 3rem;
+    }
+
+    /* Stores présentation : titre + flèche, fermés via JS */
+    .atelier-aside-block {
+        padding: 0.7rem 0.85rem;
+    }
+
+    .atelier-aside-block__summary {
+        cursor: pointer;
+        display: flex;
+        align-items: flex-start;
+        gap: 0.75rem;
+        padding: 0.15rem 0.1rem 0.15rem 0;
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    .atelier-aside-block__summary:focus-visible {
+        outline: 3px solid var(--focus, #0b5cab);
+        outline-offset: 3px;
+        border-radius: 0.45rem;
+    }
+
+    .atelier-aside-block__title {
+        flex: 1 1 auto;
+        min-width: 0;
+        margin: 0;
+    }
+
+    .atelier-aside-block__summary::after {
+        content: "";
+        flex: 0 0 1.1rem;
+        width: 1.1rem;
+        height: 1.1rem;
+        margin-top: 0.2rem;
+        box-sizing: border-box;
+        border-right: 2.5px solid var(--marine, #002d58);
+        border-bottom: 2.5px solid var(--marine, #002d58);
+        transform: rotate(45deg) scale(0.55);
+        transform-origin: center;
+        transition: transform 0.2s ease;
+    }
+
+    .atelier-aside-block[open] > .atelier-aside-block__summary::after {
+        margin-top: 0.35rem;
+        transform: rotate(-135deg) scale(0.55);
+    }
+
+    .atelier-aside-block[open] > .atelier-aside-block__summary .atelier-aside-block__title {
+        margin-bottom: 0.65rem;
+    }
+
+    .atelier-aside-block__body {
+        padding-top: 0.15rem;
+    }
+
+    body.page-prototype-atelier .catalogue-results {
+        overflow: visible;
     }
 }
