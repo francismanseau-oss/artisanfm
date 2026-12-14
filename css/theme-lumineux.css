@@ -822,8 +822,8 @@ a.site-page-arrow:hover {
 
     .site-page-dock {
         border-radius: 0;
-        /* Même séparation cyan que .site-footer / trait d’en-tête */
-        border-top: 1px solid var(--cyan);
+        /* Cyan ×2 pour contraste sur fond marine (couleur inchangée) */
+        border-top: 2px solid var(--cyan);
     }
 
     .site-page-dock .site-page-arrow__svg path {
