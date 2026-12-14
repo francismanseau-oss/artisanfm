@@ -813,14 +813,31 @@ a.site-page-arrow:hover {
     }
 }
 
-/* Mobile uniquement : bande rectangulaire + flèches un peu plus marquées */
+/* Mobile uniquement : bande plus basse, ligne cyan type en-tête/pied, flèches renforcées */
 @media (max-width: 720px) {
+    :root {
+        /* 46px → 40px (~13 %) — rendu plus élégant */
+        --afm-page-dock-h: 40px;
+    }
+
     .site-page-dock {
         border-radius: 0;
+        /* Même séparation cyan que .site-footer / trait d’en-tête */
+        border-top: 1px solid var(--cyan);
     }
 
     .site-page-dock .site-page-arrow__svg path {
         stroke-width: 2.75;
+    }
+
+    /* Zone tactile ≥ 44px malgré la bande plus basse */
+    body.theme-lumineux .site-page-dock .site-page-arrow,
+    body.theme-lumineux .site-page-dock a.site-page-arrow {
+        width: 44px;
+        min-width: 44px;
+        height: 44px;
+        min-height: 44px;
+        flex-shrink: 0;
     }
 
     /* Flèches désactivées : masquées, emplacement conservé */
