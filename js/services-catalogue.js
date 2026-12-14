@@ -441,7 +441,9 @@
             if (category && family.category !== category) return;
             var opt = document.createElement("option");
             opt.value = family.nom;
-            opt.textContent = counts[family.nom] > 1
+            /* Suffixe département seulement si « Tous les départements » :
+               un filtre département actif rend déjà le contexte explicite. */
+            opt.textContent = (!category && counts[family.nom] > 1)
                 ? family.nom + " — " + (labels[family.category] || family.category)
                 : family.nom;
             familySelect.appendChild(opt);
