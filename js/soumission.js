@@ -23,9 +23,9 @@
     var TIMELINE_LABELS = {
         "1-2-semaines": "1 à 2 semaines",
         "2-4-semaines": "2 à 4 semaines",
-        "1-2-mois": "1 à 2 mois",
-        "2-3-mois": "2 à 3 mois",
-        "plus-3-mois": "Plus de 3 mois",
+        "3-6-semaines": "3 à 6 semaines",
+        "6-semaines-1-an": "6 semaines à 1 an",
+        "1-an-plus": "1 an ou plus",
         "aucune-echeance": "Aucune échéance précise"
     };
 
@@ -107,7 +107,179 @@
         var error = field(id + "Error");
         if (el) el.setAttribute("aria-invalid", message ? "true" : "false");
         if (error) error.textContent = message || "";
+        var wrap = el && el.closest ? el.closest(".afm-select") : null;
+        if (wrap) {
+            if (message) wrap.classList.add("is-invalid");
+            else wrap.classList.remove("is-invalid");
+            var trigger = wrap.querySelector(".afm-select__trigger");
+            if (trigger) trigger.setAttribute("aria-invalid", message ? "true" : "false");
+        }
         return !message;
+    }
+
+    function focusAfmSelect(id) {
+        var el = field(id);
+        var wrap = el && el.closest ? el.closest(".afm-select") : null;
+        var trigger = wrap && wrap.querySelector(".afm-select__trigger");
+        if (trigger) {
+            trigger.focus();
+            return;
+        }
+        if (el && typeof el.focus === "function") el.focus();
+    }
+
+    function closeAfmSelects(exceptWrap) {
+        document.querySelectorAll(".afm-select").forEach(function (wrap) {
+            if (exceptWrap && wrap === exceptWrap) return;
+            var trigger = wrap.querySelector(".afm-select__trigger");
+            var list = wrap.querySelector(".afm-select__list");
+            if (trigger) trigger.setAttribute("aria-expanded", "false");
+            if (list) list.hidden = true;
+        });
+    }
+
+    function syncAfmSelect(select) {
+        if (!select) return;
+        var wrap = select.closest(".afm-select");
+        if (!wrap) return;
+        var trigger = wrap.querySelector(".afm-select__trigger");
+        var list = wrap.querySelector(".afm-select__list");
+        if (!trigger || !list) return;
+        var selected = select.options[select.selectedIndex];
+        var label = selected ? String(selected.textContent || "").trim() : "";
+        var empty = !select.value;
+        trigger.textContent = label || "— Sélectionnez une option —";
+        trigger.setAttribute("data-placeholder", empty ? "true" : "false");
+        list.innerHTML = "";
+        Array.prototype.forEach.call(select.options, function (option, index) {
+            var item = document.createElement("li");
+            item.setAttribute("role", "none");
+            var choice = document.createElement("button");
+            choice.type = "button";
+            choice.className = "afm-select__option";
+            choice.setAttribute("role", "option");
+            choice.setAttribute("aria-selected", index === select.selectedIndex ? "true" : "false");
+            choice.id = select.id + "-opt-" + index;
+            choice.textContent = option.textContent;
+            choice.addEventListener("click", function () {
+                select.selectedIndex = index;
+                select.dispatchEvent(new Event("change", { bubbles: true }));
+                closeAfmSelects();
+                trigger.focus();
+            });
+            item.appendChild(choice);
+            list.appendChild(item);
+        });
+        var selectedOpt = list.querySelector('[aria-selected="true"]');
+        if (selectedOpt) trigger.setAttribute("aria-activedescendant", selectedOpt.id);
+        else trigger.removeAttribute("aria-activedescendant");
+    }
+
+    function initAfmSelect(select) {
+        if (!select || select.dataset.afmSelectReady === "1") return;
+        var wrap = select.closest(".afm-select");
+        if (!wrap) return;
+        select.dataset.afmSelectReady = "1";
+        select.setAttribute("tabindex", "-1");
+        select.setAttribute("aria-hidden", "true");
+
+        var trigger = document.createElement("button");
+        trigger.type = "button";
+        trigger.className = "afm-select__trigger";
+        trigger.id = select.id + "-trigger";
+        trigger.setAttribute("aria-haspopup", "listbox");
+        trigger.setAttribute("aria-expanded", "false");
+
+        var list = document.createElement("ul");
+        list.className = "afm-select__list";
+        list.id = select.id + "-list";
+        list.setAttribute("role", "listbox");
+        list.hidden = true;
+
+        trigger.setAttribute("aria-controls", list.id);
+        if (select.id) {
+            var labelEl = document.querySelector('label[for="' + select.id + '"]');
+            if (labelEl) {
+                if (!labelEl.id) labelEl.id = select.id + "-label";
+                trigger.setAttribute("aria-labelledby", labelEl.id);
+            }
+        }
+
+        wrap.appendChild(trigger);
+        wrap.appendChild(list);
+
+        trigger.addEventListener("click", function () {
+            var open = trigger.getAttribute("aria-expanded") === "true";
+            closeAfmSelects();
+            if (!open) {
+                trigger.setAttribute("aria-expanded", "true");
+                list.hidden = false;
+                var selected =
+                    list.querySelector('[aria-selected="true"]') ||
+                    list.querySelector(".afm-select__option");
+                if (selected) selected.focus();
+            }
+        });
+
+        trigger.addEventListener("keydown", function (event) {
+            if (event.key === "ArrowDown" || event.key === "Enter" || event.key === " ") {
+                event.preventDefault();
+                trigger.click();
+            }
+        });
+
+        list.addEventListener("keydown", function (event) {
+            var options = Array.prototype.slice.call(
+                list.querySelectorAll(".afm-select__option")
+            );
+            var index = options.indexOf(document.activeElement);
+            if (event.key === "Escape") {
+                event.preventDefault();
+                closeAfmSelects();
+                trigger.focus();
+            } else if (event.key === "ArrowDown") {
+                event.preventDefault();
+                (options[Math.min(options.length - 1, index + 1)] || options[0]).focus();
+            } else if (event.key === "ArrowUp") {
+                event.preventDefault();
+                (options[Math.max(0, index - 1)] || options[0]).focus();
+            } else if (event.key === "Home") {
+                event.preventDefault();
+                if (options[0]) options[0].focus();
+            } else if (event.key === "End") {
+                event.preventDefault();
+                if (options.length) options[options.length - 1].focus();
+            } else if (event.key === "Enter" || event.key === " ") {
+                event.preventDefault();
+                if (
+                    document.activeElement &&
+                    document.activeElement.classList.contains("afm-select__option")
+                ) {
+                    document.activeElement.click();
+                }
+            }
+        });
+
+        select.addEventListener("change", function () {
+            syncAfmSelect(select);
+            if (select.id === "budgetType") setError("budgetType", "");
+        });
+
+        syncAfmSelect(select);
+    }
+
+    function initAllAfmSelects() {
+        document.querySelectorAll("select[data-afm-select]").forEach(initAfmSelect);
+        if (!window._afmSelectDocBound) {
+            window._afmSelectDocBound = true;
+            document.addEventListener("click", function (event) {
+                if (event.target.closest && event.target.closest(".afm-select")) return;
+                closeAfmSelects();
+            });
+            document.addEventListener("keydown", function (event) {
+                if (event.key === "Escape") closeAfmSelects();
+            });
+        }
     }
 
     function emailOk(email) {
@@ -990,11 +1162,7 @@
     clearErrorOnInput("clientPhone");
     clearErrorOnInput("clientPoste");
 
-    document.querySelectorAll('input[name="budgetType"]').forEach(function (radio) {
-        radio.addEventListener("change", function () {
-            setError("budgetType", "");
-        });
-    });
+    initAllAfmSelects();
 
     ["clientName", "clientEmail", "clientPhone", "clientPoste"].forEach(function (id) {
         on(id, "input", refreshContactStars);
@@ -1090,13 +1258,8 @@
         if (!value("budgetType")) {
             setError("budgetType", "Choisissez une fourchette de budget.");
             ok = false;
-            var budgetFirst = document.querySelector(
-                'input[name="budgetType"]'
-            );
-            if (budgetFirst && !value("featuresDescription")) {
-                /* focus déjà sur features */
-            } else if (budgetFirst) {
-                budgetFirst.focus();
+            if (value("featuresDescription")) {
+                focusAfmSelect("budgetType");
             }
         } else {
             setError("budgetType", "");

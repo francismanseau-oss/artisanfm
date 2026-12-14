@@ -22,9 +22,9 @@
     var TIMELINE_LABELS = {
         "1-2-semaines": "1 à 2 semaines",
         "2-4-semaines": "2 à 4 semaines",
-        "1-2-mois": "1 à 2 mois",
-        "2-3-mois": "2 à 3 mois",
-        "plus-3-mois": "Plus de 3 mois",
+        "3-6-semaines": "3 à 6 semaines",
+        "6-semaines-1-an": "6 semaines à 1 an",
+        "1-an-plus": "1 an ou plus",
         "aucune-echeance": "Aucune échéance précise"
     };
 

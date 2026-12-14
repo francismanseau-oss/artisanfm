@@ -26,7 +26,7 @@
     <link rel="apple-touch-icon" href="../assets/brand/apple-touch-icon.png?v=logo-hex-1">
     <link rel="stylesheet" href="../css/theme-lumineux.css?v=dock-full-1">
     <link rel="stylesheet" href="../css/afm-audio-nav.css?v=tap-1">
-    <link rel="stylesheet" href="../css/soumission.css?v=eval-titre-aside-1">
+    <link rel="stylesheet" href="../css/soumission.css?v=afm-select-1">
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -370,82 +370,37 @@
                 <div class="form-group form-group--attentes">
                     <div class="field">
                         <label for="timelineType">Délai souhaité</label>
-                        <select id="timelineType" name="timelineType">
-                            <option value="">— Sélectionnez une option —</option>
-                            <option value="1-2-semaines">1 à 2 semaines</option>
-                            <option value="2-4-semaines">2 à 4 semaines</option>
-                            <option value="1-2-mois">1 à 2 mois</option>
-                            <option value="2-3-mois">2 à 3 mois</option>
-                            <option value="plus-3-mois">Plus de 3 mois</option>
-                            <option value="aucune-echeance">Aucune échéance précise</option>
-                        </select>
+                        <div class="afm-select">
+                            <select id="timelineType" name="timelineType" class="afm-select__native" data-afm-select>
+                                <option value="">— Sélectionnez une option —</option>
+                                <option value="1-2-semaines">1 à 2 semaines</option>
+                                <option value="2-4-semaines">2 à 4 semaines</option>
+                                <option value="3-6-semaines">3 à 6 semaines</option>
+                                <option value="6-semaines-1-an">6 semaines à 1 an</option>
+                                <option value="1-an-plus">1 an ou plus</option>
+                                <option value="aucune-echeance">Aucune échéance précise</option>
+                            </select>
+                        </div>
                         <p class="field-hint">Les délais sont évalués selon la nature et la complexité du projet.</p>
                     </div>
 
                     <div class="field" id="field-budgetType">
-                        <p class="field-label" id="budgetTypeLabel">Budget envisagé <span class="required">*</span> <span class="optional">($ CA, indicatif)</span></p>
+                        <label for="budgetType" id="budgetTypeLabel">Budget envisagé <span class="required">*</span> <span class="optional">($ CA, indicatif)</span></label>
                         <p class="budget-intro">Ce montant représente votre budget approximatif, et non un prix garanti. Le coût réel dépendra du nombre d’heures nécessaires et du taux horaire applicable.</p>
-                        <div class="budget-options" role="radiogroup" aria-labelledby="budgetTypeLabel" id="budgetType">
-                            <label class="budget-option">
-                                <input type="radio" name="budgetType" value="moins-500">
-                                <span class="budget-option__body">
-                                    <span class="budget-option__amount">Moins de 500 $</span>
-                                </span>
-                            </label>
-                            <label class="budget-option">
-                                <input type="radio" name="budgetType" value="500-1499">
-                                <span class="budget-option__body">
-                                    <span class="budget-option__amount">500 $ à 1 499 $</span>
-                                </span>
-                            </label>
-                            <label class="budget-option">
-                                <input type="radio" name="budgetType" value="1500-2999">
-                                <span class="budget-option__body">
-                                    <span class="budget-option__amount">1 500 $ à 2 999 $</span>
-                                </span>
-                            </label>
-                            <label class="budget-option">
-                                <input type="radio" name="budgetType" value="3000-4999">
-                                <span class="budget-option__body">
-                                    <span class="budget-option__amount">3 000 $ à 4 999 $</span>
-                                </span>
-                            </label>
-                            <label class="budget-option">
-                                <input type="radio" name="budgetType" value="5000-9999">
-                                <span class="budget-option__body">
-                                    <span class="budget-option__amount">5 000 $ à 9 999 $</span>
-                                </span>
-                            </label>
-                            <label class="budget-option">
-                                <input type="radio" name="budgetType" value="10000-19999">
-                                <span class="budget-option__body">
-                                    <span class="budget-option__amount">10 000 $ à 19 999 $</span>
-                                </span>
-                            </label>
-                            <label class="budget-option">
-                                <input type="radio" name="budgetType" value="20000-49999">
-                                <span class="budget-option__body">
-                                    <span class="budget-option__amount">20 000 $ à 49 999 $</span>
-                                </span>
-                            </label>
-                            <label class="budget-option">
-                                <input type="radio" name="budgetType" value="50000-99999">
-                                <span class="budget-option__body">
-                                    <span class="budget-option__amount">50 000 $ à 99 999 $</span>
-                                </span>
-                            </label>
-                            <label class="budget-option">
-                                <input type="radio" name="budgetType" value="100000-plus">
-                                <span class="budget-option__body">
-                                    <span class="budget-option__amount">100 000 $ et plus</span>
-                                </span>
-                            </label>
-                            <label class="budget-option">
-                                <input type="radio" name="budgetType" value="inconnu">
-                                <span class="budget-option__body">
-                                    <span class="budget-option__amount">Je ne sais pas encore</span>
-                                </span>
-                            </label>
+                        <div class="afm-select">
+                            <select id="budgetType" name="budgetType" class="afm-select__native" data-afm-select>
+                                <option value="">— Sélectionnez une option —</option>
+                                <option value="moins-500">Moins de 500 $</option>
+                                <option value="500-1499">500 $ à 1 499 $</option>
+                                <option value="1500-2999">1 500 $ à 2 999 $</option>
+                                <option value="3000-4999">3 000 $ à 4 999 $</option>
+                                <option value="5000-9999">5 000 $ à 9 999 $</option>
+                                <option value="10000-19999">10 000 $ à 19 999 $</option>
+                                <option value="20000-49999">20 000 $ à 49 999 $</option>
+                                <option value="50000-99999">50 000 $ à 99 999 $</option>
+                                <option value="100000-plus">100 000 $ et plus</option>
+                                <option value="inconnu">Je ne sais pas encore</option>
+                            </select>
                         </div>
                         <p class="field-error" id="budgetTypeError" role="alert"></p>
                     </div>
@@ -616,10 +571,10 @@
         <p class="site-footer__links"><a href="/politique-confidentialite/?from=evaluation">Politique de confidentialité</a><a href="#afm-privacy-choices" data-afm-privacy-choices>Gérer mes choix de confidentialité</a></p>
     </footer>
     <script src="../js/soumission-config.js?v=worker-1"></script>
-    <script src="../js/soumission-mail-html.js?v=budget-tiers-1"></script>
+    <script src="../js/soumission-mail-html.js?v=afm-select-1"></script>
     <script src="../js/afm-audio.js?v=music-stats-1"></script>
     <script src="../js/nav.js?v=page-dock-2"></script>
-    <script src="../js/soumission.js?v=budget-tiers-1"></script>
+    <script src="../js/soumission.js?v=afm-select-1"></script>
     <script src="../js/privacy-reader.js?v=privacy-zoom-4"></script>
     <script src="../js/consent-analytics.js?v=analytics-local-2" defer></script>
 </body>
