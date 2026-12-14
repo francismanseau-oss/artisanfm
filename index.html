@@ -1,5 +1,5 @@
 ﻿<!DOCTYPE html>
-<html lang="fr-CA">
+<html lang="fr-CA" class="page-prototype-atelier-scroll">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -25,8 +25,10 @@
     <link rel="icon" href="assets/brand/favicon.png?v=logo-hex-1" type="image/png">
     <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png?v=logo-hex-1">
     <link rel="stylesheet" href="css/theme-lumineux.css?v=btn-relief-1">
-    <link rel="stylesheet" href="css/accueil.css?v=btn-relief-1">
+    <link rel="stylesheet" href="css/accueil.css?v=accueil-hauteur-stable-3">
     <link rel="stylesheet" href="css/afm-audio-nav.css?v=btn-relief-1">
+    <link rel="stylesheet" href="css/services.css?v=btn-rayon-8">
+    <link rel="stylesheet" href="css/prototype-atelier.css?v=sans-store-1">
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -160,7 +162,7 @@
     }
     </script>
 </head>
-<body class="page-atelier theme-lumineux">
+<body class="page-prototype-atelier page-services theme-lumineux" data-atelier-ratio="70">
     <a class="skip-link" href="#contenu">Aller au contenu</a>
     <header class="site-header">
         <a class="brand" href="/">
@@ -172,152 +174,166 @@
         <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><span class="nav-toggle__bars" aria-hidden="true"><span></span><span></span><span></span></span></button>
         <nav class="site-nav" id="site-nav" data-root="" data-active="atelier" aria-label="Navigation principale">
             <a href="/" aria-current="page">L'Atelier</a>
-            <a href="/services/">Services</a>
+            <a href="/evaluation/">Évaluation</a>
             <a href="/realisations/">Réalisations</a>
-            <a href="/soumission/">Évaluation</a>
             <a href="/a-propos/">À propos</a>
             <a href="/contact/">Contact</a>
         </nav>
     </header>
 
     <main id="contenu">
-        <section class="hero-assemble" aria-labelledby="hero-titre">
-            <header class="hero-assemble__entete">
-                <h1 id="hero-titre" class="hero-assemble__titre">L'ingéniosité au service de votre entreprise.</h1>
-                <p class="hero-assemble__engagement">Un engagement envers votre réussite.</p>
-            </header>
-
-            <div class="hero-assemble__corps">
-            <div class="hero-assemble__colonnes">
-            <div class="hero-assemble__col hero-assemble__col--gauche">
-            <div class="assemble-scene" id="assemble-scene" role="img" aria-label="Site web et logiciel sur mesure reliés au serveur par fibre optique ; application mobile et tablette communiquant sans fil.">
-                <div class="assemble-scene__glow"></div>
-                <div class="assemble-ref">
-                    <picture>
-                        <source type="image/webp" srcset="assets/accueil/reseau-reference-v3.webp?v=seo-opt-1">
-                        <img
-                            class="assemble-ref__img"
-                            src="assets/accueil/reseau-reference-v3.jpg?v=orig-1"
-                            alt="Illustration : site web et logiciel sur mesure reliés à un serveur par fibre optique, application mobile et tablette en communication sans fil."
-                            width="1024"
-                            height="682"
-                            decoding="async"
-                            fetchpriority="high">
-                    </picture>
+        <div class="atelier-proto" data-atelier-proto>
+            <div class="atelier-proto__pane atelier-proto__pane--catalogue" aria-label="Catalogue de services">
+                <div class="atelier-proto__explore-head">
+                    <h1 class="atelier-proto__explore-titre">Explorez nos services</h1>
+                    <p class="atelier-proto__explore-sous">Trouvez rapidement la solution adaptée à votre entreprise.</p>
+                    <form class="accueil-recherche__form atelier-proto__explore-form" action="/" method="get" role="search" data-atelier-explore>
+                        <div class="accueil-recherche__row accueil-recherche__row--query">
+                            <label class="accueil-recherche__sr" for="atelier-explore-q">Rechercher un service</label>
+                            <input
+                                id="atelier-explore-q"
+                                class="accueil-recherche__input"
+                                type="search"
+                                name="q"
+                                placeholder="Rechercher un service…"
+                                autocomplete="off"
+                                enterkeyhint="search"
+                                data-atelier-q>
+                            <button type="submit" class="btn btn-primary accueil-recherche__submit" aria-label="Rechercher">
+                                <svg class="accueil-recherche__loupe" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                                    <circle cx="10.5" cy="10.5" r="7"></circle>
+                                    <path d="M16.2 16.2 L21.2 21.2"></path>
+                                </svg>
+                            </button>
+                        </div>
+                        <div class="accueil-recherche__row accueil-recherche__row--filters">
+                            <label class="accueil-recherche__sr" for="atelier-explore-dept">Département</label>
+                            <select id="atelier-explore-dept" class="accueil-recherche__select" name="departement" aria-label="Département" data-atelier-dept>
+                                <option value="">Département</option>
+                            </select>
+                            <label class="accueil-recherche__sr" for="atelier-explore-famille">Sous-famille</label>
+                            <select id="atelier-explore-famille" class="accueil-recherche__select" name="sousFamille" aria-label="Sous-famille" data-atelier-famille disabled>
+                                <option value="">Sous-famille</option>
+                            </select>
+                        </div>
+                    </form>
                 </div>
 
-                <svg class="assemble-overlay" viewBox="0 0 1024 682" preserveAspectRatio="xMidYMid meet" role="presentation">
-                    <defs>
-                        <!--
-                          Chemins maîtres alignés sur reseau-reference-v3.jpg (1024×682, illustration Néo v3).
-                          Un chemin par fibre, tracé de l'appareil (gauche) vers le serveur (centre).
-                          Amont (rouge) = appareil → serveur ; aval (vert) = serveur → appareil (même tracé, sens inverse).
-                        -->
-                        <path id="fiber-site" fill="none" d="M 315 322 C 315 340, 322 352, 340 358 C 350 361, 362 361, 380 361 L 436 360" />
-                        <path id="fiber-soft" fill="none" d="M 384 504 L 440 503 L 470 502 C 495 500, 515 490, 520 470 C 522 460, 523 448, 523 435" />
-                    </defs>
+                <section class="services-catalogue" id="services-catalogue" aria-labelledby="catalogue-titre">
+                    <h2 id="catalogue-titre" class="services-catalogue__title">Catalogue de services</h2>
+                    <p class="services-catalogue__lead">Un problème à résoudre, une idée à concrétiser ou un outil à améliorer&nbsp;? Explorez nos services ou décrivez simplement ce que vous recherchez.</p>
+                    <p class="services-catalogue__lead-dept"><a href="/services/departements/">Parcourir le catalogue par département</a></p>
 
-                    <g class="fiber-pulses">
-                        <!-- Rouge : vers le serveur — 2 par fibre -->
-                        <circle class="fiber-pulse fiber-pulse--in" r="6.6" cx="0" cy="0">
-                            <animateMotion dur="3.5s" repeatCount="indefinite" calcMode="linear">
-                                <mpath href="#fiber-site" />
-                            </animateMotion>
-                        </circle>
-                        <circle class="fiber-pulse fiber-pulse--in" r="6.6" cx="0" cy="0">
-                            <animateMotion dur="3.5s" repeatCount="indefinite" calcMode="linear" begin="1.75s">
-                                <mpath href="#fiber-site" />
-                            </animateMotion>
-                        </circle>
-                        <circle class="fiber-pulse fiber-pulse--in" r="6.3" cx="0" cy="0">
-                            <animateMotion dur="3.2s" repeatCount="indefinite" calcMode="linear">
-                                <mpath href="#fiber-soft" />
-                            </animateMotion>
-                        </circle>
-                        <circle class="fiber-pulse fiber-pulse--in" r="6.3" cx="0" cy="0">
-                            <animateMotion dur="3.2s" repeatCount="indefinite" calcMode="linear" begin="1.6s">
-                                <mpath href="#fiber-soft" />
-                            </animateMotion>
-                        </circle>
-                        <!-- Vert : en aval du serveur — 2 par fibre -->
-                        <circle class="fiber-pulse fiber-pulse--out" r="6.6" cx="0" cy="0">
-                            <animateMotion dur="3.5s" repeatCount="indefinite" calcMode="linear" keyPoints="1;0" keyTimes="0;1">
-                                <mpath href="#fiber-site" />
-                            </animateMotion>
-                        </circle>
-                        <circle class="fiber-pulse fiber-pulse--out" r="6.6" cx="0" cy="0">
-                            <animateMotion dur="3.5s" repeatCount="indefinite" calcMode="linear" keyPoints="1;0" keyTimes="0;1" begin="1.75s">
-                                <mpath href="#fiber-site" />
-                            </animateMotion>
-                        </circle>
-                        <circle class="fiber-pulse fiber-pulse--out" r="6.3" cx="0" cy="0">
-                            <animateMotion dur="3.2s" repeatCount="indefinite" calcMode="linear" keyPoints="1;0" keyTimes="0;1">
-                                <mpath href="#fiber-soft" />
-                            </animateMotion>
-                        </circle>
-                        <circle class="fiber-pulse fiber-pulse--out" r="6.3" cx="0" cy="0">
-                            <animateMotion dur="3.2s" repeatCount="indefinite" calcMode="linear" keyPoints="1;0" keyTimes="0;1" begin="1.6s">
-                                <mpath href="#fiber-soft" />
-                            </animateMotion>
-                        </circle>
-                    </g>
+                    <div class="catalogue-toolbar">
+                        <div class="catalogue-controls">
+                            <div class="catalogue-search">
+                                <label class="visually-hidden" for="catalogue-search">Rechercher une intervention</label>
+                                <div class="catalogue-search__field">
+                                    <input
+                                        id="catalogue-search"
+                                        class="catalogue-search__input"
+                                        type="search"
+                                        data-catalogue-search
+                                        placeholder="Rechercher un service…"
+                                        autocomplete="off"
+                                        enterkeyhint="search">
+                                    <button
+                                        type="button"
+                                        class="catalogue-search__clear"
+                                        data-catalogue-clear
+                                        aria-label="Effacer la recherche"
+                                        hidden>
+                                        <span class="catalogue-search__clear-icon" aria-hidden="true">×</span>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="catalogue-filter-wrap">
+                                <select id="catalogue-filter" class="catalogue-filter" data-catalogue-filter aria-label="Filtrer par département">
+                                    <option value="">Tous les départements</option>
+                                </select>
+                            </div>
+                            <div class="catalogue-filter-wrap">
+                                <select id="catalogue-family" class="catalogue-filter" data-catalogue-family aria-label="Filtrer par sous-famille">
+                                    <option value="">Toutes les sous-familles</option>
+                                </select>
+                            </div>
+                        </div>
+                        <button type="button" class="catalogue-back" data-catalogue-back hidden>Retour au catalogue</button>
+                        <div class="catalogue-meta-row">
+                            <div class="catalogue-meta" aria-live="polite">
+                                <span data-catalogue-count>Chargement…</span>
+                            </div>
+                            <button
+                                type="button"
+                                class="catalogue-cart-btn"
+                                data-catalogue-cart-open
+                                aria-expanded="false"
+                                aria-controls="catalogue-cart"
+                                aria-label="Ouvrir le panier de services">
+                                <svg class="catalogue-cart-btn__icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
+                                    <path fill="currentColor" d="M7 18a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm10 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM6.2 6l.4 2h12.7l-1.2 6H8.1L6.2 6Zm-.9-2H3v2h1.6l2.7 12.1A2 2 0 0 0 9.3 20h9.2v-2H9.3l-.2-1h9.5a1 1 0 0 0 1-.8l1.5-7.5A1 1 0 0 0 20.1 6H7.4l-.3-1.4A1 1 0 0 0 6.1 4H5.3Z"/>
+                                </svg>
+                                <span class="catalogue-cart-btn__label">Panier</span>
+                                <span class="catalogue-cart-btn__count" data-catalogue-cart-count hidden>0</span>
+                            </button>
+                        </div>
 
-                    <!-- Wi-Fi : application mobile (815,140) -->
-                    <g class="wifi-boost">
-                        <path class="wifi-ring" d="M 771 140 Q 815 96, 859 140" />
-                        <path class="wifi-ring wifi-ring--b" d="M 763 140 Q 815 88, 867 140" />
-                        <path class="wifi-ring" d="M 755 140 Q 815 80, 875 140" />
-                    </g>
-                    <!-- Wi-Fi : tablette (825,383) -->
-                    <g class="wifi-boost">
-                        <path class="wifi-ring" d="M 781 383 Q 825 339, 869 383" />
-                        <path class="wifi-ring wifi-ring--b" d="M 773 383 Q 825 331, 877 383" />
-                        <path class="wifi-ring" d="M 765 383 Q 825 323, 885 383" />
-                    </g>
-                </svg>
+                        <aside
+                            class="catalogue-cart"
+                            id="catalogue-cart"
+                            data-catalogue-cart
+                            hidden
+                            aria-label="Panier de services">
+                            <div class="catalogue-cart__head">
+                                <h2 class="catalogue-cart__title">Panier de services</h2>
+                                <button type="button" class="catalogue-cart__close" data-catalogue-cart-close aria-label="Fermer le panier">Fermer</button>
+                            </div>
+                            <p class="catalogue-cart__hint">Préparez votre demande d’évaluation — aucun paiement en ligne.</p>
+                            <ul class="catalogue-cart__list" data-catalogue-cart-list></ul>
+                            <p class="catalogue-cart__empty" data-catalogue-cart-empty>Aucun service sélectionné.</p>
+                            <div class="catalogue-cart__actions">
+                                <a class="btn btn-primary catalogue-cart__submit" data-catalogue-cart-submit href="/evaluation/#soumissionForm" hidden>Demander une évaluation</a>
+                            </div>
+                        </aside>
+                    </div>
+                    <p class="catalogue-status" data-catalogue-status aria-live="polite"></p>
+
+                    <div class="catalogue-results" data-catalogue-results></div>
+                    <p class="catalogue-empty" data-catalogue-empty hidden>Aucun résultat pour cette recherche. Essayez d’autres mots ou effacez les filtres.</p>
+                    <div class="catalogue-autre" data-catalogue-autre hidden>
+                        <h2 class="catalogue-autre__title">Aucun service ne correspond&nbsp;?</h2>
+                        <p>Décrivez votre besoin. Le texte original de votre demande sera conservé.</p>
+                        <label class="visually-hidden" for="catalogue-autre-text">Votre demande</label>
+                        <textarea id="catalogue-autre-text" class="catalogue-autre__text" data-catalogue-autre-text rows="4" maxlength="5000"></textarea>
+                        <a class="btn btn-primary" data-catalogue-autre-link href="/evaluation/?from=autre&amp;categorie=autre#soumissionForm">Transmettre cette demande</a>
+                    </div>
+                    <nav class="catalogue-pager" data-catalogue-pager hidden aria-label="Pagination du catalogue">
+                        <button type="button" class="catalogue-pager__btn" data-catalogue-prev aria-label="Page précédente">←</button>
+                        <div class="catalogue-pager__info">
+                            <span data-catalogue-range></span>
+                            <span data-catalogue-page></span>
+                        </div>
+                        <button type="button" class="catalogue-pager__btn" data-catalogue-next aria-label="Page suivante">→</button>
+                    </nav>
+                </section>
+
+                <section class="services-footer-cta" aria-labelledby="services-cta-titre">
+                    <h2 id="services-cta-titre" class="services-footer-cta__title">Besoin particulier&nbsp;?</h2>
+                    <p class="services-footer-cta__text">Votre demande n’apparaît pas dans le catalogue, ou vous préférez décrire la situation librement&nbsp;? Demandez une évaluation — les tarifs horaires et les conditions y sont détaillés en toute transparence.</p>
+                    <div class="services-footer-cta__actions">
+                        <a class="btn btn-primary" href="/evaluation/">Demander une évaluation</a>
+                    </div>
+                    <p class="services-footer-cta__slogan"><strong>L’humain d’abord, la technologie ensuite.</strong></p>
+                </section>
             </div>
 
-            <section class="accueil-services" aria-labelledby="services-titre">
-                <h2 id="services-titre" class="accueil-services__titre">Vos idées, vos besoins, un seul partenaire numérique.</h2>
-                <p class="accueil-services__intro">Vous souhaitez créer, améliorer ou réparer vos outils numériques&nbsp;?</p>
-                <ul class="accueil-services__liste">
-                    <li>Création et modification de sites Web</li>
-                    <li>Développement de logiciels et d’applications</li>
-                    <li>Conception de plateformes numériques</li>
-                    <li>Interconnexion et automatisation</li>
-                    <li>Dépannage numérique</li>
-                    <li>Maintenance et mises à jour</li>
-                </ul>
-                <p class="accueil-services__promesse"><strong>Gagnez du temps, simplifiez vos opérations et concrétisez vos idées grâce à des solutions adaptées à votre entreprise.</strong></p>
-            </section>
+            <div class="atelier-proto__divider" role="presentation" aria-hidden="true"></div>
 
-            <a class="accueil-catalogue" href="/services/">
-                <span class="accueil-catalogue__icone" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-                        <rect x="3.5" y="3.5" width="7" height="7" rx="1.4"></rect>
-                        <rect x="13.5" y="3.5" width="7" height="7" rx="1.4"></rect>
-                        <rect x="3.5" y="13.5" width="7" height="7" rx="1.4"></rect>
-                        <rect x="13.5" y="13.5" width="7" height="7" rx="1.4"></rect>
-                    </svg>
-                </span>
-                <span class="accueil-catalogue__texte">
-                    <span class="accueil-catalogue__titre">Explorer le catalogue de services</span>
-                    <span class="accueil-catalogue__sous">Des solutions adaptées à vos besoins</span>
-                </span>
-                <span class="accueil-catalogue__fleche" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M5 12h14"></path>
-                        <path d="M13 6l6 6-6 6"></path>
-                    </svg>
-                </span>
-            </a>
-            </div>
-
-            <div class="hero-assemble__col hero-assemble__col--droite">
+            <aside class="atelier-proto__pane atelier-proto__pane--aside" aria-label="Présentation Artisan FM">
                 <div id="accueil-offre"></div>
 
                 <aside class="accueil-audio" aria-label="Chanson de présentation Artisan FM">
-                    <p class="accueil-audio__intro">Découvrez l’univers d’Artisan FM en musique.</p>
+                    <p class="accueil-audio__intro">Artisan FM en musique</p>
                     <div class="accueil-audio__player" data-afm-audio>
                         <audio
                             id="afm-chanson"
@@ -363,41 +379,54 @@
                         </div>
                     </div>
                 </aside>
-            </div>
-            </div>
 
-            <div class="hero-assemble__sep" role="presentation"></div>
+                <section class="atelier-aside-block accueil-services" aria-labelledby="services-titre">
+                    <h2 class="atelier-aside-block__title" id="services-titre">Vos idées, vos besoins, un seul partenaire numérique.</h2>
+                    <p class="accueil-services__intro">Vous souhaitez créer, améliorer ou réparer vos outils numériques&nbsp;?</p>
+                    <ul class="accueil-services__liste">
+                        <li>Création et modification de sites Web</li>
+                        <li>Développement de logiciels et d’applications</li>
+                        <li>Conception de plateformes numériques</li>
+                        <li>Interconnexion et automatisation</li>
+                        <li>Dépannage numérique</li>
+                        <li>Maintenance et mises à jour</li>
+                    </ul>
+                    <p class="accueil-services__promesse"><strong>Gagnez du temps, simplifiez vos opérations et concrétisez vos idées grâce à des solutions adaptées à votre entreprise.</strong></p>
+                </section>
 
-            <section class="accueil-approche" aria-labelledby="approche-titre">
-                <h2 id="approche-titre" class="accueil-approche__titre">Une approche concrète, à distance, pour le Québec.</h2>
-                <div class="accueil-approche__grille">
-                    <div class="accueil-approche__col">
-                        <p class="accueil-approche__p"><strong>Vous avez une idée à concrétiser, un problème à résoudre ou des outils numériques à améliorer&nbsp;?</strong> Vous n’avez pas besoin d’avoir toutes les réponses pour entreprendre un projet. Mon rôle est de vous accompagner dans la recherche de solutions adaptées à vos besoins.</p>
-                        <p class="accueil-approche__p">Chaque entreprise possède sa propre façon de travailler. <strong>Vos outils numériques devraient s’adapter à votre réalité, et non l’inverse.</strong> C’est pourquoi je prends le temps de comprendre votre fonctionnement avant de proposer des améliorations.</p>
-                        <p class="accueil-approche__p"><strong>Il n’est pas toujours nécessaire de repartir de zéro.</strong> Il est souvent possible d’améliorer vos outils existants, de connecter deux logiciels, d’automatiser une tâche répétitive ou de rétablir un système qui ne fonctionne plus correctement.</p>
+                <section class="atelier-aside-block accueil-approche" aria-labelledby="approche-titre">
+                    <h2 class="atelier-aside-block__title" id="approche-titre">Une approche concrète, à distance, pour le Québec.</h2>
+                    <div class="accueil-approche__grille">
+                        <div class="accueil-approche__col">
+                            <p class="accueil-approche__p"><strong>Vous avez une idée à concrétiser, un problème à résoudre ou des outils numériques à améliorer&nbsp;?</strong> Vous n’avez pas besoin d’avoir toutes les réponses pour entreprendre un projet. Mon rôle est de vous accompagner dans la recherche de solutions adaptées à vos besoins.</p>
+                            <p class="accueil-approche__p">Chaque entreprise possède sa propre façon de travailler. <strong>Vos outils numériques devraient s’adapter à votre réalité, et non l’inverse.</strong> C’est pourquoi je prends le temps de comprendre votre fonctionnement avant de proposer des améliorations.</p>
+                            <p class="accueil-approche__p"><strong>Il n’est pas toujours nécessaire de repartir de zéro.</strong> Il est souvent possible d’améliorer vos outils existants, de connecter deux logiciels, d’automatiser une tâche répétitive ou de rétablir un système qui ne fonctionne plus correctement.</p>
+                        </div>
+                        <div class="accueil-approche__col">
+                            <p class="accueil-approche__p"><strong>Je privilégie des solutions qui respectent vos priorités, vos ambitions et votre budget.</strong> Que votre projet soit modeste ou ambitieux, l’objectif demeure de vous apporter une réelle valeur ajoutée.</p>
+                            <p class="accueil-approche__p">J’accompagne les PME, les travailleurs autonomes et les professionnels partout au Québec. <strong>Vos sites Web, applications, logiciels et serveurs peuvent fonctionner ensemble, simplement et efficacement.</strong></p>
+                            <p class="accueil-approche__p">En combinant l’ingéniosité humaine et l’intelligence artificielle, j’explore de nouvelles approches pour répondre à vos besoins. <strong>Vos idées d’aujourd’hui peuvent devenir les solutions numériques de demain.</strong></p>
+                        </div>
                     </div>
-                    <div class="accueil-approche__col">
-                        <p class="accueil-approche__p"><strong>Je privilégie des solutions qui respectent vos priorités, vos ambitions et votre budget.</strong> Que votre projet soit modeste ou ambitieux, l’objectif demeure de vous apporter une réelle valeur ajoutée.</p>
-                        <p class="accueil-approche__p">J’accompagne les PME, les travailleurs autonomes et les professionnels partout au Québec. <strong>Vos sites Web, applications, logiciels et serveurs peuvent fonctionner ensemble, simplement et efficacement.</strong></p>
-                        <p class="accueil-approche__p">En combinant l’ingéniosité humaine et l’intelligence artificielle, j’explore de nouvelles approches pour répondre à vos besoins. <strong>Vos idées d’aujourd’hui peuvent devenir les solutions numériques de demain.</strong></p>
-                    </div>
-                </div>
-            </section>
-            </div>
-        </section>
+                </section>
+            </aside>
+        </div>
     </main>
+
     <footer class="site-footer">
         <p class="site-footer__copy">&copy; ArtisanFM 2026</p>
         <p class="site-footer__links"><a href="/politique-confidentialite/?from=atelier">Politique de confidentialité</a><a href="#afm-privacy-choices" data-afm-privacy-choices>Gérer mes choix de confidentialité</a></p>
     </footer>
 
     <script src="js/afm-audio.js?v=music-stats-1"></script>
-    <script src="js/nav.js?v=page-dock-2"></script>
-    <script src="js/assemble.js?v=align-blocs-2"></script>
+    <script src="js/nav.js?v=page-order-eval-1"></script>
+    <script src="js/catalogue-recherche.js?v=mobile-1" defer></script>
+    <script src="js/services-catalogue.js?v=panier-ref-1" defer></script>
     <script src="js/accueil-audio.js?v=audio-persist-3"></script>
     <script src="js/promotions-config.js?v=promo-stat-1"></script>
     <script src="js/accueil-offre-config.js?v=promo-stat-1"></script>
     <script src="js/accueil-offre.js?v=promo-stat-1"></script>
+    <script src="js/prototype-atelier.js?v=sans-store-1" defer></script>
     <script src="js/consent-analytics.js?v=analytics-local-2" defer></script>
 </body>
 </html>

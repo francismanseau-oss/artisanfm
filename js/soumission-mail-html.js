@@ -25,7 +25,8 @@
         "3-6-semaines": "3 à 6 semaines",
         "6-semaines-1-an": "6 semaines à 1 an",
         "1-an-plus": "1 an ou plus",
-        "aucune-echeance": "Aucune échéance précise"
+        "aucune-echeance": "Aucune échéance précise",
+        "delai-flexible": "Délai flexible"
     };
 
     function escapeHtml(str) {

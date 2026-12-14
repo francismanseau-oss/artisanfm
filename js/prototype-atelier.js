@@ -1,0 +1,105 @@
+/**
+ * Prototype L'Atelier — chrome local (ratios, hauteur, sync recherche mobile).
+ * N'altère pas le moteur catalogue : réutilise data-catalogue-*.
+ */
+(function () {
+    var body = document.body;
+    if (!body || !body.classList.contains("page-prototype-atelier")) return;
+
+    var root = document.documentElement;
+
+    body.setAttribute("data-atelier-ratio", "70");
+    /* Défilement unique de la fenêtre (plus de lock dual-scroll) */
+    root.classList.remove("atelier-proto-lock");
+    root.classList.add("page-prototype-atelier-scroll");
+
+    /* Mobile / tablette : formulaire « Explorez » → mêmes champs que le catalogue */
+    var exploreForm = document.querySelector("[data-atelier-explore]");
+    var catalogueRoot = document.getElementById("services-catalogue");
+    if (!exploreForm || !catalogueRoot) return;
+
+    var exploreQ = exploreForm.querySelector("[data-atelier-q]");
+    var exploreDept = exploreForm.querySelector("[data-atelier-dept]");
+    var exploreFamily = exploreForm.querySelector("[data-atelier-famille]");
+    var catSearch = catalogueRoot.querySelector("[data-catalogue-search]");
+    var catFilter = catalogueRoot.querySelector("[data-catalogue-filter]");
+    var catFamily = catalogueRoot.querySelector("[data-catalogue-family]");
+
+    function syncFamilyOptions() {
+        if (!exploreFamily || !catFamily) return;
+        var previous = exploreFamily.value;
+        exploreFamily.innerHTML = "";
+        Array.prototype.forEach.call(catFamily.options, function (opt) {
+            var clone = document.createElement("option");
+            clone.value = opt.value;
+            clone.textContent = opt.textContent;
+            exploreFamily.appendChild(clone);
+        });
+        exploreFamily.disabled = catFamily.disabled;
+        if (previous && Array.prototype.some.call(exploreFamily.options, function (o) { return o.value === previous; })) {
+            exploreFamily.value = previous;
+        } else {
+            exploreFamily.value = catFamily.value || "";
+        }
+    }
+
+    function pushToCatalogue() {
+        if (catSearch && exploreQ && catSearch.value !== exploreQ.value) {
+            catSearch.value = exploreQ.value;
+            catSearch.dispatchEvent(new Event("input", { bubbles: true }));
+        }
+        if (catFilter && exploreDept && catFilter.value !== exploreDept.value) {
+            catFilter.value = exploreDept.value;
+            catFilter.dispatchEvent(new Event("change", { bubbles: true }));
+        }
+        syncFamilyOptions();
+        if (catFamily && exploreFamily && !catFamily.disabled && catFamily.value !== exploreFamily.value) {
+            catFamily.value = exploreFamily.value;
+            catFamily.dispatchEvent(new Event("change", { bubbles: true }));
+        }
+    }
+
+    if (exploreQ) {
+        exploreQ.addEventListener("input", pushToCatalogue);
+    }
+    if (exploreDept) {
+        exploreDept.addEventListener("change", function () {
+            pushToCatalogue();
+            window.setTimeout(syncFamilyOptions, 50);
+        });
+    }
+    if (exploreFamily) {
+        exploreFamily.addEventListener("change", pushToCatalogue);
+    }
+    if (exploreForm) {
+        exploreForm.addEventListener("submit", function (event) {
+            event.preventDefault();
+            pushToCatalogue();
+            if (catSearch) catSearch.focus();
+        });
+    }
+
+    /* Remplir départements depuis le catalogue une fois chargé */
+    var tries = 0;
+    function waitCatalogueOptions() {
+        tries += 1;
+        if (catFilter && catFilter.options.length > 1) {
+            if (exploreDept) {
+                var keep = exploreDept.value;
+                exploreDept.innerHTML = "";
+                Array.prototype.forEach.call(catFilter.options, function (opt) {
+                    var clone = document.createElement("option");
+                    clone.value = opt.value;
+                    clone.textContent = opt.value ? opt.textContent : "Département";
+                    exploreDept.appendChild(clone);
+                });
+                exploreDept.value = keep || "";
+            }
+            syncFamilyOptions();
+            return;
+        }
+        if (tries < 40) window.setTimeout(waitCatalogueOptions, 150);
+    }
+    waitCatalogueOptions();
+
+})();

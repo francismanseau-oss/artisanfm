@@ -9,13 +9,12 @@ Tarif : 95 $ CA / heure (tous services)
 
 ## Pages principales
 
-- [L'Atelier (accueil)](https://artisanfm.ca/) : présentation d'Artisan FM et du noyau numérique.
-- [Services](https://artisanfm.ca/services/) : catalogue interactif des services numériques.
-- [Départements](https://artisanfm.ca/services/departements/) : catalogue public classé par département.
+- [L'Atelier](https://artisanfm.ca/) : accueil avec catalogue interactif des services numériques.
+- [Évaluation](https://artisanfm.ca/evaluation/) : tarification horaire et demande d'évaluation.
 - [Réalisations](https://artisanfm.ca/realisations/) : projets (sites, applications, logiciels).
-- [Évaluation](https://artisanfm.ca/soumission/) : tarification horaire et demande d'évaluation.
 - [À propos](https://artisanfm.ca/a-propos/) : parcours de Francis Manseau et philosophie.
 - [Contact](https://artisanfm.ca/contact/) : courriel et Signal pour échanger sur un projet.
+- [Départements](https://artisanfm.ca/services/departements/) : pages publiques du catalogue classées par département.
 
 ## Départements
 

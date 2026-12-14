@@ -1,9 +1,8 @@
 (function () {
     var PAGE_ORDER = [
-        { id: "atelier", file: "index.html", label: "L'Atelier", scripts: ["js/assemble.js?v=hero-tint-4", "js/accueil-audio.js?v=audio-persist-3", "js/promotions-config.js?v=promo-40-1", "js/accueil-offre-config.js?v=promo-vedette-1", "js/accueil-offre.js?v=promo-vedette-1"] },
-        { id: "services", file: "services/index.html", label: "Services", scripts: ["js/catalogue-recherche.js?v=mobile-1", "js/services-catalogue.js?v=catalogue-dept10-1"] },
+        { id: "atelier", file: "index.html", label: "L'Atelier", scripts: ["js/catalogue-recherche.js?v=mobile-1", "js/services-catalogue.js?v=panier-ref-1", "js/accueil-audio.js?v=audio-persist-3", "js/promotions-config.js?v=promo-40-1", "js/accueil-offre-config.js?v=promo-vedette-1", "js/accueil-offre.js?v=promo-vedette-1", "js/prototype-atelier.js?v=sans-store-1"] },
+        { id: "projet", file: "evaluation/index.html", label: "Évaluation", scripts: ["js/soumission-config.js?v=worker-1", "js/soumission-mail-html.js?v=msg-formulas-1", "js/soumission.js?v=sans-store-eval-1"] },
         { id: "realisations", file: "realisations/index.html", label: "Réalisations", scripts: ["js/realisations-data.js", "js/realisations.js?v=seo-content-1"] },
-        { id: "projet", file: "soumission/index.html", label: "Évaluation", scripts: ["js/soumission-config.js?v=worker-1", "js/soumission-mail-html.js?v=msg-formulas-1", "js/soumission.js?v=offre-prefill-2"] },
         { id: "apropos", file: "a-propos/index.html", label: "À propos", scripts: [] },
         { id: "contact", file: "contact/index.html", label: "Contact", scripts: [] }
     ];
@@ -55,7 +54,7 @@
         /* Match exact page folders only — éviter /realisations/services/ → realisations */
         var folders = [
             ["realisations", "realisations"],
-            ["services", "services"],
+            ["evaluation", "projet"],
             ["soumission", "projet"],
             ["a-propos", "apropos"],
             ["contact", "contact"]

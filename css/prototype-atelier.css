@@ -1,0 +1,442 @@
+/* Prototype L'Atelier — page isolée, n'affecte pas l'accueil ni /services/ */
+
+body.page-prototype-atelier {
+    --atelier-left: 70%;
+    --atelier-right: 30%;
+    --atelier-divider: rgba(0, 173, 239, 0.35);
+    /* Dégagement léger vers séparateur / barre — pas de marges latérales cumulées */
+    --atelier-pane-pad-y: 0.75rem;
+    --atelier-pane-pad-outer: 0.35rem;
+    --atelier-pane-pad-inner: 0.55rem;
+    --atelier-scroll-w: 7px;
+    --atelier-scroll-thumb: rgba(0, 45, 88, 0.42);
+    --atelier-scroll-thumb-hover: rgba(0, 45, 88, 0.58);
+    --atelier-scroll-track: rgba(0, 97, 148, 0.06);
+}
+
+body.page-prototype-atelier.theme-lumineux main#contenu {
+    display: block;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    gap: 0;
+    /* Aligne les bords du contenu sur logo / Contact (même inset que le header) */
+    padding: 0 max(1rem, calc((100% - var(--page)) / 2));
+    box-sizing: border-box;
+}
+
+.atelier-proto {
+    width: 100%;
+    min-width: 0;
+}
+
+.atelier-proto__pane {
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+.atelier-proto__pane--catalogue {
+    padding: var(--atelier-pane-pad-y) var(--atelier-pane-pad-inner) 1.25rem var(--atelier-pane-pad-outer);
+}
+
+.atelier-proto__pane--aside {
+    padding: var(--atelier-pane-pad-y) var(--atelier-pane-pad-outer) 1.25rem var(--atelier-pane-pad-inner);
+    display: flex;
+    flex-direction: column;
+    gap: var(--afm-accueil-stack-gap, 1rem);
+}
+
+/* Empêche le flex d’écraser les stores (overflow:hidden → min-size 0) :
+   un volet réduit à ~2px ne laisse que ses bordures aqua, fausse « ligne » résiduelle. */
+.atelier-proto__pane--aside > * {
+    flex: 0 0 auto;
+    min-height: 0;
+}
+
+.atelier-proto__pane--aside > .atelier-aside-block {
+    min-height: fit-content;
+}
+
+.atelier-proto__divider {
+    display: none;
+    width: 1px;
+    background: linear-gradient(
+        180deg,
+        transparent 0%,
+        var(--atelier-divider) 8%,
+        var(--atelier-divider) 92%,
+        transparent 100%
+    );
+}
+
+/* En-tête catalogue style « Explorez » (surtout mobile) */
+.atelier-proto__explore-head {
+    margin: 0 0 0.85rem;
+    padding: 1rem 1.05rem 0.85rem;
+    border-radius: 1.05rem;
+    border: 1px solid rgba(0, 173, 239, 0.28);
+    background:
+        linear-gradient(165deg, rgba(255, 255, 255, 0.94) 0%, rgba(232, 245, 252, 0.92) 48%, rgba(214, 236, 248, 0.88) 100%);
+    box-shadow: 0 10px 24px rgba(36, 75, 105, 0.06);
+}
+
+.atelier-proto__explore-titre {
+    margin: 0 0 0.35rem;
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: clamp(1.2rem, 2.1vw, 1.42rem);
+    line-height: 1.28;
+    color: var(--marine, #002d58);
+}
+
+.atelier-proto__explore-sous {
+    margin: 0;
+    font-family: var(--display);
+    font-weight: 500;
+    font-size: clamp(0.95rem, 1.3vw, 1.05rem);
+    line-height: 1.45;
+    color: var(--profond-soft, #4a647c);
+}
+
+body.page-prototype-atelier .services-catalogue__title,
+body.page-prototype-atelier .services-catalogue__lead,
+body.page-prototype-atelier .services-catalogue__lead-dept {
+    display: none;
+}
+
+body.page-prototype-atelier .services-catalogue {
+    margin: 0;
+    padding: 0;
+    border: none;
+    background: transparent;
+    box-shadow: none;
+    width: 100%;
+    max-width: none;
+}
+
+/* Recherche allégée : sans libellés ni note de mandat */
+body.page-prototype-atelier .catalogue-filter__label,
+body.page-prototype-atelier .catalogue-mandate-note {
+    display: none !important;
+}
+
+body.page-prototype-atelier .catalogue-toolbar {
+    gap: 0.35rem;
+    margin-bottom: 0.55rem;
+}
+
+body.page-prototype-atelier .catalogue-controls {
+    align-items: stretch;
+    margin-bottom: 0;
+}
+
+body.page-prototype-atelier .catalogue-meta-row {
+    margin-top: 0.15rem;
+}
+
+/* 24 px entre pagination et « Besoin particulier ? » */
+body.page-prototype-atelier .services-footer-cta {
+    margin-top: 24px;
+}
+
+body.page-prototype-atelier .accueil-approche__grille {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+body.page-prototype-atelier .accueil-approche__col {
+    max-width: none;
+}
+
+body.page-prototype-atelier #accueil-offre,
+body.page-prototype-atelier #accueil-offre .accueil-offre,
+body.page-prototype-atelier .accueil-audio,
+body.page-prototype-atelier .atelier-aside-block {
+    width: 100%;
+    max-width: none;
+    box-sizing: border-box;
+}
+
+/* ——— Blocs textuels colonne droite (toujours visibles, sans store) ——— */
+
+.atelier-aside-block {
+    margin: 0;
+    padding: 0.85rem 0.95rem 0.95rem;
+    border-radius: 1.05rem;
+    border: 1px solid rgba(0, 173, 239, 0.28);
+    background:
+        linear-gradient(165deg, rgba(255, 255, 255, 0.94) 0%, rgba(232, 245, 252, 0.9) 55%, rgba(214, 236, 248, 0.86) 100%);
+    box-shadow: 0 8px 20px rgba(36, 75, 105, 0.05);
+}
+
+.atelier-aside-block__title {
+    margin: 0 0 0.65rem;
+    color: var(--marine, #002d58);
+    font-family: var(--display, inherit);
+    font-size: clamp(1.02rem, 1.55vw, 1.18rem);
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+body.page-prototype-atelier .atelier-aside-block .accueil-services__titre,
+body.page-prototype-atelier .atelier-aside-block .accueil-approche__titre {
+    display: none;
+}
+
+body.page-prototype-atelier .atelier-aside-block .accueil-services__intro,
+body.page-prototype-atelier .atelier-aside-block .accueil-services__liste,
+body.page-prototype-atelier .atelier-aside-block .accueil-services__promesse,
+body.page-prototype-atelier .atelier-aside-block .accueil-approche__p {
+    margin-left: 0;
+    margin-right: 0;
+}
+
+/* Lecteur — titre court, une ligne si possible */
+body.page-prototype-atelier .accueil-audio__intro {
+    margin: 0 0 0.65rem;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-size: clamp(1rem, 1.45vw, 1.12rem);
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--marine, #002d58);
+}
+
+/* Lecteur — disposition intérieure (prototype seulement) */
+body.page-prototype-atelier .accueil-audio__player {
+    --afm-audio-inset-x: 0.55rem; /* = padding-left lecteur + marge play */
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 0.55rem 0.85rem;
+    padding-left: 0.35rem;
+    box-sizing: border-box;
+}
+
+body.page-prototype-atelier .accueil-audio__play {
+    margin-left: 0.2rem;
+    justify-self: start;
+}
+
+/* Durée : inchangée dans ce correctif */
+body.page-prototype-atelier .accueil-audio__seek {
+    width: 72%;
+    max-width: 72%;
+    justify-self: start;
+}
+
+body.page-prototype-atelier .accueil-audio__meta {
+    padding-right: 0.15rem;
+}
+
+/* Volume : −20 % vs largeur actuelle (3.6rem → 2.88rem) ;
+   marge droite = marge gauche du play + demi-poignée (évite le contact au volume max) */
+body.page-prototype-atelier .accueil-audio__volume {
+    width: 2.88rem;
+    max-width: 2.88rem;
+    margin-right: calc(var(--afm-audio-inset-x) + 0.5rem);
+    padding-right: 0;
+    justify-self: end;
+    box-sizing: border-box;
+}
+
+body.page-prototype-atelier .accueil-audio__vol {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+@media (max-width: 980px) {
+    body.page-prototype-atelier .accueil-audio__player {
+        --afm-audio-inset-x: 0.65rem; /* 0.45 + 0.2 */
+        padding-left: 0.45rem;
+        gap: 0.5rem 0.7rem;
+    }
+
+    body.page-prototype-atelier .accueil-audio__intro {
+        white-space: nowrap;
+    }
+}
+
+@media (max-width: 520px) {
+    body.page-prototype-atelier .accueil-audio__player {
+        --afm-audio-inset-x: 0.6rem; /* 0.4 + 0.2 */
+        padding-left: 0.4rem;
+        gap: 0.45rem 0.55rem;
+    }
+}
+
+/* ——— Ordinateur : une seule barre de défilement (fenêtre) ——— */
+@media (min-width: 981px) {
+    html.page-prototype-atelier-scroll,
+    html.page-prototype-atelier-scroll body.page-prototype-atelier {
+        height: auto;
+        overflow-x: hidden;
+        overflow-y: auto;
+        scrollbar-width: thin;
+        scrollbar-color: var(--atelier-scroll-thumb) var(--atelier-scroll-track);
+    }
+
+    html.page-prototype-atelier-scroll::-webkit-scrollbar {
+        width: var(--atelier-scroll-w);
+    }
+
+    html.page-prototype-atelier-scroll::-webkit-scrollbar-track {
+        background: var(--atelier-scroll-track);
+    }
+
+    html.page-prototype-atelier-scroll::-webkit-scrollbar-thumb {
+        background: var(--atelier-scroll-thumb);
+        border-radius: 999px;
+        border: 1px solid transparent;
+        background-clip: padding-box;
+    }
+
+    html.page-prototype-atelier-scroll::-webkit-scrollbar-thumb:hover {
+        background: var(--atelier-scroll-thumb-hover);
+        background-clip: padding-box;
+    }
+
+    body.page-prototype-atelier.theme-lumineux main#contenu {
+        overflow: visible;
+        padding-bottom: 0;
+    }
+
+    /* Pied commun après le contenu ; ligne aqua pleine largeur */
+    body.page-prototype-atelier.theme-lumineux .site-footer {
+        display: block;
+        position: relative;
+        width: 100%;
+        max-width: none;
+        margin: 0;
+        padding: 1.1rem max(1rem, calc((100% - var(--page)) / 2)) 1.25rem;
+        border-top: 0;
+        box-sizing: border-box;
+        background: transparent;
+        box-shadow: none;
+    }
+
+    body.page-prototype-atelier.theme-lumineux .site-footer::before {
+        content: "";
+        display: block;
+        position: absolute;
+        top: 0;
+        left: 50%;
+        width: 100vw;
+        height: 1px;
+        transform: translateX(-50%);
+        background: var(--cyan, #00adef);
+        pointer-events: none;
+    }
+
+    body.page-prototype-atelier.theme-lumineux .site-footer::after {
+        content: none;
+        display: none;
+    }
+
+    .atelier-proto {
+        display: grid;
+        grid-template-columns: minmax(0, var(--atelier-left)) minmax(0, var(--atelier-right));
+        column-gap: 1px;
+        height: auto;
+        min-height: 0;
+        align-items: stretch;
+        overflow: visible;
+    }
+
+    /* Séparateur vertical retiré (essai visuel) — l’écart 1px est conservé via column-gap */
+    .atelier-proto__divider {
+        display: none;
+    }
+
+    .atelier-proto__pane {
+        height: auto;
+        min-height: 0;
+        overflow: visible;
+    }
+
+    .atelier-proto__pane--aside {
+        gap: 1rem;
+    }
+
+    .atelier-proto__explore-head {
+        padding: 0.85rem 0.95rem;
+        margin-bottom: 0.75rem;
+    }
+
+    body.page-prototype-atelier .accueil-audio,
+    body.page-prototype-atelier #accueil-offre .accueil-offre,
+    body.page-prototype-atelier .atelier-aside-block {
+        margin: 0;
+    }
+
+    /* Desktop : recherche native du catalogue ; en-tête Explorez = titre seulement */
+    .atelier-proto__explore-form {
+        display: none;
+    }
+}
+
+/* ——— Tablette / mobile : une colonne, flux naturel ——— */
+@media (max-width: 980px) {
+    body.page-prototype-atelier.theme-lumineux main#contenu {
+        padding: 0 max(0.85rem, calc((100% - var(--page)) / 2)) 1.25rem;
+    }
+
+    body.page-prototype-atelier.theme-lumineux .site-footer {
+        display: block;
+        position: relative;
+        width: 100%;
+        max-width: none;
+        margin: 0;
+        padding-left: max(0.85rem, calc((100% - var(--page)) / 2));
+        padding-right: max(0.85rem, calc((100% - var(--page)) / 2));
+        border-top: 0;
+        box-shadow: none;
+    }
+
+    body.page-prototype-atelier.theme-lumineux .site-footer::before {
+        content: "";
+        display: block;
+        position: absolute;
+        top: 0;
+        left: 50%;
+        width: 100vw;
+        height: 1px;
+        transform: translateX(-50%);
+        background: var(--cyan, #00adef);
+        pointer-events: none;
+    }
+
+    .atelier-proto {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    .atelier-proto__pane {
+        overflow: visible;
+        height: auto;
+    }
+
+    .atelier-proto__pane--catalogue,
+    .atelier-proto__pane--aside {
+        padding: 0;
+    }
+
+    /* Un seul moteur : le formulaire Explorez pilote le catalogue */
+    body.page-prototype-atelier .catalogue-search,
+    body.page-prototype-atelier .catalogue-filter-wrap {
+        display: none;
+    }
+
+    .atelier-proto__explore-form {
+        margin-top: 0.75rem;
+    }
+
+    .atelier-proto__explore-form .accueil-recherche__input,
+    .atelier-proto__explore-form .accueil-recherche__select,
+    .atelier-proto__explore-form .accueil-recherche__submit {
+        min-height: 3rem;
+    }
+}

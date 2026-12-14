@@ -25,10 +25,15 @@
     --afm-focus: #00adef;
 }
 
+/* Même inset horizontal que L'Atelier (header / --page).
+   Sur cette page, main#contenu porte aussi la classe .soumission. */
+body.page-soumission.theme-lumineux main#contenu.soumission,
 .page-soumission .soumission {
-    width: min(72rem, 100%);
-    margin: 0 auto;
-    padding: 0.75rem var(--page-inline) 2.75rem;
+    display: block;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 0.75rem max(1rem, calc((100% - var(--page)) / 2)) 2.75rem;
     box-sizing: border-box;
 }
 
@@ -161,11 +166,13 @@
     color: var(--afm-navy);
 }
 
-/* —— Layout 2 colonnes —— */
+/* —— Layout 2 colonnes 70/30 (aligné L'Atelier) —— */
 .soumission-layout {
     display: grid;
-    gap: 1.5rem;
+    gap: 1.25rem;
     align-items: start;
+    width: 100%;
+    min-width: 0;
 }
 
 .soumission-main {
@@ -178,24 +185,50 @@
     min-width: 0;
     display: grid;
     gap: 0.85rem;
+    position: static;
+    top: auto;
+    max-height: none;
+    height: auto;
+    overflow: visible;
+    overflow-x: visible;
+    overflow-y: visible;
 }
 
-@media (min-width: 960px) {
+@media (min-width: 981px) {
     .soumission-layout {
-        grid-template-columns: minmax(0, 1fr) minmax(16.5rem, 19.5rem);
-        gap: 1.75rem 2rem;
+        grid-template-columns: minmax(0, 70%) minmax(0, 30%);
+        column-gap: 1px;
+        row-gap: 0.75rem;
+        align-items: start;
+    }
+
+    .soumission-main {
+        padding: 0 0.55rem 0 0.35rem;
+        box-sizing: border-box;
     }
 
     .soumission-aside {
-        position: static;
-        max-height: none;
-        overflow: visible;
+        position: static !important;
+        top: auto !important;
+        max-height: none !important;
+        height: auto !important;
+        overflow: visible !important;
+        overflow-x: visible !important;
+        overflow-y: visible !important;
+        padding: 0 0.35rem 0 0.55rem;
+        box-sizing: border-box;
     }
 }
 
-@media (max-width: 959px) {
-    .soumission-aside {
-        order: -1;
+@media (max-width: 980px) {
+    body.page-soumission.theme-lumineux main#contenu.soumission,
+    .page-soumission .soumission {
+        padding-left: max(0.85rem, calc((100% - var(--page)) / 2));
+        padding-right: max(0.85rem, calc((100% - var(--page)) / 2));
+    }
+
+    .soumission-layout {
+        grid-template-columns: minmax(0, 1fr);
     }
 }
 
@@ -371,70 +404,29 @@
     }
 }
 
-/* —— Conditions dépliables —— */
-.billing-disclosure {
+/* —— Conditions de facturation (toujours visibles, sans store) —— */
+.billing-card {
     margin: 0;
+    padding: 0.85rem 1rem 1rem;
     border-radius: var(--afm-radius);
     border: 1px solid var(--afm-line);
     background: var(--afm-surface);
+    max-height: none;
     overflow: visible;
 }
 
-.billing-disclosure__summary {
-    list-style: none;
-    cursor: pointer;
-    display: grid;
-    gap: 0.15rem;
-    padding: 0.85rem 1rem;
+.billing-card__title {
+    margin: 0 0 0.35rem;
     font-family: var(--display);
-}
-
-.billing-disclosure__summary::-webkit-details-marker {
-    display: none;
-}
-
-.billing-disclosure__summary::after {
-    content: "";
-    position: absolute;
-}
-
-.billing-disclosure__summary {
-    position: relative;
-    padding-right: 2.2rem;
-}
-
-.billing-disclosure__summary::before {
-    content: "";
-    position: absolute;
-    right: 1rem;
-    top: 50%;
-    width: 0.55rem;
-    height: 0.55rem;
-    border-right: 2px solid var(--afm-navy);
-    border-bottom: 2px solid var(--afm-navy);
-    transform: translateY(-65%) rotate(45deg);
-    transition: transform 0.18s ease;
-}
-
-.billing-disclosure[open] .billing-disclosure__summary::before {
-    transform: translateY(-20%) rotate(225deg);
-}
-
-.billing-disclosure__title {
     font-size: 0.95rem;
     font-weight: 700;
     color: var(--afm-navy);
 }
 
-.billing-disclosure__hint {
-    font-size: 0.8rem;
-    font-weight: 500;
-    color: var(--afm-muted);
-}
-
-.billing-disclosure__body {
-    padding: 0 1rem 1rem;
-    border-top: 1px solid var(--afm-line);
+.billing-card__body {
+    margin: 0;
+    max-height: none;
+    overflow: visible;
 }
 
 .billing-list {
@@ -470,33 +462,6 @@
     font-size: 0.9rem;
     line-height: 1.5;
     color: var(--afm-navy);
-}
-
-.billing-disclosure__summary:focus-visible {
-    outline: 3px solid var(--afm-focus);
-    outline-offset: 3px;
-}
-
-.aside-follow {
-    padding: 0.85rem 1rem;
-    border-radius: var(--afm-radius);
-    border: 1px solid var(--afm-line);
-    background: #002d58;
-}
-
-.aside-follow__title {
-    margin: 0 0 0.35rem;
-    font-family: var(--display);
-    font-size: 0.95rem;
-    font-weight: 700;
-    color: #f5f1e7;
-}
-
-.aside-follow p {
-    margin: 0;
-    font-size: 0.92rem;
-    line-height: 1.5;
-    color: #f5f1e7;
 }
 
 .billing-list strong {
@@ -1027,18 +992,33 @@
     gap: 0.65rem;
 }
 
+.category-group__title {
+    margin: 0.85rem 0 0.15rem;
+    font-family: var(--display, inherit);
+    font-size: 0.92rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    color: var(--afm-navy, #002d58);
+}
+
+.category-group__title:first-child {
+    margin-top: 0;
+}
+
 .category-block {
     display: grid;
     gap: 0.5rem;
 }
 
+/* Spécificité > `.page-soumission label { display:block }` pour garder la rangée icône|texte|check */
+.page-soumission label.choice-card,
 .choice-card {
     position: relative;
     display: flex;
-    align-items: flex-start;
+    align-items: center;
     gap: 0.7rem;
     margin: 0;
-    padding: 0.85rem 0.9rem;
+    padding: 0.62rem 2.55rem 0.62rem 0.78rem;
     border-radius: var(--afm-radius-sm);
     background: #fff;
     border: 1.5px solid rgba(0, 45, 88, 0.14);
@@ -1046,6 +1026,7 @@
     cursor: pointer;
     color: var(--afm-navy);
     font-weight: 500;
+    box-sizing: border-box;
 }
 
 .choice-card input {
@@ -1059,9 +1040,11 @@
 
 .choice-card__icon {
     display: inline-flex;
-    flex-shrink: 0;
-    width: 2.2rem;
-    height: 2.2rem;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 2rem;
     color: var(--afm-cyan);
 }
 
@@ -1072,9 +1055,10 @@
 
 .choice-card__body {
     display: grid;
-    gap: 0.15rem;
-    padding-right: 1.4rem;
+    gap: 0.12rem;
+    flex: 1 1 auto;
     min-width: 0;
+    padding-right: 0;
 }
 
 .choice-card__title {
@@ -1093,10 +1077,11 @@
 
 .choice-card__check {
     position: absolute;
-    top: 0.8rem;
-    right: 0.8rem;
+    top: 50%;
+    right: 0.75rem;
     width: 1.15rem;
     height: 1.15rem;
+    margin-top: -0.575rem;
     border-radius: 0.3rem;
     border: 1.5px solid rgba(0, 45, 88, 0.22);
     background: #fff;
@@ -1123,12 +1108,12 @@
 }
 
 .choice-card--sub {
-    padding: 0.7rem 0.8rem;
+    padding: 0.55rem 2.4rem 0.55rem 0.72rem;
 }
 
 .choice-card--sub .choice-card__title {
     font-size: 0.92rem;
-    padding-right: 1.3rem;
+    padding-right: 0;
 }
 
 .sub-options {
@@ -1260,8 +1245,52 @@
     line-height: 1.5;
 }
 
+/* Étape 1 : hauteur initiale — desktop calée sur colonnes (conditions ouvertes) */
+#needDescription {
+    min-height: 8rem;
+    resize: vertical;
+}
+
+@media (min-width: 981px) {
+    #stepNeeds #needDescription {
+        /* Hauteur initiale calée sur la colonne droite (conditions toujours visibles) ; resize conservé */
+        min-height: 18.85rem;
+        height: 18.85rem;
+    }
+}
+
 #featuresDescription {
     min-height: 7.5rem;
+}
+
+/* Étape 1 : resserrer PJ + actions (sans écraser) */
+#stepNeeds .attach-panel--inline {
+    margin: 0.85rem 0 0.45rem;
+}
+
+#stepNeeds .attach-panel__head {
+    margin-bottom: 0.2rem;
+}
+
+#stepNeeds .attach-panel__hint {
+    margin: 0 0 0.3rem;
+}
+
+#stepNeeds .attach-panel__warn {
+    margin: 0 0 0.15rem;
+}
+
+#stepNeeds .attach-panel__alt {
+    margin: 0 0 0.45rem;
+}
+
+#stepNeeds .attach-drop__hit {
+    padding: 0.65rem 0.8rem;
+}
+
+#stepNeeds .form-actions {
+    margin-top: 0.65rem;
+    padding-top: 0.55rem;
 }
 
 .page-soumission input:focus,
@@ -1529,15 +1558,11 @@
     }
 }
 
-@media (min-width: 1920px) {
-    .page-soumission .soumission {
-        width: min(76rem, 100%);
-    }
-}
+/* Largeur max = --page via inset (même règle que L'Atelier) — pas de plafond 76rem. */
 
 /* —— Avis de collecte —— */
 .afm-collect-notice {
-    margin: 0 0 1.1rem;
+    margin: 0.75rem 0 0.85rem;
     padding: 0.85rem 0.95rem;
     border-radius: var(--afm-radius-sm, 0.65rem);
     border: 1px solid rgba(0, 45, 88, 0.14);
@@ -1748,12 +1773,14 @@ body.page-soumission.theme-lumineux .btn-primary:focus-visible {
     outline-offset: 3px;
 }
 
-@media (min-width: 960px) {
+@media (min-width: 981px) {
     .soumission-aside {
-        position: static;
-        top: auto;
-        max-height: none;
-        overflow: visible;
+        position: static !important;
+        top: auto !important;
+        max-height: none !important;
+        height: auto !important;
+        overflow: visible !important;
+        overflow-y: visible !important;
     }
 
     .tarif-card {
@@ -1788,7 +1815,7 @@ body.page-soumission.theme-lumineux .btn-primary:focus-visible {
     padding: 0.15rem 0 0.35rem;
 }
 
-@media (max-width: 959px) {
+@media (max-width: 980px) {
     .soumission-tarif-inline {
         display: block;
         margin: 0.15rem 0 0.55rem;
@@ -1801,8 +1828,36 @@ body.page-soumission.theme-lumineux .btn-primary:focus-visible {
     .soumission-tarif-inline strong {
         font-weight: 700;
     }
+}
 
-    .soumission-aside {
-        order: 0;
-    }
+/* En-tête : sticky recouvrait les cartes au scroll — rester dans le flux document */
+body.page-soumission.theme-lumineux .site-header {
+    position: relative;
+    top: auto;
+    z-index: 20;
+}
+
+/* Pied de page : ligne aqua pleine largeur (comme L'Atelier) */
+body.page-soumission.theme-lumineux .site-footer {
+    position: relative;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding-left: max(1rem, calc((100% - var(--page)) / 2));
+    padding-right: max(1rem, calc((100% - var(--page)) / 2));
+    border-top: 0;
+    box-sizing: border-box;
+}
+
+body.page-soumission.theme-lumineux .site-footer::before {
+    content: "";
+    display: block;
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 100vw;
+    height: 1px;
+    transform: translateX(-50%);
+    background: var(--cyan, #00adef);
+    pointer-events: none;
 }

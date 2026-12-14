@@ -34,7 +34,7 @@
             exclusiveText: "Le rabais s’applique exclusivement aux travaux d’adaptation mobile, et non à une refonte complète du site.",
             validityText: "Offre valide jusqu’au 31 mars inclusivement.",
             /* Conservé pour les règles d’admissibilité — non affiché dans l’encadré public. */
-            retentionText: "Toute demande d’évaluation ou de soumission reçue avant la fin de cette période bénéficie du rabais sur les travaux admissibles, même si ceux-ci sont réalisés après cette date.",
+            retentionText: "Toute demande d’évaluation reçue avant la fin de cette période bénéficie du rabais sur les travaux admissibles, même si ceux-ci sont réalisés après cette date.",
             buttonLabel: "Faire évaluer mon site",
             orientation: "adaptation-mobile"
         },
@@ -61,7 +61,7 @@
             exclusiveText: "Le rabais s’applique exclusivement aux travaux d’adaptation mobile, et non à une refonte complète du site.",
             validityText: "Offre valide jusqu’au 31 mars inclusivement.",
             /* Conservé pour les règles d’admissibilité — non affiché dans l’encadré public. */
-            retentionText: "Toute demande d’évaluation ou de soumission reçue avant la fin de cette période bénéficie du rabais sur les travaux admissibles, même si ceux-ci sont réalisés après cette date.",
+            retentionText: "Toute demande d’évaluation reçue avant la fin de cette période bénéficie du rabais sur les travaux admissibles, même si ceux-ci sont réalisés après cette date.",
             buttonLabel: "Faire évaluer mon site",
             orientation: "adaptation-mobile"
         },

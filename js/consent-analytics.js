@@ -231,7 +231,7 @@
 
   function isSoumissionPath() {
     try {
-      return String(location.pathname || "").indexOf("/soumission") === 0;
+      var p = String(location.pathname || ""); return p.indexOf("/evaluation") === 0 || p.indexOf("/soumission") === 0;
     } catch (e) {
       return false;
     }
@@ -524,8 +524,8 @@
     var fromKey = "atelier";
     try {
       var path = String(location.pathname || "").toLowerCase();
-      if (path.indexOf("/soumission") === 0) fromKey = "evaluation";
-      else if (path.indexOf("/services") === 0) fromKey = "services";
+      if (path.indexOf("/evaluation") === 0 || path.indexOf("/soumission") === 0) fromKey = "evaluation";
+      else if (path.indexOf("/services") === 0) fromKey = "atelier";
       else if (path.indexOf("/realisations") === 0) fromKey = "realisations";
       else if (path.indexOf("/contact") === 0) fromKey = "contact";
       else if (path.indexOf("/a-propos") === 0) fromKey = "a-propos";

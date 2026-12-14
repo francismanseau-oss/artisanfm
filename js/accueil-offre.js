@@ -11,7 +11,7 @@
         var params = new URLSearchParams();
         params.set("from", "offre");
         if (offre.orientation) params.set("orientation", offre.orientation);
-        return "/soumission/?" + params.toString() + "#soumissionForm";
+        return "/evaluation/?" + params.toString() + "#soumissionForm";
     }
 
     function render() {

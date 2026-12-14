@@ -42,3 +42,25 @@ assets/realisations/hk-support.png
 # Local image optimization probes
 assets/_webp-probe/
 
+# Validation / prototypes / brouillons locaux (non publiés)
+_validation-locale-*/
+qa-accueil/
+prototype-atelier/
+evaluation/apercu-courriel.html
+*.bak-*
+*.bak
+index.accueil-avant-atelier.html
+services/index.avant-redirect-atelier.html
+haven.apk
+assets/accueil/_preview-*
+assets/accueil/_refine-*
+assets/accueil/_zoom-*
+assets/accueil/reseau-reference-neo1-backup.jpg
+assets/accueil/reseau-reference-v3-ui.jpg
+assets/accueil/reseau-reference-v3.prev-*
+assets/brand/*.prev.png
+css/*.bak*
+js/*.bak*
+_validate-*
+1024
+

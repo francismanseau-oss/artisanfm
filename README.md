@@ -8,8 +8,8 @@ Site statique pour [artisanfm.ca](https://artisanfm.ca/) — L'Artisan du numér
 |---|---|
 | L'Atelier | `/` |
 | Mes réalisations | `/realisations/` |
-| Mes services | `/services/` |
-| Évaluation | `/soumission/` |
+| L'Atelier (catalogue) | `/` |
+| Évaluation | `/evaluation/` |
 | Contact | `/contact/` |
 
 Hébergement : GitHub Pages (`main`, racine). SEO : `robots.txt`, `sitemap.xml`.

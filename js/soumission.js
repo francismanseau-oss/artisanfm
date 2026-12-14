@@ -26,7 +26,8 @@
         "3-6-semaines": "3 à 6 semaines",
         "6-semaines-1-an": "6 semaines à 1 an",
         "1-an-plus": "1 an ou plus",
-        "aucune-echeance": "Aucune échéance précise"
+        "aucune-echeance": "Aucune échéance précise",
+        "delai-flexible": "Délai flexible"
     };
 
     var formError = document.getElementById("formError");
@@ -746,7 +747,7 @@
             if (!maintSubs.length) {
                 setError(
                     "categories",
-                    "Pour la maintenance, cochez au moins une des deux options."
+                    "Pour Maintenance et mises à jour, cochez au moins une des deux options."
                 );
                 return false;
             }
@@ -944,6 +945,7 @@
                 id: id,
                 title: title || id,
                 codeProduit: String(item.codeProduit || ""),
+                displayRef: String(item.displayRef || item.codeProduit || ""),
                 identifiantTechnique: String(item.identifiantTechnique || id)
             });
         });
@@ -964,6 +966,7 @@
                             id: String(item.id || ""),
                             title: String(item.title || item.id || ""),
                             codeProduit: String(item.codeProduit || ""),
+                            displayRef: String(item.displayRef || item.codeProduit || ""),
                             identifiantTechnique: String(item.identifiantTechnique || item.id || "")
                         };
                     });
@@ -978,6 +981,22 @@
         });
     }
 
+    function formatCataloguePrefill(items) {
+        var lines = ["Services sélectionnés :"];
+        var seen = {};
+        (items || []).forEach(function (item) {
+            if (!item) return;
+            var key = item.id || item.title;
+            if (!key || seen[key]) return;
+            seen[key] = true;
+            var num = String(item.displayRef || item.codeProduit || item.id || "").trim();
+            var title = String(item.title || item.id || "").trim();
+            if (!num && !title) return;
+            lines.push("- Nº " + (num || "—") + " — " + title);
+        });
+        return lines.length > 1 ? lines.join("\n") : "";
+    }
+
     function readCatalogueItems() {
         var params = new URLSearchParams(window.location.search);
         var fromOffer =
@@ -986,13 +1005,6 @@
         if (fromOffer) {
             return uniqueCatalogueItems(withoutOfferPlaceholder(readCartItems()));
         }
-        var fromCatalogue =
-            params.get("from") === "catalogue" ||
-            params.has("services") ||
-            params.has("serviceNames") ||
-            params.has("service") ||
-            params.has("serviceName");
-        if (!fromCatalogue) return [];
         var items = [];
         var idsParam = params.get("services") || "";
         var namesParam = params.get("serviceNames") || "";
@@ -1002,55 +1014,35 @@
             }).filter(Boolean);
             var names = namesParam ? namesParam.split("||") : [];
             var codes = (params.get("productCodes") || "").split(",");
+            var refs = (params.get("serviceRefs") || "").split(",");
             var technical = (params.get("technicalIds") || "").split(",");
             items = ids.map(function (id, i) {
                 return {
                     id: id,
                     title: String(names[i] || "").trim() || id,
                     codeProduit: String(codes[i] || "").trim(),
+                    displayRef: String(refs[i] || codes[i] || "").trim(),
                     identifiantTechnique: String(technical[i] || id).trim()
                 };
             });
             items = withoutOfferPlaceholder(items);
         }
         if (!items.length) {
-            items = readCartItems();
+            items = withoutOfferPlaceholder(readCartItems());
         }
         if (!items.length) {
             var name = params.get("serviceName") || "";
             var id = params.get("service") || "";
             if (name || id) {
-                items = [{ id: id || "", title: name || id || "" }];
+                items = [{ id: id || "", title: name || id || "", displayRef: "", codeProduit: "" }];
             }
         }
         return uniqueCatalogueItems(items);
     }
 
     function composedNeed() {
-        if (!catalogueItems.length) return value("needDescription");
-        var lines = [];
-        lines.push(
-            catalogueItems.length === 1
-                ? "Intervention demandée via le catalogue :"
-                : "Interventions demandées via le catalogue (" + catalogueItems.length + ") :"
-        );
-        var seen = {};
-        catalogueItems.forEach(function (item) {
-            var key = item.id || item.title;
-            if (!key || seen[key]) return;
-            seen[key] = true;
-            var line = "- " + (item.title || item.id);
-            if (item.id) line += " (réf. " + item.id + ")";
-            if (item.codeProduit) line += " [code " + item.codeProduit + "]";
-            if (item.identifiantTechnique) line += " [id " + item.identifiantTechnique + "]";
-            lines.push(line);
-        });
-        var extra = value("needPrecision");
-        if (extra) {
-            lines.push("");
-            lines.push(extra);
-        }
-        return lines.join("\n");
+        /* Le champ « Votre besoin » est la source de vérité (prérempli ou saisi). */
+        return value("needDescription");
     }
 
     function catalogueCategorie() {
@@ -1090,31 +1082,13 @@
         var direct = field("needDirectField");
         var area = field("needDescription");
         var lead = document.querySelector("#stepNeeds .soumission-lead");
-        if (!catalogueItems.length) {
-            if (catalogueBox) catalogueBox.hidden = true;
-            if (direct) direct.hidden = false;
-            if (area) area.required = true;
-            if (title) title.textContent = "Parlez-moi de votre projet";
-            return;
-        }
-        if (title) {
-            title.textContent =
-                catalogueItems.length === 1
-                    ? "Vous avez sélectionné 1 intervention"
-                    : "Vous avez sélectionné " + catalogueItems.length + " interventions";
-        }
-        if (lead) {
-            lead.hidden = true;
-        }
-        if (list) {
-            list.textContent = "";
-            catalogueItems.forEach(function (item) {
-                var li = document.createElement("li");
-                li.textContent = item.title || item.id;
-                if (item.id) li.setAttribute("data-ref", item.id);
-                list.appendChild(li);
-            });
-        }
+        if (title) title.textContent = "Parlez-moi de votre projet";
+        if (lead) lead.hidden = true;
+        /* Liste séparée retirée : tout passe dans « Votre besoin ». Refs cachées pour la transmission. */
+        if (list) list.textContent = "";
+        if (catalogueBox) catalogueBox.hidden = true;
+        if (direct) direct.hidden = false;
+        if (area) area.required = true;
         if (refs) {
             refs.value = catalogueItems
                 .map(function (item) {
@@ -1123,12 +1097,10 @@
                 .filter(Boolean)
                 .join(",");
         }
-        if (catalogueBox) catalogueBox.hidden = false;
-        if (direct) direct.hidden = true;
-        if (area) {
-            area.required = false;
-            if (!(new URLSearchParams(window.location.search).has("offre") && String(area.value || "").trim())) {
-                area.value = "";
+        if (area && catalogueItems.length && !String(area.value || "").trim()) {
+            area.value = formatCataloguePrefill(catalogueItems);
+            if (typeof area.dispatchEvent === "function") {
+                area.dispatchEvent(new Event("input", { bubbles: true }));
             }
         }
     }
@@ -1141,13 +1113,19 @@
             params.get("orientation") === "adaptation-mobile";
         if (!offre && !fromOffer) return;
         var note = offre || "Je souhaite une évaluation pour l’adaptation mobile de mon site.";
-        var precision = field("needPrecision");
-        if (precision && !String(precision.value || "").trim() && catalogueItems.length) {
-            precision.value = note;
-        }
         var description = field("needDescription");
-        if (description && !catalogueItems.length && !String(description.value || "").trim()) {
-            description.value = note;
+        if (!description) return;
+        var current = String(description.value || "").trim();
+        if (!current) {
+            if (catalogueItems.length) {
+                description.value = formatCataloguePrefill(catalogueItems) + "\n\n" + note;
+            } else {
+                description.value = note;
+            }
+            description.dispatchEvent(new Event("input", { bubbles: true }));
+        } else if (current.indexOf(note) === -1 && catalogueItems.length) {
+            description.value = current + "\n\n" + note;
+            description.dispatchEvent(new Event("input", { bubbles: true }));
         }
     }
 
@@ -1208,11 +1186,6 @@
     }
 
     on("toStep2", "click", function () {
-        if (catalogueItems.length) {
-            setError("needDescription", "");
-            showStep("stepProject");
-            return;
-        }
         var text = value("needDescription");
         if (!text) {
             setError("needDescription", "Décrivez votre projet, puis continuez vers Projet.");
@@ -1796,73 +1769,6 @@
             if (dt && dt.files && dt.files.length) {
                 addAttachmentFiles(dt.files);
             }
-        });
-    })();
-
-    (function initBillingDisclosure() {
-        var details = field("conditions-facturation");
-        if (!details || details.tagName !== "DETAILS") return;
-        details.open = false;
-    })();
-
-    (function trackBillingDisclosureOpen() {
-        var details = field("conditions-facturation");
-        if (!details || details.tagName !== "DETAILS") return;
-        var summary = details.querySelector("summary");
-        var userToggle = false;
-
-        function markUserToggle() {
-            userToggle = true;
-        }
-
-        function pageUrlWithoutCatalogue() {
-            try {
-                return location.origin + location.pathname;
-            } catch (e) {
-                return "/soumission/";
-            }
-        }
-
-        function referrerWithoutCatalogue() {
-            try {
-                if (!document.referrer) return "";
-                var ref = new URL(document.referrer);
-                return ref.origin + ref.pathname;
-            } catch (e) {
-                return "";
-            }
-        }
-
-        function trackOpen() {
-            if (!statsConsentAccepted()) return;
-            if (window.__AFM_GA_DISABLED) return;
-            if (window.AFM_ANALYTICS && typeof window.AFM_ANALYTICS.localTrial === "function" && window.AFM_ANALYTICS.localTrial()) return;
-            if (typeof window.gtag !== "function") return;
-            try {
-                window.gtag("event", "conditions_facturation_ouvertes", {
-                    page_location: pageUrlWithoutCatalogue(),
-                    page_path: location.pathname,
-                    page_referrer: referrerWithoutCatalogue()
-                });
-            } catch (e) {
-                /* le formulaire reste indépendant d’Analytics */
-            }
-        }
-
-        if (summary) {
-            summary.addEventListener("click", markUserToggle);
-            summary.addEventListener("keydown", function (event) {
-                if (event.key === "Enter" || event.key === " " || event.key === "Spacebar") {
-                    markUserToggle();
-                }
-            });
-        }
-
-        details.addEventListener("toggle", function () {
-            var voluntary = userToggle;
-            userToggle = false;
-            if (!voluntary || !details.open) return;
-            trackOpen();
         });
     })();
 

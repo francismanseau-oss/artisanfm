@@ -7,6 +7,17 @@ body.page-realisations.theme-lumineux main#contenu {
     box-sizing: border-box;
 }
 
+/* PC : même largeur / marges horizontales que L'Atelier et Évaluation */
+@media (min-width: 1025px) {
+    body.page-realisations.theme-lumineux main#contenu {
+        width: 100%;
+        max-width: none;
+        margin: 0;
+        padding-left: max(1rem, calc((100% - var(--page)) / 2));
+        padding-right: max(1rem, calc((100% - var(--page)) / 2));
+    }
+}
+
 .real-intro {
     width: 100%;
     max-width: none;

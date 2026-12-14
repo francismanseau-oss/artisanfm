@@ -263,6 +263,9 @@
                     id: String(id),
                     title: String(item.title),
                     codeProduit: service ? service.codeProduit : String(item.codeProduit || ""),
+                    displayRef: service
+                        ? displayReference(service)
+                        : String(item.displayRef || item.codeProduit || ""),
                     identifiantTechnique: service ? service.identifiantTechnique : String(item.identifiantTechnique || id)
                 });
             });
@@ -296,6 +299,7 @@
             id: String(id),
             title: String(title || id),
             codeProduit: service ? service.codeProduit : "",
+            displayRef: service ? displayReference(service) : "",
             identifiantTechnique: service ? service.identifiantTechnique : String(id)
         });
         saveCart();
@@ -338,9 +342,10 @@
         params.set("services", cart.map(function (item) { return item.id; }).join(","));
         params.set("serviceNames", cart.map(function (item) { return item.title; }).join("||"));
         params.set("productCodes", cart.map(function (item) { return item.codeProduit || ""; }).join(","));
+        params.set("serviceRefs", cart.map(function (item) { return item.displayRef || item.codeProduit || ""; }).join(","));
         params.set("technicalIds", cart.map(function (item) { return item.identifiantTechnique || item.id; }).join(","));
         params.set("from", "catalogue");
-        return "/soumission/?" + params.toString() + "#soumissionForm";
+        return "/evaluation/?" + params.toString() + "#soumissionForm";
     }
 
     function rowAddLabel(title, added) {
@@ -389,7 +394,7 @@
         if (cartEmptyEl) cartEmptyEl.hidden = n > 0;
         if (cartSubmitEl) {
             cartSubmitEl.hidden = n === 0;
-            cartSubmitEl.setAttribute("href", n ? cartSoumissionUrl() : "/soumission/#soumissionForm");
+            cartSubmitEl.setAttribute("href", n ? cartSoumissionUrl() : "/evaluation/#soumissionForm");
             cartSubmitEl.textContent = n <= 1 ? "Demander une évaluation" : "Demander une évaluation (" + n + ")";
         }
         syncCardButtons();
@@ -512,7 +517,7 @@
         if (!autreLink) return;
         var text = autreText ? autreText.value : "";
         try { sessionStorage.setItem(AUTRE_KEY, text); } catch (e) {}
-        autreLink.setAttribute("href", "/soumission/?from=autre&categorie=autre#soumissionForm");
+        autreLink.setAttribute("href", "/evaluation/?from=autre&categorie=autre#soumissionForm");
     }
 
     function applyFilters() {
@@ -719,13 +724,17 @@
         return "";
     }
 
+    var pendingFamilyFromUrl = "";
+
     function readQueryParams() {
         try {
             var params = new URLSearchParams(window.location.search);
             var q = params.get("q") || params.get("search");
             var cat = params.get("cat") || params.get("category") || params.get("departement");
             var service = params.get("service") || params.get("id") || params.get("code");
+            var family = params.get("sousFamille") || params.get("famille") || params.get("family");
             var hash = (window.location.hash || "").replace(/^#/, "");
+            pendingFamilyFromUrl = family || "";
             if (q && searchInput) searchInput.value = q;
             if (!cat && hash) cat = categoryFromHash(hash);
             if (cat && filterSelect) {
@@ -846,7 +855,7 @@
         }
         if (cartSubmitEl) {
             cartSubmitEl.addEventListener("click", function () {
-                trackCatalogue("catalogue_soumission_start", {
+                trackCatalogue("catalogue_evaluation_start", {
                     item_count: cart.length,
                     product_code: cart.map(function (item) { return item.codeProduit; }).filter(Boolean).join(",")
                 });
@@ -882,6 +891,10 @@
         restoreView();
         readQueryParams();
         fillFamilies();
+        if (pendingFamilyFromUrl && familySelect) {
+            familySelect.value = pendingFamilyFromUrl;
+            pendingFamilyFromUrl = "";
+        }
         bind();
         syncClearButton();
         syncCartUi();
