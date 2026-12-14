@@ -811,6 +811,17 @@ a.site-page-arrow:hover {
     }
 }
 
+/* Mobile uniquement : bande rectangulaire + flèches un peu plus marquées */
+@media (max-width: 720px) {
+    .site-page-dock {
+        border-radius: 0;
+    }
+
+    .site-page-dock .site-page-arrow__svg path {
+        stroke-width: 2.75;
+    }
+}
+
 /*
  * Marges de lecture communes — pages « à plat » (sans carte enveloppante).
  * Aligne le texte sur le retrait intérieur des boîtes principales.
