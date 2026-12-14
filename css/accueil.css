@@ -504,9 +504,10 @@ body.page-atelier.theme-lumineux main#contenu {
     max-width: 100%;
     margin-inline: auto;
     box-sizing: border-box;
-    /* Contour bleu glacial uniforme (réf. marges latérales) */
-    padding: 0.7rem;
-    border-radius: 1.35rem;
+    /* Option B : cadre glacial extérieur = 8 px exacts, sans zoom */
+    --assemble-frame: 8px;
+    padding: var(--assemble-frame);
+    border-radius: 1.05rem; /* harmonisé avec .accueil-services */
     overflow: hidden;
     isolation: isolate;
     background-color: rgb(178, 222, 253);
@@ -540,13 +541,14 @@ body.page-atelier.theme-lumineux main#contenu {
 
 .assemble-ref {
     position: absolute;
-    inset: 0.7rem;
+    inset: var(--assemble-frame, 8px);
     z-index: 1;
     display: flex;
     align-items: center;
     justify-content: center;
     opacity: 0;
     transform: scale(0.985);
+    overflow: hidden;
 }
 
 .assemble-ref__img {
@@ -555,15 +557,20 @@ body.page-atelier.theme-lumineux main#contenu {
     height: 100%;
     object-fit: contain;
     object-position: center center;
+    /* Fichier source : marge pâle haut 72 px vs côtés ~50 px → excédent 22/682.
+       Recadrage supérieur seul (pas de zoom) ; zone 0–71 = 100 % pale, sans appareil. */
+    transform: translateY(calc(-22 / 682 * 100%));
 }
 
 .assemble-overlay {
     position: absolute;
-    inset: 0.7rem;
+    inset: var(--assemble-frame, 8px);
     width: auto;
     height: auto;
     z-index: 2;
     pointer-events: none;
+    /* Même offset que l’image pour garder billes / Wi-Fi alignés */
+    transform: translateY(calc(-22 / 682 * 100%));
 }
 
 .fiber-pulses {
