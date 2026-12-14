@@ -822,8 +822,9 @@ a.site-page-arrow:hover {
 
     .site-page-dock {
         border-radius: 0;
-        /* Cyan ×2 pour contraste sur fond marine (couleur inchangée) */
+        /* Cyan ×2 haut/bas — symétrie, pas de bords latéraux */
         border-top: 2px solid var(--cyan);
+        border-bottom: 2px solid var(--cyan);
     }
 
     .site-page-dock .site-page-arrow__svg path {
