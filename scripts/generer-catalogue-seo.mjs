@@ -292,9 +292,10 @@ function chrome(depth, title, description, canonical, body) {
     <meta name="twitter:title" content="${esc(title)}">
     <meta name="twitter:description" content="${esc(description)}">
     <meta name="twitter:image" content="https://artisanfm.ca/assets/brand/og-artisan-fm.png?v=og-frame-1">
-    <link rel="icon" href="${prefix}assets/brand/favicon.png?v=logo-hex-1" type="image/png">
-    <link rel="apple-touch-icon" href="${prefix}assets/brand/apple-touch-icon.png?v=logo-hex-1">
-    <link rel="stylesheet" href="${prefix}css/theme-lumineux.css?v=contrast-7">
+    <link rel="icon" href="${prefix}assets/brand/favicon.ico?v=aubergine-5" sizes="any">
+    <link rel="icon" href="${prefix}assets/brand/favicon.png?v=aubergine-5" type="image/png" sizes="32x32">
+    <link rel="apple-touch-icon" href="${prefix}assets/brand/apple-touch-icon.png?v=aubergine-5">
+    <link rel="stylesheet" href="${prefix}css/theme-lumineux.css?v=aubergine-5">
     <link rel="stylesheet" href="${prefix}css/afm-audio-nav.css?v=tap-1">
     <link rel="stylesheet" href="${prefix}css/services.css?v=catalogue-qual-1">
 </head>
@@ -302,10 +303,8 @@ function chrome(depth, title, description, canonical, body) {
     <a class="skip-link" href="#contenu">Aller au contenu</a>
     <header class="site-header">
         <a class="brand" href="/">
-            <picture>
-                <source type="image/webp" srcset="${prefix}assets/brand/logo-artisan-fm-complet.webp?v=header-opaque-1">
-                <img class="brand-logo" src="${prefix}assets/brand/logo-artisan-fm-complet.png?v=header-opaque-1" alt="Artisan FM — L'Artisan numérique" width="680" height="226" decoding="async">
-            </picture>
+            <img class="brand-mark" src="${prefix}assets/brand/logo-spirale.png?v=aubergine-5" alt="" width="64" height="64" decoding="async">
+            <span class="brand-wordmark" aria-label="Artisan FM"><span class="brand-wordmark__artisan">Artisan</span><span class="brand-wordmark__fm">FM</span></span>
         </a>
         <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><span class="nav-toggle__bars" aria-hidden="true"><span></span><span></span><span></span></span></button>
         <nav class="site-nav" id="site-nav" data-root="${prefix}" data-active="services" aria-label="Navigation principale">
@@ -524,7 +523,6 @@ function lastmodFor(loc, fallback) {
 
 const staticPages = [
   { loc: "https://artisanfm.ca/", changefreq: "weekly", priority: "1.0", fallback: "2026-12-11" },
-  { loc: "https://artisanfm.ca/services/", changefreq: "monthly", priority: "0.9", fallback: "2026-12-11" },
   { loc: "https://artisanfm.ca/services/departements/", changefreq: "weekly", priority: "0.85", fallback: stamp },
   ...categories.map((category) => ({
     loc: `https://artisanfm.ca/services/departements/${category.id}/`,
@@ -533,7 +531,7 @@ const staticPages = [
     fallback: stamp
   })),
   { loc: "https://artisanfm.ca/realisations/", changefreq: "weekly", priority: "0.8", fallback: "2026-12-11" },
-  { loc: "https://artisanfm.ca/soumission/", changefreq: "monthly", priority: "0.8", fallback: "2026-12-11" },
+  { loc: "https://artisanfm.ca/evaluation/", changefreq: "monthly", priority: "0.8", fallback: "2026-12-15" },
   { loc: "https://artisanfm.ca/a-propos/", changefreq: "monthly", priority: "0.75", fallback: "2026-12-08" },
   { loc: "https://artisanfm.ca/contact/", changefreq: "monthly", priority: "0.7", fallback: "2026-12-11" },
   { loc: "https://artisanfm.ca/politique-confidentialite/", changefreq: "yearly", priority: "0.4", fallback: "2026-12-09" }
