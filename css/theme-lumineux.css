@@ -469,7 +469,7 @@ body.theme-lumineux .site-footer__links a:hover {
     body.theme-lumineux .site-footer {
         padding-left: 1.15rem;
         padding-right: 1.15rem;
-        padding-bottom: calc(2.4rem + 24px);
+        padding-bottom: var(--afm-footer-pad-below-links, calc(2.4rem + 24px));
     }
 
     body.theme-lumineux .site-footer__links {
@@ -942,6 +942,18 @@ a.site-page-arrow:hover {
         --page-inline: 2vw;
         --afm-page-dock-h: 46px;
         --afm-page-box-w: 96%;
+        /* Flèche « remonter » : taille + écart au-dessus du dock (mêmes valeurs que .site-back-top) */
+        --afm-back-top-size: 2.35rem;
+        --afm-back-top-gap-above-dock: 0.85rem;
+        --afm-footer-clear-above-arrow: 12px;
+        /* Padding bas du pied : dock + flèche + 12 px au-dessus du haut de la flèche */
+        --afm-footer-pad-below-links: calc(
+            var(--afm-page-dock-h)
+            + env(safe-area-inset-bottom, 0px)
+            + var(--afm-back-top-gap-above-dock)
+            + var(--afm-back-top-size)
+            + var(--afm-footer-clear-above-arrow)
+        );
         /* Pad horizontal des boîtes (réf. .accueil-approche) + léger retrait colonne */
         --afm-box-pad-x: clamp(1.1rem, 2.4vw, 1.55rem);
         --afm-read-inline: max(
@@ -983,7 +995,7 @@ a.site-page-arrow:hover {
         max-width: var(--afm-page-box-w);
         padding-left: 0;
         padding-right: 0;
-        padding-bottom: calc(0.85rem + var(--afm-page-dock-h) + env(safe-area-inset-bottom, 0px) + 24px);
+        padding-bottom: var(--afm-footer-pad-below-links);
     }
 
     .site-page-chrome::before {
@@ -1059,10 +1071,14 @@ a.site-page-arrow:hover {
     }
 
     .site-back-top {
-        bottom: calc(var(--afm-page-dock-h) + env(safe-area-inset-bottom, 0px) + 0.85rem);
+        bottom: calc(
+            var(--afm-page-dock-h)
+            + env(safe-area-inset-bottom, 0px)
+            + var(--afm-back-top-gap-above-dock)
+        );
         right: max(calc((100% - var(--afm-page-box-w)) / 2 + 0.55rem), env(safe-area-inset-right, 0px));
-        width: 2.35rem;
-        height: 2.35rem;
+        width: var(--afm-back-top-size);
+        height: var(--afm-back-top-size);
     }
 }
 

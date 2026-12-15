@@ -577,7 +577,8 @@ body.page-prototype-atelier .accueil-audio__vol {
         padding-top: 1.35rem;
         padding-left: max(0.85rem, calc((100% - var(--page)) / 2));
         padding-right: max(0.85rem, calc((100% - var(--page)) / 2));
-        padding-bottom: calc(1.6rem + 24px);
+        /* Même dégagement que les autres pages : dock + flèche + 12 px */
+        padding-bottom: var(--afm-footer-pad-below-links, calc(1.6rem + 24px));
         border-top: 0;
         box-shadow: none;
     }
@@ -735,7 +736,7 @@ body.page-prototype-atelier .accueil-audio__vol {
 
 @media (max-width: 640px) {
     body.page-prototype-atelier.theme-lumineux .site-footer {
-        /* Comme les autres onglets (dock mobile) */
-        padding-bottom: calc(2.4rem + 24px);
+        /* Comme les autres onglets : espace réel sous les liens de confidentialité */
+        padding-bottom: var(--afm-footer-pad-below-links, calc(2.4rem + 24px));
     }
 }
