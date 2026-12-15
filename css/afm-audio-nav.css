@@ -5,8 +5,8 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 2rem;
-    height: 2rem;
+    width: var(--afm-nav-play-size, 2rem);
+    height: var(--afm-nav-play-size, 2rem);
     margin: 0;
     padding: 0;
     border-radius: 50%;
@@ -88,8 +88,10 @@
     }
 
     body.theme-lumineux .afm-nav-audio--header {
-        width: 2.35rem;
-        height: 2.35rem;
+        width: var(--afm-header-circle-size, 2.35rem);
+        height: var(--afm-header-circle-size, 2.35rem);
+        min-width: var(--afm-header-circle-size, 2.35rem);
+        min-height: var(--afm-header-circle-size, 2.35rem);
         margin: 0;
         font-size: 0.88rem;
         position: relative;

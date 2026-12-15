@@ -92,6 +92,14 @@
     --header-circle-shadow-hover: var(--circle-control-shadow-hover);
     /* Hauteur de référence desktop (~90 px) ; l’en-tête peut grandir (ex. 2 lignes) */
     --header-h: 5.625rem;
+    /*
+     * Proportions en-tête (source unique) :
+     * marque hexagone toujours > pastilles Play/Menu ; wordmark ≈ titre de page.
+     */
+    --afm-brand-mark-size: 2.75rem;
+    --afm-header-circle-size: 2.35rem;
+    --afm-nav-play-size: 2rem; /* Play dans la nav desktop — plus petit que la marque */
+    --afm-brand-wordmark-size: clamp(1.2rem, 2.2vw, 1.55rem);
 }
 
 *,
@@ -234,8 +242,8 @@ body.theme-lumineux .brand {
 
 body.theme-lumineux .brand-mark {
     display: block;
-    width: 2.75rem;
-    height: 2.75rem;
+    width: var(--afm-brand-mark-size);
+    height: var(--afm-brand-mark-size);
     flex: 0 0 auto;
     object-fit: contain;
 }
@@ -246,7 +254,7 @@ body.theme-lumineux .brand-wordmark {
     gap: 0.28em;
     font-family: var(--display);
     font-weight: 700;
-    font-size: clamp(1.15rem, 2.2vw, 1.55rem);
+    font-size: var(--afm-brand-wordmark-size);
     letter-spacing: 0.01em;
     line-height: 1.05;
     white-space: nowrap;
@@ -275,8 +283,10 @@ body.theme-lumineux .nav-toggle {
     display: none;
     align-items: center;
     justify-content: center;
-    width: 2.6rem;
-    height: 2.6rem;
+    width: var(--afm-header-circle-size);
+    height: var(--afm-header-circle-size);
+    min-width: var(--afm-header-circle-size);
+    min-height: var(--afm-header-circle-size);
     margin: 0;
     padding: 0;
     background: var(--circle-control-bg);
@@ -575,6 +585,13 @@ body.theme-lumineux .btn-ghost:hover {
 
 /* Cellulaire : hamburger + menu texte déroulant */
 @media (max-width: 820px) {
+    body.theme-lumineux {
+        /* Marque > pastilles ; wordmark garde une présence de titre */
+        --afm-brand-mark-size: 2.75rem;
+        --afm-header-circle-size: 2.35rem;
+        --afm-brand-wordmark-size: clamp(1.28rem, 4.6vw, 1.5rem);
+    }
+
     body.theme-lumineux .nav-toggle {
         display: inline-flex;
     }
@@ -636,19 +653,21 @@ body.theme-lumineux .btn-ghost:hover {
         max-width: min(calc(6.5rem * 1024 / 341), 100%);
     }
 
-    body.theme-lumineux .brand-mark {
-        width: 2.15rem;
-        height: 2.15rem;
-    }
-
     body.theme-lumineux .brand-wordmark {
-        font-size: clamp(1rem, 3.8vw, 1.2rem);
         flex-shrink: 1;
         min-width: 0;
     }
 
     body.theme-lumineux .site-header:has(.afm-nav-audio--header) .brand {
         overflow: visible;
+    }
+
+    body.theme-lumineux .afm-nav-audio--header,
+    body.theme-lumineux .nav-toggle {
+        width: var(--afm-header-circle-size);
+        height: var(--afm-header-circle-size);
+        min-width: var(--afm-header-circle-size);
+        min-height: var(--afm-header-circle-size);
     }
 
     body.theme-lumineux .site-nav {
@@ -684,8 +703,15 @@ body.theme-lumineux .btn-ghost:hover {
     }
 }
 
-/* Cellulaire étroit : logo + pastilles stables (compense html 115 %) */
+/* Cellulaire étroit : même ratio marque/pastilles malgré html 115 % */
 @media (max-width: 640px) {
+    body.theme-lumineux {
+        --afm-brand-mark-size: calc(2.75rem / 1.15);
+        --afm-header-circle-size: calc(2.35rem / 1.15);
+        /* Wordmark non compensé : reste aussi présent que le titre (échelle 115 %) */
+        --afm-brand-wordmark-size: clamp(1.22rem, 5vw, 1.42rem);
+    }
+
     body.theme-lumineux .site-header {
         min-height: 4.25rem;
         padding-top: 0.75rem;
@@ -726,17 +752,13 @@ body.theme-lumineux .btn-ghost:hover {
         max-width: min(calc((6.5rem / 1.15) * 1024 / 341), 100%);
     }
 
-    body.theme-lumineux .nav-toggle {
-        width: calc(2.45rem / 1.15);
-        height: calc(2.45rem / 1.15);
-        min-width: calc(2.45rem / 1.15);
-        min-height: calc(2.45rem / 1.15);
-    }
-
+    body.theme-lumineux .nav-toggle,
     body.theme-lumineux .afm-nav-audio,
     body.theme-lumineux .afm-nav-audio--header {
-        width: calc(2.45rem / 1.15);
-        height: calc(2.45rem / 1.15);
+        width: var(--afm-header-circle-size);
+        height: var(--afm-header-circle-size);
+        min-width: var(--afm-header-circle-size);
+        min-height: var(--afm-header-circle-size);
     }
 }
 
