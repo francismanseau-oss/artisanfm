@@ -833,7 +833,7 @@ body.theme-lumineux .btn-ghost:hover {
     border-radius: 0;
     background: transparent;
     box-shadow: none;
-    color: #361d32;
+    color: #ffffff; /* même teinte que le texte .btn-primary */
     text-decoration: none;
     flex: 0 0 auto;
     transition: color 0.15s ease, opacity 0.15s ease;
@@ -848,13 +848,13 @@ body.theme-lumineux .btn-ghost:hover {
 }
 
 .site-page-arrow.is-disabled {
-    color: #8c6d85;
-    opacity: 0.45;
+    color: rgba(255, 255, 255, 0.4);
+    opacity: 1;
     pointer-events: none;
 }
 
 a.site-page-arrow:hover {
-    color: #361d32;
+    color: #ffffff;
     opacity: 0.88;
     background: transparent;
 }
@@ -877,7 +877,7 @@ a.site-page-arrow:hover {
     padding: 0;
     border: 0;
     border-radius: 999px;
-    background: #8c6d85;
+    background: rgba(255, 255, 255, 0.42); /* même blanc bouton, plus doux */
     cursor: pointer;
     /* Zone tactile ≥ 44px sans agrandir le point visuel */
     box-shadow: 0 0 0 14px transparent;
@@ -887,12 +887,12 @@ a.site-page-arrow:hover {
 
 .site-page-dot.is-active,
 .site-page-dot[aria-current="page"] {
-    background: #361d32;
+    background: #ffffff; /* teinte pâle du texte .btn-primary */
     transform: scale(1.2);
 }
 
 .site-page-dot:focus-visible {
-    outline: 2px solid #753b6b;
+    outline: 2px solid rgba(255, 255, 255, 0.85);
     outline-offset: 4px;
 }
 
@@ -997,7 +997,8 @@ a.site-page-arrow:hover {
         height: calc(var(--afm-page-dock-h) + env(safe-area-inset-bottom, 0px));
         margin: 0;
         padding: 0;
-        background: #f7f3eb;
+        /* Même bombé que la barre (couvre safe-area / coins) */
+        background: var(--btn-relief);
         pointer-events: none;
     }
 
@@ -1019,9 +1020,9 @@ a.site-page-arrow:hover {
         padding: 0 0.2rem env(safe-area-inset-bottom, 0px);
         box-sizing: border-box;
         border: 0;
-        border-top: 1px solid #753b6b;
         border-radius: 0;
-        background: #f7f3eb;
+        /* Même dégradé bombé que .btn-primary — relief sans liserés */
+        background: var(--btn-relief);
         box-shadow: none;
         backdrop-filter: none;
         -webkit-backdrop-filter: none;
@@ -1032,7 +1033,7 @@ a.site-page-arrow:hover {
     body.theme-lumineux .site-page-dock a.site-page-arrow {
         width: 2.75rem;
         height: var(--afm-page-dock-h);
-        color: #361d32;
+        color: #ffffff;
     }
 
     body.theme-lumineux .site-page-dock .site-page-arrow.is-disabled {
@@ -1043,17 +1044,17 @@ a.site-page-arrow:hover {
 
     body.theme-lumineux .site-page-dock a.site-page-arrow:hover,
     body.theme-lumineux .site-page-dock a.site-page-arrow:focus-visible {
-        color: #361d32;
+        color: #ffffff;
         background: transparent;
     }
 
     body.theme-lumineux .site-page-dock .site-page-dot {
-        background: #8c6d85;
+        background: rgba(255, 255, 255, 0.42);
     }
 
     body.theme-lumineux .site-page-dock .site-page-dot.is-active,
     body.theme-lumineux .site-page-dock .site-page-dot[aria-current="page"] {
-        background: #361d32;
+        background: #ffffff;
         transform: scale(1.2);
     }
 
@@ -1114,18 +1115,15 @@ a.site-page-arrow:hover {
     }
 
     .site-page-dock {
-        /* Pleine largeur — fond champagne + bordure mauve haute */
+        /* Pleine largeur — bombé 3D officiel, sans liserés */
         left: 0;
         right: 0;
         width: 100%;
         max-width: 100%;
         transform: none;
         border-radius: 0;
-        border-top: 1px solid #753b6b;
-        border-bottom: 0;
-        border-left: 0;
-        border-right: 0;
-        background: #f7f3eb;
+        border: 0;
+        background: var(--btn-relief);
         /* Espacement actuel (0.2rem) + 5 mm vers le centre */
         padding-left: calc(0.2rem + 5mm);
         padding-right: calc(0.2rem + 5mm);
