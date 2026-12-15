@@ -33,7 +33,7 @@
 }
 
 .afm-nav-audio:focus-visible {
-    outline: 2px solid rgba(62, 142, 184, 0.85);
+    outline: 2px solid rgba(117, 59, 107, 0.85);
     outline-offset: 2px;
 }
 

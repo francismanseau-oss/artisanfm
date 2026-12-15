@@ -148,4 +148,41 @@
         }
     }
 
+    /* Carte « Une approche… » : teaser + voir la suite / Voir moins */
+    (function initApprocheTeaser() {
+        var root = document.querySelector("[data-approche-teaser]");
+        if (!root) return;
+        var suite = root.querySelector("#approche-suite");
+        var btn = root.querySelector(".accueil-approche__toggle");
+        if (!suite || !btn) return;
+
+        function setOpen(open) {
+            root.classList.toggle("is-expanded", open);
+            btn.setAttribute("aria-expanded", open ? "true" : "false");
+            btn.textContent = open ? "Voir moins" : "… voir la suite";
+            if (open) {
+                suite.hidden = false;
+                /* force reflow puis ouverture douce */
+                void suite.offsetHeight;
+                suite.classList.add("is-open");
+            } else {
+                suite.classList.remove("is-open");
+                var done = function () {
+                    suite.hidden = true;
+                    suite.removeEventListener("transitionend", done);
+                };
+                suite.addEventListener("transitionend", done);
+                window.setTimeout(function () {
+                    if (!root.classList.contains("is-expanded")) {
+                        suite.hidden = true;
+                    }
+                }, 320);
+            }
+        }
+
+        btn.addEventListener("click", function () {
+            setOpen(!root.classList.contains("is-expanded"));
+        });
+    })();
+
 })();

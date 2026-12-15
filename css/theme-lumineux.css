@@ -1,76 +1,93 @@
 /* Artisan FM — socle identité lumineuse (phase 1)
    Chargé sur les pages migrées. Les pages non migrées gardent site.css. */
 
-@import url("https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;1,400&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Playfair+Display:wght@700&display=swap");
 
 :root {
-    /* Identité chromatique Artisan FM */
+    /* Identité aubergine / champagne (maquette approuvée) */
     --blanc: #ffffff;
-    --creme: #f5f1e7; /* en-tête */
-    --sable: #dcd2c0; /* fond principal */
-    --marine: #002d58; /* titres, textes, navigation */
-    --cyan: #00adef; /* bordures et accents technologiques */
-    --promo: #e9a23b; /* promotions — inchangé */
+    --creme: #fffdf9; /* en-tête */
+    --sable: #f7f3eb; /* fond général champagne */
+    --marine: #361d32; /* titres et navigation (aubergine) */
+    --cyan: #753b6b; /* accent marque (ex-bleu tech) */
+    --promo: #e62e2d; /* accent rubis promotion */
+    --promo-bg: #fff0f1;
+    --aide: #efe8ee; /* encadrés secondaires */
+    --bordure: #e7dbe2;
 
     /* Alias de compatibilité (pages / composants existants) */
     --glacier: var(--sable);
-    --pale: #e8e0d2;
-    --azur: #5ec4ef;
+    --pale: var(--aide);
+    --azur: #9a6b90;
     --azur-vif: var(--cyan);
-    --profond: var(--marine);
-    --profond-soft: #1a4568;
+    --profond: #261924; /* texte courant prune */
+    --profond-soft: #5e4b5b; /* texte secondaire */
     --header-bg: var(--creme);
-    --brume: rgba(0, 173, 239, 0.22);
-    --verre: rgba(255, 255, 255, 0.72);
-    --verre-bord: rgba(0, 173, 239, 0.45);
-    --bord-tech: rgba(0, 173, 239, 0.45);
-    --bord-tech-soft: rgba(0, 173, 239, 0.28);
-    --ombre-douce: 0 18px 50px rgba(0, 45, 88, 0.12);
-    --focus: var(--cyan);
+    --brume: rgba(92, 45, 84, 0.14);
+    --verre: rgba(255, 255, 255, 0.78);
+    --verre-bord: rgba(231, 219, 226, 0.95);
+    --bord-tech: var(--bordure);
+    --bord-tech-soft: rgba(231, 219, 226, 0.7);
+    --ombre-douce: 0 18px 50px rgba(54, 29, 50, 0.1);
+    --focus: #753b6b;
     --mesure: 38rem;
     --page: 72rem;
     /* Gouttières latérales : laissent la place aux flèches de page fixes */
     --page-inline: clamp(2.4rem, 6vw, 3.25rem);
-    --font: "Source Sans 3", "Segoe UI", sans-serif;
-    --display: "Outfit", "Segoe UI", sans-serif;
+    --font: "Inter", "Segoe UI", sans-serif;
+    --display: "Playfair Display", Georgia, serif;
     --rayon: 1.25rem;
-    /* Boutons rectangulaires — validé visuellement (réf. Suivant Évaluation) */
+    /* Boutons 3D officiels — bombé lumineux (validé Néo / Francis) */
     --btn-rayon: 8px;
-    /* Relief 3D des boutons d’action bleus (dégradé vertical validé) */
+    --btn-border: #6b3153;
     --btn-relief: linear-gradient(
         180deg,
-        #66b9e3 0%,
-        #3294cc 30%,
-        #11659e 60%,
-        #002d58 100%
+        #8d4b71 0%,
+        #bc83a5 14%,
+        #d49abb 36%,
+        #c184a7 55%,
+        #864369 82%,
+        #5b2949 100%
     );
+    /* Survol : même structure, pic un peu plus clair */
     --btn-relief-hover: linear-gradient(
         180deg,
-        #78c3e9 0%,
-        #3ea0d4 30%,
-        #1874ad 60%,
-        #003a6e 100%
+        #9a567c 0%,
+        #c990b0 14%,
+        #dda8c4 36%,
+        #ca90b0 55%,
+        #935078 82%,
+        #663054 100%
     );
-    --btn-relief-shadow: 0 10px 24px rgba(0, 45, 88, 0.26);
-    --btn-relief-shadow-hover: 0 14px 30px rgba(0, 45, 88, 0.32);
-    /* Quatre commandes circulaires (Play lecteur, Play en-tête, hamburger, remonter) —
-       un seul relief 3D partagé (réf. Play Media Player). */
+    /* Appui : même structure, légèrement plus sombre */
+    --btn-relief-active: linear-gradient(
+        180deg,
+        #7a4060 0%,
+        #a87294 14%,
+        #c488ac 36%,
+        #b07598 55%,
+        #753a5c 82%,
+        #4a213c 100%
+    );
+    --btn-relief-shadow: none;
+    --btn-relief-shadow-hover: none;
+    /* Commandes circulaires — même famille aubergine */
     --circle-control-bg: linear-gradient(
         180deg,
-        #9ad8f2 0%,
-        #6ec4ef 30%,
-        #3d8eb8 60%,
-        #1e6a94 100%
+        #87507c 0%,
+        #6a3662 35%,
+        #5c2d54 70%,
+        #482442 100%
     );
     --circle-control-bg-hover: linear-gradient(
         180deg,
-        #aee0f5 0%,
-        #7ecced 30%,
-        #4a9bc4 60%,
-        #2878a4 100%
+        #96608b 0%,
+        #784072 35%,
+        #6a3662 70%,
+        #542a4e 100%
     );
-    --circle-control-shadow: 0 8px 16px -2px rgba(30, 106, 148, 0.28);
-    --circle-control-shadow-hover: 0 10px 20px -2px rgba(30, 106, 148, 0.34);
+    --circle-control-shadow: 0 8px 16px -2px rgba(72, 36, 66, 0.3);
+    --circle-control-shadow-hover: 0 10px 20px -2px rgba(72, 36, 66, 0.36);
     --circle-control-icon: #ffffff;
     /* Alias historiques / composants */
     --circle-relief-player: var(--circle-control-bg);
@@ -79,7 +96,8 @@
     --header-circle-bg-hover: var(--circle-control-bg-hover);
     --header-circle-shadow: var(--circle-control-shadow);
     --header-circle-shadow-hover: var(--circle-control-shadow-hover);
-    --header-h: 5.5rem;
+    /* Hauteur de référence desktop (~90 px) ; l’en-tête peut grandir (ex. 2 lignes) */
+    --header-h: 5.625rem;
 }
 
 *,
@@ -134,11 +152,19 @@ body.theme-lumineux a:hover {
 
 body.theme-lumineux .site-nav a,
 body.theme-lumineux .site-nav a:hover {
-    color: var(--profond);
+    color: var(--marine);
 }
 
 body.theme-lumineux .site-nav a[aria-current="page"],
 body.theme-lumineux .site-nav a[aria-current="page"]:hover {
+    color: var(--marine);
+}
+
+body.theme-lumineux h1,
+body.theme-lumineux h2,
+body.theme-lumineux .display {
+    font-family: var(--display);
+    font-weight: 700;
     color: var(--marine);
 }
 
@@ -177,7 +203,10 @@ body.theme-lumineux .site-header {
     gap: 0.75rem 1.5rem;
     width: 100%;
     margin: 0;
-    padding: 0.45rem max(1rem, calc((100% - var(--page)) / 2));
+    min-height: var(--header-h);
+    height: auto;
+    /* ~18 px d’air au-dessus / en dessous du bloc logo ; grandit avec le contenu */
+    padding: 1.125rem max(1rem, calc((100% - var(--page)) / 2));
     background: var(--header-bg);
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
@@ -200,14 +229,44 @@ body.theme-lumineux .site-header::after {
 }
 
 body.theme-lumineux .brand {
-    display: flex;
+    display: inline-flex;
     align-items: center;
+    gap: 0.7rem; /* 10–12 px entre hexagone et « Artisan FM » */
     text-decoration: none;
     color: inherit;
-    line-height: 0;
+    line-height: 1;
     min-width: 0;
 }
 
+body.theme-lumineux .brand-mark {
+    display: block;
+    width: 2.75rem;
+    height: 2.75rem;
+    flex: 0 0 auto;
+    object-fit: contain;
+}
+
+body.theme-lumineux .brand-wordmark {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.28em;
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: clamp(1.15rem, 2.2vw, 1.55rem);
+    letter-spacing: 0.01em;
+    line-height: 1.05;
+    white-space: nowrap;
+}
+
+body.theme-lumineux .brand-wordmark__artisan {
+    color: #361d32;
+}
+
+body.theme-lumineux .brand-wordmark__fm {
+    color: #753b6b;
+}
+
+/* Compat : ancien logo complet encore présent sur pages non migrées */
 body.theme-lumineux .brand-logo {
     display: block;
     width: min(calc(6.5rem * 1024 / 341), calc(100vw - 22rem));
@@ -289,9 +348,9 @@ body.theme-lumineux .site-nav a {
     z-index: 1;
     display: inline-flex;
     align-items: center;
-    color: var(--profond);
+    color: var(--marine);
     text-decoration: none;
-    font-family: var(--display);
+    font-family: var(--font);
     font-size: 0.92rem;
     font-weight: 600;
     letter-spacing: 0.01em;
@@ -308,7 +367,7 @@ body.theme-lumineux .site-nav a {
 
 body.theme-lumineux .site-nav a:hover {
     color: var(--azur-vif);
-    border-bottom-color: rgba(0, 173, 239, 0.55);
+    border-bottom-color: rgba(117, 59, 107, 0.55);
     background: none;
     box-shadow: none;
     transform: none;
@@ -437,7 +496,7 @@ body.theme-lumineux .btn {
     gap: 0.4rem;
     padding: 0.7rem 1.35rem;
     border-radius: var(--btn-rayon);
-    font-family: var(--display);
+    font-family: var(--font);
     font-weight: 600;
     font-size: 0.95rem;
     text-decoration: none;
@@ -447,36 +506,52 @@ body.theme-lumineux .btn {
 
 body.theme-lumineux .btn-primary {
     background: var(--btn-relief);
-    color: var(--blanc);
-    /* Pas de bordure transparente : l’ombre externe filtrait au bord haut (ligne sombre). */
-    border: none;
-    box-shadow: var(--btn-relief-shadow);
+    color: #ffffff;
+    border: 1px solid var(--btn-border);
+    box-shadow: none;
 }
 
 body.theme-lumineux .btn-primary:hover {
-    color: var(--blanc);
+    color: #ffffff;
     background: var(--btn-relief-hover);
-    border: none;
+    border: 1px solid var(--btn-border);
     transform: translateY(-1px);
-    box-shadow: var(--btn-relief-shadow-hover);
+    box-shadow: none;
+}
+
+body.theme-lumineux .btn-primary:active {
+    background: var(--btn-relief-active);
+    border: 1px solid var(--btn-border);
+    transform: translateY(1px);
+    box-shadow: none;
+}
+
+body.theme-lumineux .btn-primary:disabled,
+body.theme-lumineux .btn-primary[aria-disabled="true"] {
+    opacity: 0.55;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
-    body.theme-lumineux .btn-primary:hover {
+    body.theme-lumineux .btn-primary:hover,
+    body.theme-lumineux .btn-primary:active {
         transform: none;
     }
 }
 
 body.theme-lumineux .btn-ghost {
-    background: var(--verre);
-    border-color: var(--verre-bord);
-    color: var(--profond);
-    backdrop-filter: blur(8px);
+    background: var(--blanc);
+    border-color: var(--bordure);
+    color: var(--marine);
+    box-shadow: 0 1px 0 rgba(54, 29, 50, 0.04);
 }
 
 body.theme-lumineux .btn-ghost:hover {
-    background: rgba(255, 255, 255, 0.88);
-    color: var(--profond);
+    background: var(--aide);
+    color: var(--marine);
+    border-color: #d9c8d4;
 }
 
 /* Ordinateur étroit / tablette : menu sous le logo si besoin */
@@ -506,8 +581,9 @@ body.theme-lumineux .btn-ghost:hover {
 
     body.theme-lumineux .site-header {
         align-items: center;
-        padding-top: 0.45rem;
-        padding-bottom: 0.45rem;
+        min-height: 4.5rem;
+        padding-top: 0.85rem;
+        padding-bottom: 0.85rem;
         column-gap: 0.45rem;
         row-gap: 0.35rem;
     }
@@ -560,6 +636,21 @@ body.theme-lumineux .btn-ghost:hover {
         max-width: min(calc(6.5rem * 1024 / 341), 100%);
     }
 
+    body.theme-lumineux .brand-mark {
+        width: 2.15rem;
+        height: 2.15rem;
+    }
+
+    body.theme-lumineux .brand-wordmark {
+        font-size: clamp(1rem, 3.8vw, 1.2rem);
+        flex-shrink: 1;
+        min-width: 0;
+    }
+
+    body.theme-lumineux .site-header:has(.afm-nav-audio--header) .brand {
+        overflow: visible;
+    }
+
     body.theme-lumineux .site-nav {
         display: none;
         width: 100%;
@@ -596,6 +687,9 @@ body.theme-lumineux .btn-ghost:hover {
 /* Cellulaire étroit : logo + pastilles stables (compense html 115 %) */
 @media (max-width: 640px) {
     body.theme-lumineux .site-header {
+        min-height: 4.25rem;
+        padding-top: 0.75rem;
+        padding-bottom: 0.75rem;
         padding-left: 0.65rem;
         padding-right: 0.55rem;
         column-gap: 0.35rem;
@@ -701,7 +795,7 @@ body.theme-lumineux .btn-ghost:hover {
 }
 
 .site-page-arrow.is-disabled {
-    color: #8295a8;
+    color: #a89aa5;
     opacity: 1;
     pointer-events: none;
 }
@@ -730,7 +824,7 @@ a.site-page-arrow:hover {
     padding: 0;
     border: 0;
     border-radius: 999px;
-    background: #8295a8;
+    background: #a89aa5;
     cursor: pointer;
     /* Zone tactile ≥ 44px sans agrandir le point visuel */
     box-shadow: 0 0 0 14px transparent;
@@ -740,12 +834,12 @@ a.site-page-arrow:hover {
 
 .site-page-dot.is-active,
 .site-page-dot[aria-current="page"] {
-    background: #00d0ff;
+    background: var(--cyan);
     transform: scale(1.15);
 }
 
 .site-page-dot:focus-visible {
-    outline: 2px solid #00d0ff;
+    outline: 2px solid var(--cyan);
     outline-offset: 4px;
 }
 
@@ -895,12 +989,12 @@ a.site-page-arrow:hover {
     }
 
     body.theme-lumineux .site-page-dock .site-page-dot {
-        background: #8295a8;
+        background: #a89aa5;
     }
 
     body.theme-lumineux .site-page-dock .site-page-dot.is-active,
     body.theme-lumineux .site-page-dock .site-page-dot[aria-current="page"] {
-        background: #00d0ff;
+        background: var(--cyan);
     }
 
     .site-back-top {
@@ -1106,7 +1200,7 @@ a.site-page-arrow:hover {
     border-radius: 1.1rem;
     background: rgba(255, 255, 255, 0.96);
     border: 1px solid var(--bord-tech);
-    box-shadow: 0 16px 40px rgba(36, 75, 105, 0.16);
+    box-shadow: 0 16px 40px rgba(54, 29, 50, 0.16);
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
     box-sizing: border-box;
@@ -1147,21 +1241,26 @@ a.site-page-arrow:hover {
 
 .afm-consent__btn--accept {
     background: var(--btn-relief);
-    color: #fff;
-    border: none;
-    box-shadow: var(--btn-relief-shadow);
+    color: #ffffff;
+    border: 1px solid var(--btn-border);
+    box-shadow: none;
 }
 
 .afm-consent__btn--accept:hover {
     background: var(--btn-relief-hover);
-    border: none;
-    box-shadow: var(--btn-relief-shadow-hover);
+    border: 1px solid var(--btn-border);
+    box-shadow: none;
+}
+
+.afm-consent__btn--accept:active {
+    background: var(--btn-relief-active);
+    box-shadow: none;
 }
 
 .afm-consent__btn--refuse {
     background: #fff;
     color: var(--profond);
-    border-color: rgba(139, 207, 244, 0.65);
+    border-color: var(--bordure);
 }
 
 .afm-consent__btn--refuse:hover {

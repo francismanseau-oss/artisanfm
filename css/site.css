@@ -1,14 +1,14 @@
 /* Brouillon visuel — à valider avec Francis et Néo avant de figer la marque. */
 
 :root {
-    --paper: #f3efe6;
-    --paper-raised: #faf7f2;
-    --ink: #241c16;
-    --ink-soft: #5e564c;
-    --line: #ddd4c6;
-    --accent: #6e3b2e;
+    --paper: #f7f3eb;
+    --paper-raised: #fffdf9;
+    --ink: #261924;
+    --ink-soft: #5e4b5b;
+    --line: #e7dbe2;
+    --accent: #5c2d54;
     --accent-ink: #fffaf6;
-    --focus: #8a5a18;
+    --focus: #753b6b;
     --warn-bg: #f3e6d4;
     --radius: 14px;
     --measure: 40rem;
@@ -90,7 +90,9 @@ a:hover {
     gap: 1rem 2rem;
     width: min(var(--page), calc(100% - 2rem));
     margin: 0 auto;
-    padding: 0.45rem 0;
+    min-height: 5.625rem;
+    height: auto;
+    padding: 1.125rem 0;
     border-bottom: none;
 }
 
@@ -121,12 +123,40 @@ a:hover {
 }
 
 .brand {
-    display: flex;
+    display: inline-flex;
     align-items: center;
+    gap: 0.7rem;
     text-decoration: none;
     color: inherit;
-    line-height: 0;
+    line-height: 1;
     min-width: 0;
+}
+
+.brand-mark {
+    display: block;
+    width: 2.75rem;
+    height: 2.75rem;
+    flex: 0 0 auto;
+    object-fit: contain;
+}
+
+.brand-wordmark {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.28em;
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: 700;
+    font-size: clamp(1.15rem, 2.2vw, 1.55rem);
+    line-height: 1.05;
+    white-space: nowrap;
+}
+
+.brand-wordmark__artisan {
+    color: #361d32;
+}
+
+.brand-wordmark__fm {
+    color: #753b6b;
 }
 
 .brand-logo {
@@ -2585,13 +2615,13 @@ body.livre-photo-overlay-actif {
     border-radius: 1.1rem;
     background: rgba(255, 255, 255, 0.96);
     border: 1px solid var(--bord-tech);
-    box-shadow: 0 16px 40px rgba(36, 75, 105, 0.16);
+    box-shadow: 0 16px 40px rgba(54, 29, 50, 0.16);
     box-sizing: border-box;
 }
 .afm-consent__title {
     margin: 0 0 0.4rem;
     font-weight: 700;
-    color: #244b69;
+    color: #361d32;
 }
 .afm-consent__text {
     margin: 0 0 0.9rem;
@@ -2615,11 +2645,11 @@ body.livre-photo-overlay-actif {
     border: 1px solid transparent;
 }
 .afm-consent__btn--accept {
-    background: #5eb8e8;
+    background: #5c2d54;
     color: #fff;
 }
 .afm-consent__btn--refuse {
     background: #fff;
-    color: #244b69;
-    border-color: rgba(139, 207, 244, 0.65);
+    color: #361d32;
+    border-color: rgba(231, 219, 226, 0.65);
 }

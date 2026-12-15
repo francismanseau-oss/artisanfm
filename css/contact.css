@@ -28,9 +28,9 @@ body.page-contact.theme-lumineux main#contenu {
     padding: 1.15rem 1.35rem 1.3rem;
     text-align: center;
     border-radius: 1.35rem;
-    background: linear-gradient(155deg, rgba(255, 255, 255, 0.78), rgba(241, 250, 255, 0.48));
-    border: 1px solid var(--bord-tech-soft);
-    box-shadow: 0 16px 40px rgba(36, 75, 105, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    background: var(--blanc, #ffffff);
+    border: 1px solid var(--bordure, #e7dbe2);
+    box-shadow: 0 16px 40px rgba(54, 29, 50, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.9);
 }
 
 .contact-intro h1 {
@@ -68,14 +68,14 @@ body.page-contact.theme-lumineux main#contenu {
     background: #ffffff;
     border: 1px solid var(--bord-tech);
     box-shadow:
-        0 14px 34px rgba(36, 75, 105, 0.07),
+        0 14px 34px rgba(54, 29, 50, 0.07),
         0 0 0 1px rgba(255, 255, 255, 0.8) inset;
     box-sizing: border-box;
 }
 
 .contact-panel--email,
 .contact-panel--signal {
-    background: linear-gradient(145deg, rgba(255, 255, 255, 0.98), rgba(241, 250, 255, 0.88));
+    background: var(--blanc, #ffffff);
 }
 
 .contact-panel--email {
@@ -100,13 +100,12 @@ body.page-contact.theme-lumineux main#contenu {
     min-width: 0;
 }
 
-/* Légère mise en valeur Signal — identité visuelle bleue officielle */
+/* Signal : logo / QR / CTA restent bleus marque ; panneau aligné thème aubergine */
 .contact-panel--signal {
-    border-color: rgba(58, 118, 240, 0.28);
-    background:
-        linear-gradient(150deg, rgba(255, 255, 255, 0.98) 0%, rgba(236, 244, 255, 0.92) 55%, rgba(241, 250, 255, 0.9) 100%);
+    border-color: var(--bordure, #e7dbe2);
+    background: var(--blanc, #ffffff);
     box-shadow:
-        0 14px 34px rgba(58, 118, 240, 0.1),
+        0 14px 34px rgba(54, 29, 50, 0.07),
         0 0 0 1px rgba(255, 255, 255, 0.85) inset;
 }
 
@@ -145,8 +144,8 @@ body.page-contact.theme-lumineux main#contenu {
     align-items: center;
     padding: 0.55rem 0.75rem;
     border-radius: 0.75rem;
-    background: rgba(241, 250, 255, 0.72);
-    border: 1px solid var(--bord-tech-soft);
+    background: var(--aide, #efe8ee);
+    border: 1px solid var(--bordure, #e7dbe2);
 }
 
 .contact-heures__row dt {
@@ -408,7 +407,7 @@ body.page-contact.theme-lumineux main#contenu {
     overflow: hidden;
     border: 1px solid rgba(58, 118, 240, 0.28);
     background: #ffffff;
-    box-shadow: 0 8px 18px rgba(36, 75, 105, 0.07);
+    box-shadow: 0 8px 18px rgba(54, 29, 50, 0.07);
     transition: transform 0.18s ease, box-shadow 0.18s ease;
 }
 
@@ -451,9 +450,9 @@ body.page-contact.theme-lumineux main#contenu {
 .contact-panel__help {
     margin: 0.85rem 0 0;
     padding: 0.85rem 0.95rem;
-    border: 1px solid rgba(110, 168, 206, 0.42);
+    border: 1px solid var(--bordure, #e7dbe2);
     border-radius: 0.85rem;
-    background: rgba(232, 244, 252, 0.82);
+    background: var(--aide, #efe8ee);
     color: var(--profond-soft);
     font-size: 0.92rem;
     line-height: 1.55;

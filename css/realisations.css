@@ -79,13 +79,13 @@ body.page-realisations.theme-lumineux main#contenu {
     border-radius: 1.45rem;
     background: linear-gradient(155deg, rgba(255, 255, 255, 0.88), rgba(255, 255, 255, 0.96));
     border: 1px solid var(--bord-tech-soft);
-    box-shadow: 0 16px 40px rgba(36, 75, 105, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    box-shadow: 0 16px 40px rgba(54, 29, 50, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.95);
     transition: box-shadow 0.22s ease, border-color 0.22s ease;
 }
 
 .real-bandeau:hover {
-    border-color: rgba(94, 184, 232, 0.55);
-    box-shadow: 0 20px 46px rgba(36, 75, 105, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    border-color: rgba(117, 59, 107, 0.55);
+    box-shadow: 0 20px 46px rgba(54, 29, 50, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.95);
 }
 
 .real-bandeau__haut {
@@ -164,7 +164,7 @@ body.page-realisations.theme-lumineux main#contenu {
 }
 
 .real-bandeau--accordeon.is-accordeon-ouvert {
-    border-color: rgba(94, 184, 232, 0.55);
+    border-color: rgba(117, 59, 107, 0.55);
 }
 
 .real-bandeau__texte {
@@ -328,13 +328,13 @@ body.page-realisations.theme-lumineux main#contenu {
     line-height: 1;
     font-weight: 600;
     cursor: pointer;
-    box-shadow: 0 4px 14px rgba(36, 75, 105, 0.08);
+    box-shadow: 0 4px 14px rgba(54, 29, 50, 0.08);
     transition: border-color 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
 }
 
 .real-carrousel__btn:hover:not(:disabled) {
     border-color: var(--azur);
-    box-shadow: 0 6px 18px rgba(36, 75, 105, 0.12);
+    box-shadow: 0 6px 18px rgba(54, 29, 50, 0.12);
 }
 
 .real-carrousel__btn:disabled {

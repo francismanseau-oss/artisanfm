@@ -1446,7 +1446,9 @@
            Champs séparés + valeurs « nues » pour que Gmail mobile les lie. */
         var payload = {
             access_key: cfg.web3formsAccessKey,
-            subject: "Demande de projet — " + data.clientName,
+            subject: mail && mail.internalSubject
+                ? mail.internalSubject(data)
+                : "Nouvelle demande d’évaluation — " + data.clientName,
             from_name: "Artisan FM",
             name: data.clientName,
             email: data.clientEmail,
@@ -1685,7 +1687,7 @@
                                     "Aperçu HTML ouvert (pas d’envoi, pas d’Outlook). L’envoi réel demandera une clé Web3Forms.";
                             } else {
                                 successText.innerHTML =
-                                    '<strong class="submit-success__lead">Votre demande d’évaluation a bien été envoyée !</strong>' +
+                                    '<strong class="submit-success__lead">Votre demande d’évaluation a bien été envoyée!</strong> ' +
                                     '<span class="submit-success__body">Merci de votre confiance envers Artisan FM. Je prendrai le temps d’examiner votre projet avec attention et vous répondrai dans un délai maximal de deux jours ouvrables, généralement plus rapidement.</span>';
                             }
                         }

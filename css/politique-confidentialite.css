@@ -1,11 +1,11 @@
 /* Politique de confidentialité — lisibilité, mobile, identité Artisan FM */
 
 .privacy-page {
-    --privacy-navy: var(--marine, #002d58);
-    --privacy-cyan: var(--cyan, #00adef);
+    --privacy-navy: var(--marine, #361d32);
+    --privacy-cyan: var(--cyan, #753b6b);
     --privacy-ink: #1a3048;
     --privacy-muted: #4a647c;
-    --privacy-line: rgba(0, 45, 88, 0.12);
+    --privacy-line: rgba(54, 29, 50, 0.12);
     --privacy-measure: 42rem;
     /* Contour orange du surlignage :target (#e07a00), légèrement assombri pour les liens de retour */
     --privacy-ref-back: #c56b00;
@@ -97,7 +97,7 @@
 .privacy-contact {
     margin-top: 0.85rem;
     padding: 1rem 1.1rem;
-    border: 1px solid rgba(0, 173, 239, 0.35);
+    border: 1px solid rgba(117, 59, 107, 0.35);
     border-radius: 14px;
     background: rgba(234, 246, 252, 0.65);
 }
@@ -138,7 +138,7 @@
     padding: 0.1em 0.25em;
     border-radius: 0.25em;
     color: var(--privacy-ref-back);
-    background: rgba(0, 173, 239, 0.12);
+    background: rgba(117, 59, 107, 0.12);
 }
 
 .privacy-doc sup a:hover {
@@ -240,7 +240,7 @@
 }
 
 .privacy-back__link:hover {
-    color: #003a6e;
+    color: #482442;
 }
 
 .privacy-back__link:focus-visible {
@@ -291,15 +291,15 @@ html.privacy-lecture .privacy-doc [id^="appel-"] {
     margin: 0;
     padding: 0.45rem 0.9rem;
     border-radius: var(--btn-rayon, var(--rayon, 1.25rem));
-    border: 1px solid rgba(0, 45, 88, 0.16);
-    background: #002d58;
+    border: 1px solid rgba(54, 29, 50, 0.16);
+    background: #361d32;
     color: #ffffff;
     font-family: var(--display, "Segoe UI", sans-serif);
     font-size: 0.88rem;
     font-weight: 700;
     line-height: 1.2;
     cursor: pointer;
-    box-shadow: 0 12px 28px rgba(36, 75, 105, 0.18);
+    box-shadow: 0 12px 28px rgba(54, 29, 50, 0.18);
 }
 
 .privacy-return-read:focus-visible,
@@ -326,17 +326,17 @@ html.privacy-lecture .privacy-doc [id^="appel-"] {
     padding: 0;
     border-radius: 999px;
     border: 1px solid var(--bord-tech);
-    background: rgba(94, 184, 232, 0.92);
+    background: rgba(117, 59, 107, 0.92);
     color: #ffffff;
     font-size: 1.15rem;
     font-weight: 700;
     line-height: 1;
     cursor: pointer;
-    box-shadow: 0 12px 28px rgba(36, 75, 105, 0.18);
+    box-shadow: 0 12px 28px rgba(54, 29, 50, 0.18);
 }
 
 .privacy-back-top:hover {
-    background: #00adef;
+    background: #753b6b;
 }
 
 @media (max-width: 640px) {
