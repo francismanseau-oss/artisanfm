@@ -290,16 +290,27 @@ html.privacy-lecture .privacy-doc [id^="appel-"] {
     max-width: calc(100vw - 5.4rem);
     margin: 0;
     padding: 0.45rem 0.9rem;
-    border-radius: var(--btn-rayon, var(--rayon, 1.25rem));
-    border: 1px solid rgba(54, 29, 50, 0.16);
-    background: #361d32;
+    border-radius: var(--btn-rayon, 8px);
+    border: 1px solid var(--btn-border, #6b3153);
+    background: var(--btn-relief);
     color: #ffffff;
     font-family: var(--display, "Segoe UI", sans-serif);
     font-size: 0.88rem;
     font-weight: 700;
     line-height: 1.2;
     cursor: pointer;
-    box-shadow: 0 12px 28px rgba(54, 29, 50, 0.18);
+    box-shadow: none;
+    transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.privacy-return-read:hover {
+    background: var(--btn-relief-hover);
+    box-shadow: none;
+}
+
+.privacy-return-read:active {
+    background: var(--btn-relief-active);
+    box-shadow: none;
 }
 
 .privacy-return-read:focus-visible,
@@ -324,19 +335,28 @@ html.privacy-lecture .privacy-doc [id^="appel-"] {
     height: 2.55rem;
     margin: 0;
     padding: 0;
-    border-radius: 999px;
-    border: 1px solid var(--bord-tech);
-    background: rgba(117, 59, 107, 0.92);
-    color: #ffffff;
+    border-radius: 50%;
+    border: none;
+    background: var(--circle-control-bg, var(--btn-relief));
+    color: var(--circle-control-icon, #ffffff);
     font-size: 1.15rem;
     font-weight: 700;
     line-height: 1;
     cursor: pointer;
-    box-shadow: 0 12px 28px rgba(54, 29, 50, 0.18);
+    box-shadow: none;
+    transition: background 0.15s ease, color 0.15s ease;
 }
 
 .privacy-back-top:hover {
-    background: #753b6b;
+    background: var(--circle-control-bg-hover, var(--btn-relief-hover));
+    color: var(--circle-control-icon, #ffffff);
+    box-shadow: none;
+}
+
+.privacy-back-top:active {
+    background: var(--circle-control-bg-active, var(--btn-relief-active));
+    color: var(--circle-control-icon, #ffffff);
+    box-shadow: none;
 }
 
 @media (max-width: 640px) {

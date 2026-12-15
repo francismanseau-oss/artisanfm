@@ -71,29 +71,23 @@
     );
     --btn-relief-shadow: none;
     --btn-relief-shadow-hover: none;
-    /* Commandes circulaires — même famille aubergine */
-    --circle-control-bg: linear-gradient(
-        180deg,
-        #87507c 0%,
-        #6a3662 35%,
-        #5c2d54 70%,
-        #482442 100%
-    );
-    --circle-control-bg-hover: linear-gradient(
-        180deg,
-        #96608b 0%,
-        #784072 35%,
-        #6a3662 70%,
-        #542a4e 100%
-    );
-    --circle-control-shadow: 0 8px 16px -2px rgba(72, 36, 66, 0.3);
-    --circle-control-shadow-hover: 0 10px 20px -2px rgba(72, 36, 66, 0.36);
+    /*
+     * Commandes circulaires — même bombé 3D officiel que les boutons rectangulaires.
+     * Forme = border-radius 50 % (pas --btn-rayon). Pas d’ombre grise, pas de tranche.
+     */
+    --circle-control-bg: var(--btn-relief);
+    --circle-control-bg-hover: var(--btn-relief-hover);
+    --circle-control-bg-active: var(--btn-relief-active);
+    --circle-control-shadow: none;
+    --circle-control-shadow-hover: none;
     --circle-control-icon: #ffffff;
     /* Alias historiques / composants */
     --circle-relief-player: var(--circle-control-bg);
     --circle-relief-player-hover: var(--circle-control-bg-hover);
+    --circle-relief-player-active: var(--circle-control-bg-active);
     --header-circle-bg: var(--circle-control-bg);
     --header-circle-bg-hover: var(--circle-control-bg-hover);
+    --header-circle-bg-active: var(--circle-control-bg-active);
     --header-circle-shadow: var(--circle-control-shadow);
     --header-circle-shadow-hover: var(--circle-control-shadow-hover);
     /* Hauteur de référence desktop (~90 px) ; l’en-tête peut grandir (ex. 2 lignes) */
@@ -291,19 +285,25 @@ body.theme-lumineux .nav-toggle {
     font: inherit;
     color: var(--circle-control-icon);
     cursor: pointer;
-    box-shadow: var(--circle-control-shadow);
+    box-shadow: none;
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
     flex: 0 0 auto;
     position: relative;
     z-index: 2;
-    transition: background 0.2s ease, box-shadow 0.2s ease, color 0.2s ease;
+    transition: background 0.15s ease, color 0.15s ease;
 }
 
 body.theme-lumineux .nav-toggle:hover {
     background: var(--circle-control-bg-hover);
     color: var(--circle-control-icon);
-    box-shadow: var(--circle-control-shadow-hover);
+    box-shadow: none;
+}
+
+body.theme-lumineux .nav-toggle:active {
+    background: var(--circle-control-bg-active);
+    color: var(--circle-control-icon);
+    box-shadow: none;
 }
 
 body.theme-lumineux .nav-toggle__bars {
@@ -843,7 +843,7 @@ a.site-page-arrow:hover {
     outline-offset: 4px;
 }
 
-/* Exception circulaire 1 — remonter en haut (même relief que Play Media Player) */
+/* Exception circulaire 1 — remonter en haut (bombé 3D officiel) */
 .site-back-top {
     position: fixed;
     right: max(0.85rem, env(safe-area-inset-right, 0px));
@@ -863,14 +863,20 @@ a.site-page-arrow:hover {
     font-weight: 700;
     line-height: 1;
     cursor: pointer;
-    box-shadow: var(--circle-control-shadow);
-    transition: opacity 0.2s ease, transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+    box-shadow: none;
+    transition: opacity 0.2s ease, background 0.15s ease, color 0.15s ease;
 }
 
 .site-back-top:hover {
     background: var(--circle-control-bg-hover);
     color: var(--circle-control-icon);
-    box-shadow: var(--circle-control-shadow-hover);
+    box-shadow: none;
+}
+
+.site-back-top:active {
+    background: var(--circle-control-bg-active);
+    color: var(--circle-control-icon);
+    box-shadow: none;
 }
 
 .site-back-top[hidden] {

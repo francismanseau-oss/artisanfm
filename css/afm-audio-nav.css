@@ -1,6 +1,6 @@
 /* Mini bouton musique — un seul exemplaire ; emplacement selon largeur */
 
-/* Exception circulaire 3 — Play/Pause en-tête (même relief / icône blanche que le Play lecteur) */
+/* Exception circulaire 3 — Play/Pause en-tête (bombé 3D officiel) */
 .afm-nav-audio {
     display: inline-flex;
     align-items: center;
@@ -16,16 +16,22 @@
     font-size: 0.78rem;
     line-height: 1;
     cursor: pointer;
-    box-shadow: var(--circle-control-shadow, var(--header-circle-shadow));
+    box-shadow: none;
     flex: 0 0 auto;
-    transition: background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+    transition: background 0.15s ease, color 0.15s ease;
     -webkit-tap-highlight-color: transparent;
 }
 
 .afm-nav-audio:hover {
     background: var(--circle-control-bg-hover, var(--header-circle-bg-hover));
     color: var(--circle-control-icon, #ffffff);
-    box-shadow: var(--circle-control-shadow-hover, var(--header-circle-shadow-hover));
+    box-shadow: none;
+}
+
+.afm-nav-audio:active {
+    background: var(--circle-control-bg-active, var(--header-circle-bg-active, var(--btn-relief-active)));
+    color: var(--circle-control-icon, #ffffff);
+    box-shadow: none;
 }
 
 .afm-nav-audio:focus:not(:focus-visible) {
