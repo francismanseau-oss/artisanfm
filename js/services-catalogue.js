@@ -476,12 +476,12 @@
         var category = filterSelect ? filterSelect.value : "";
         var counts = familyNameCounts();
         var labels = departmentLabels();
-        familySelect.innerHTML = '<option value="">Toutes les sous-familles</option>';
+        familySelect.innerHTML = '<option value="">Sous-familles</option>';
         (data.sousFamilles || []).forEach(function (family) {
             if (category && family.category !== category) return;
             var opt = document.createElement("option");
             opt.value = family.nom;
-            /* Suffixe département seulement si « Tous les départements » :
+            /* Suffixe département seulement si aucun département n’est choisi :
                un filtre département actif rend déjà le contexte explicite. */
             opt.textContent = (!category && counts[family.nom] > 1)
                 ? family.nom + " — " + (labels[family.category] || family.category)
@@ -504,7 +504,7 @@
     function fillFilters() {
         if (!filterSelect || !data) return;
         var current = filterSelect.value;
-        filterSelect.innerHTML = '<option value="">Tous les départements</option>';
+        filterSelect.innerHTML = '<option value="">Départements</option>';
         data.categories.forEach(function (c) {
             var opt = document.createElement("option");
             opt.value = c.id;

@@ -656,10 +656,23 @@ body.page-prototype-atelier .accueil-audio__vol {
         margin-top: 0.75rem;
     }
 
-    .atelier-proto__explore-form .accueil-recherche__input,
-    .atelier-proto__explore-form .accueil-recherche__select,
-    .atelier-proto__explore-form .accueil-recherche__submit {
+    /* Mobile : pas de loupe 3D — le champ prend toute la largeur ; Entrée/Recherche du clavier suffit.
+       Spécificité > body.theme-lumineux .btn (inline-flex). */
+    body.theme-lumineux .atelier-proto__explore-form .accueil-recherche__row--query {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    body.theme-lumineux .atelier-proto__explore-form .accueil-recherche__submit {
+        display: none;
+    }
+
+    body.theme-lumineux .atelier-proto__explore-form .accueil-recherche__input,
+    body.theme-lumineux .atelier-proto__explore-form .accueil-recherche__select {
         min-height: 3rem;
+    }
+
+    body.theme-lumineux .atelier-proto__explore-form .accueil-recherche__input {
+        width: 100%;
     }
 
     /* Stores présentation : titre + flèche, fermés via JS */

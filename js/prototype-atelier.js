@@ -32,7 +32,7 @@
         Array.prototype.forEach.call(catFamily.options, function (opt) {
             var clone = document.createElement("option");
             clone.value = opt.value;
-            clone.textContent = opt.textContent;
+            clone.textContent = opt.value ? opt.textContent : "Sous-familles";
             exploreFamily.appendChild(clone);
         });
         exploreFamily.disabled = catFamily.disabled;
@@ -90,7 +90,7 @@
                 Array.prototype.forEach.call(catFilter.options, function (opt) {
                     var clone = document.createElement("option");
                     clone.value = opt.value;
-                    clone.textContent = opt.value ? opt.textContent : "Département";
+                    clone.textContent = opt.value ? opt.textContent : "Départements";
                     exploreDept.appendChild(clone);
                 });
                 exploreDept.value = keep || "";
