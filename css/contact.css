@@ -493,6 +493,16 @@ body.page-contact.theme-lumineux .contact-panel__help a {
     color: var(--profond);
 }
 
+.contact-panel__signal-platform-label {
+    margin-top: 0.55rem;
+    font-weight: 600;
+}
+
+.contact-panel__signal-platform-links {
+    margin-top: 0.12rem;
+    white-space: nowrap;
+}
+
 body.page-contact.theme-lumineux .contact-panel__signal-help a {
     color: var(--profond);
     text-decoration: underline;
