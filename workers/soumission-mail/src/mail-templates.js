@@ -195,46 +195,35 @@ export function formatReceivedAtQuebec(isoOrDate) {
   return parts.day + " " + parts.month + " " + parts.year + " à " + hour + " h " + parts.minute;
 }
 
-function offerDisplayLabel(cond) {
-  const full = String(
-    (cond && (cond.serviceLabel || cond.publicTitle)) || ""
-  ).trim();
-  if (!full) return "Offre en cours";
-  if (/^adaptation mobile/i.test(full)) return "Adaptation mobile de sites Web";
-  return full;
-}
+const PROMO_PENDING_LINE =
+  "Adaptation mobile de sites Web — 40 % de rabais (sous réserve de validation).";
+
+const PROMO_FREETEXT_HINT =
+  "Mention possible d’adaptation mobile dans le texte libre — à vérifier à l’interne (aucun rabais confirmé).";
+
+const PROMO_MIXED_NOTE =
+  "Le rabais concerne exclusivement les travaux d’adaptation mobile admissibles, et non l’ensemble du projet.";
 
 /**
- * Ligne promotionnelle lisible (sans JSON, sans facteurs de facturation).
- * Ex. « Adaptation mobile de sites Web — 40 % de rabais (à valider) »
+ * Contenu promotion pour le courriel (HTML/texte).
+ * Aucun tarif promo, facteur de facturation, JSON ou ID technique.
  */
-function promoHumanLine(record) {
-  if (!record || !record.promotionId) return "";
-  const cond = record.conditions || {};
-  const label = offerDisplayLabel(cond);
-  const pct =
-    record.discountPercent != null
-      ? Number(record.discountPercent)
-      : cond.discountPercent != null
-        ? Number(cond.discountPercent)
-        : null;
-  const rates = [];
-  if (cond.regularRate) rates.push("tarif régulier " + String(cond.regularRate));
-  if (cond.promoRate) rates.push("tarif promo " + String(cond.promoRate));
-  const statusRaw = String(record.stateLabel || "").trim();
-  const status = statusRaw ? statusRaw.toLocaleLowerCase("fr-CA") : "";
-
-  let line = label;
-  if (pct != null && !Number.isNaN(pct)) {
-    line += " — " + pct + " % de rabais";
+function promoMailContent(record) {
+  if (!record) return null;
+  const mode = String(record.mailPromoMode || "").trim();
+  if (mode === "eligible_pending") {
+    const mixed =
+      Array.isArray(record.nonEligibleMatchedIds) &&
+      record.nonEligibleMatchedIds.length > 0;
+    return {
+      line: PROMO_PENDING_LINE,
+      note: mixed ? PROMO_MIXED_NOTE : "",
+    };
   }
-  if (status) {
-    line += " (" + status + ")";
+  if (mode === "freetext_hint") {
+    return { line: PROMO_FREETEXT_HINT, note: "" };
   }
-  if (rates.length) {
-    line += ". " + rates.join(" · ");
-  }
-  return line;
+  return null;
 }
 
 function shellOpen(title, preheader) {
@@ -477,17 +466,11 @@ function buildBudgetHtml(data) {
 }
 
 function buildPromotionHtml(data) {
-  const record = data.promotionRecord || null;
-  const line = promoHumanLine(record);
-  if (!line) {
-    return plainBlock("Aucune promotion applicable à cette demande.");
-  }
-  let html = plainBlock(escapeHtml(line));
-  const exclusive = String(
-    (record && record.conditions && record.conditions.exclusiveText) || ""
-  ).trim();
-  if (exclusive) {
-    html += mutedNote(exclusive);
+  const content = promoMailContent(data.promotionRecord || null);
+  if (!content) return "";
+  let html = plainBlock(escapeHtml(content.line));
+  if (content.note) {
+    html += mutedNote(content.note);
   }
   return html;
 }
@@ -539,15 +522,9 @@ function buildAttachmentsHtml(data) {
   return section("Images jointes", plainBlock(nl2br(attachmentsSummary(data.attachments))));
 }
 
-export function buildInternalHtml(data) {
-  data = data || {};
+/** Carte de détails partagée (courriel interne + confirmation client). */
+function buildRequestDetailHtml(data) {
   return (
-    shellOpen("Nouvelle demande d’évaluation", internalSubject(data)) +
-    headerBlock(
-      "Artisan FM",
-      "Nouvelle demande d’évaluation",
-      "Formulaire d’évaluation"
-    ) +
     section("Coordonnées du client", buildCoordsHtml(data)) +
     section("Besoins exprimés", buildNeedHtml(data)) +
     section("Projet et appareils concernés", buildProjectHtml(data)) +
@@ -556,16 +533,12 @@ export function buildInternalHtml(data) {
     section("Budget indicatif", buildBudgetHtml(data)) +
     section("Promotion applicable", buildPromotionHtml(data)) +
     section("Date de réception", buildReceptionHtml(data)) +
-    buildAttachmentsHtml(data) +
-    shellClose()
+    buildAttachmentsHtml(data)
   );
 }
 
-export function buildInternalText(data) {
-  data = data || {};
+function buildRequestDetailText(data) {
   const lines = [];
-  lines.push(internalSubject(data));
-  lines.push("");
 
   lines.push("COORDONNÉES DU CLIENT");
   if (String(data.clientName || "").trim()) {
@@ -629,17 +602,13 @@ export function buildInternalText(data) {
   if (budget) lines.push(BUDGET_NOTE);
   lines.push("");
 
-  lines.push("PROMOTION APPLICABLE");
-  const offer = promoHumanLine(data.promotionRecord || null);
-  lines.push(offer || "Aucune promotion applicable à cette demande.");
-  const exclusive = String(
-    (data.promotionRecord &&
-      data.promotionRecord.conditions &&
-      data.promotionRecord.conditions.exclusiveText) ||
-      ""
-  ).trim();
-  if (offer && exclusive) lines.push(exclusive);
-  lines.push("");
+  const promoContent = promoMailContent(data.promotionRecord || null);
+  if (promoContent) {
+    lines.push("PROMOTION APPLICABLE");
+    lines.push(promoContent.line);
+    if (promoContent.note) lines.push(promoContent.note);
+    lines.push("");
+  }
 
   lines.push("DATE DE RÉCEPTION");
   const record = data.promotionRecord || null;
@@ -659,6 +628,25 @@ export function buildInternalText(data) {
   }
   lines.push("");
   return lines.join("\n");
+}
+
+export function buildInternalHtml(data) {
+  data = data || {};
+  return (
+    shellOpen("Nouvelle demande d’évaluation", internalSubject(data)) +
+    headerBlock(
+      "Artisan FM",
+      "Nouvelle demande d’évaluation",
+      "Formulaire d’évaluation"
+    ) +
+    buildRequestDetailHtml(data) +
+    shellClose()
+  );
+}
+
+export function buildInternalText(data) {
+  data = data || {};
+  return internalSubject(data) + "\n\n" + buildRequestDetailText(data);
 }
 
 export function buildClientConfirmHtml(data) {
@@ -693,6 +681,7 @@ export function buildClientConfirmHtml(data) {
     '<tr><td style="padding:18px 16px 18px 16px;">' +
     body +
     "</td></tr></table></td></tr>" +
+    buildRequestDetailHtml(data) +
     shellClose()
   );
 }
@@ -713,5 +702,6 @@ export function buildClientConfirmText(data) {
   lines.push("");
   lines.push("Artisan FM");
   lines.push("");
+  lines.push(buildRequestDetailText(data));
   return lines.join("\n");
 }

@@ -232,43 +232,29 @@
         );
     }
 
-    function offerDisplayLabel(cond) {
-        var full = String(
-            (cond && (cond.serviceLabel || cond.publicTitle)) || ""
-        ).trim();
-        if (!full) return "Offre en cours";
-        if (/^adaptation mobile/i.test(full)) {
-            return "Adaptation mobile de sites Web";
-        }
-        return full;
-    }
+    var PROMO_PENDING_LINE =
+        "Adaptation mobile de sites Web — 40 % de rabais (sous réserve de validation).";
+    var PROMO_FREETEXT_HINT =
+        "Mention possible d’adaptation mobile dans le texte libre — à vérifier à l’interne (aucun rabais confirmé).";
+    var PROMO_MIXED_NOTE =
+        "Le rabais concerne exclusivement les travaux d’adaptation mobile admissibles, et non l’ensemble du projet.";
 
-    function promoHumanLine(record) {
-        if (!record || !record.promotionId) return "";
-        var cond = record.conditions || {};
-        var label = offerDisplayLabel(cond);
-        var pct =
-            record.discountPercent != null
-                ? Number(record.discountPercent)
-                : cond.discountPercent != null
-                  ? Number(cond.discountPercent)
-                  : null;
-        var rates = [];
-        if (cond.regularRate) {
-            rates.push("tarif régulier " + String(cond.regularRate));
+    function promoMailContent(record) {
+        if (!record) return null;
+        var mode = String(record.mailPromoMode || "").trim();
+        if (mode === "eligible_pending") {
+            var mixed =
+                Array.isArray(record.nonEligibleMatchedIds) &&
+                record.nonEligibleMatchedIds.length > 0;
+            return {
+                line: PROMO_PENDING_LINE,
+                note: mixed ? PROMO_MIXED_NOTE : ""
+            };
         }
-        if (cond.promoRate) {
-            rates.push("tarif promo " + String(cond.promoRate));
+        if (mode === "freetext_hint") {
+            return { line: PROMO_FREETEXT_HINT, note: "" };
         }
-        var statusRaw = String(record.stateLabel || "").trim();
-        var status = statusRaw ? statusRaw.toLocaleLowerCase("fr-CA") : "";
-        var line = label;
-        if (pct != null && !isNaN(pct)) {
-            line += " — " + pct + " % de rabais";
-        }
-        if (status) line += " (" + status + ")";
-        if (rates.length) line += ". " + rates.join(" · ");
-        return line;
+        return null;
     }
 
     function shellOpen(title, preheader) {
@@ -508,17 +494,10 @@
     }
 
     function buildPromotionHtml(data) {
-        var record = data.promotionRecord || null;
-        var line = promoHumanLine(record);
-        if (!line) {
-            return plainBlock("Aucune promotion applicable à cette demande.");
-        }
-        var html = plainBlock(escapeHtml(line));
-        var exclusive = String(
-            (record && record.conditions && record.conditions.exclusiveText) ||
-                ""
-        ).trim();
-        if (exclusive) html += mutedNote(exclusive);
+        var content = promoMailContent(data.promotionRecord || null);
+        if (!content) return "";
+        var html = plainBlock(escapeHtml(content.line));
+        if (content.note) html += mutedNote(content.note);
         return html;
     }
 
@@ -585,6 +564,13 @@
                 "Nouvelle demande d’évaluation",
                 "Formulaire d’évaluation"
             ) +
+            buildRequestDetailHtml(data, attachHtml) +
+            shellClose()
+        );
+    }
+
+    function buildRequestDetailHtml(data, attachHtml) {
+        return (
             section("Coordonnées du client", buildCoordsHtml(data)) +
             section("Besoins exprimés", buildNeedHtml(data)) +
             section("Projet et appareils concernés", buildProjectHtml(data)) +
@@ -593,16 +579,13 @@
             section("Budget indicatif", buildBudgetHtml(data)) +
             section("Promotion applicable", buildPromotionHtml(data)) +
             section("Date de réception", buildReceptionHtml(data)) +
-            attachHtml +
-            shellClose()
+            (attachHtml || "")
         );
     }
 
-    function buildText(data) {
+    function buildRequestDetailText(data) {
         data = data || {};
         var lines = [];
-        lines.push(internalSubject(data));
-        lines.push("");
         lines.push("COORDONNÉES DU CLIENT");
         if (String(data.clientName || "").trim()) {
             lines.push("Nom : " + data.clientName.trim());
@@ -656,10 +639,13 @@
         lines.push(budget || "—");
         if (budget) lines.push(BUDGET_NOTE);
         lines.push("");
-        lines.push("PROMOTION APPLICABLE");
-        var offer = promoHumanLine(data.promotionRecord);
-        lines.push(offer || "Aucune promotion applicable à cette demande.");
-        lines.push("");
+        var promoContent = promoMailContent(data.promotionRecord);
+        if (promoContent) {
+            lines.push("PROMOTION APPLICABLE");
+            lines.push(promoContent.line);
+            if (promoContent.note) lines.push(promoContent.note);
+            lines.push("");
+        }
         lines.push("DATE DE RÉCEPTION");
         lines.push(
             formatReceivedAtQuebec(
@@ -674,6 +660,11 @@
         );
         lines.push("");
         return lines.join("\n");
+    }
+
+    function buildText(data) {
+        data = data || {};
+        return internalSubject(data) + "\n\n" + buildRequestDetailText(data);
     }
 
     function buildClientConfirmHtml(data) {
@@ -695,6 +686,23 @@
             '<p style="margin:0;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.55;color:' +
             COLORS.ink +
             ';"><strong>Artisan FM</strong></p>';
+        var attachHtml = "";
+        if (Array.isArray(data.attachments) && data.attachments.length) {
+            var names = data.attachments
+                .map(function (item, i) {
+                    return (
+                        "- " +
+                        String(
+                            (item && item.filename) || "image-" + (i + 1)
+                        ).trim()
+                    );
+                })
+                .join("\n");
+            attachHtml = section(
+                "Images jointes",
+                plainBlock(nl2br(data.attachments.length + " image(s).\n" + names))
+            );
+        }
         return (
             shellOpen(clientSubject(), clientSubject()) +
             headerBlock("Artisan FM", "Demande d’évaluation reçue", "") +
@@ -707,6 +715,7 @@
             '<tr><td style="padding:18px 16px 18px 16px;">' +
             body +
             "</td></tr></table></td></tr>" +
+            buildRequestDetailHtml(data, attachHtml) +
             shellClose()
         );
     }
@@ -727,6 +736,7 @@
         lines.push("");
         lines.push("Artisan FM");
         lines.push("");
+        lines.push(buildRequestDetailText(data));
         return lines.join("\n");
     }
 
