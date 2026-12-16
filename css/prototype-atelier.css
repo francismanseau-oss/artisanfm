@@ -134,6 +134,23 @@ body.page-prototype-atelier .catalogue-meta-row {
     margin-top: 0.15rem;
 }
 
+body.page-prototype-atelier .catalogue-meta-row--with-hub {
+    margin-top: 0.45rem;
+}
+
+/* Largeur intermédiaire : éviter le serrage compteur / bouton / panier */
+@media (min-width: 981px) and (max-width: 1180px) {
+    body.page-prototype-atelier .catalogue-meta-row--with-hub {
+        column-gap: 1.15rem;
+    }
+
+    body.page-prototype-atelier .catalogue-hub-btn {
+        font-size: 0.92rem;
+        padding-left: 0.95rem;
+        padding-right: 0.95rem;
+    }
+}
+
 /* 24 px entre pagination et « Besoin particulier ? » */
 body.page-prototype-atelier .services-footer-cta {
     margin-top: 24px;
@@ -651,6 +668,40 @@ body.page-prototype-atelier .accueil-audio__vol {
     body.page-prototype-atelier .catalogue-search,
     body.page-prototype-atelier .catalogue-filter-wrap {
         display: none;
+    }
+
+    /* Bouton Catalogue : pleine largeur sous Sous-familles, puis compteur | panier */
+    body.page-prototype-atelier .catalogue-meta-row--with-hub {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        grid-template-areas:
+            "hub hub"
+            "meta cart";
+        align-items: center;
+        column-gap: 0.85rem;
+        row-gap: 0.75rem;
+        margin-top: 0.55rem;
+    }
+
+    body.page-prototype-atelier .catalogue-hub-btn {
+        grid-area: hub;
+        justify-self: stretch;
+        width: 100%;
+        max-width: none;
+        min-height: 2.95rem;
+        padding-top: 0.7rem;
+        padding-bottom: 0.7rem;
+        white-space: normal;
+    }
+
+    body.page-prototype-atelier .catalogue-meta-row--with-hub .catalogue-meta {
+        grid-area: meta;
+        justify-self: start;
+    }
+
+    body.page-prototype-atelier .catalogue-meta-row--with-hub .catalogue-cart-btn {
+        grid-area: cart;
+        justify-self: end;
     }
 
     .atelier-proto__explore-form {

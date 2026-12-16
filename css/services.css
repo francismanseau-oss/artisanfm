@@ -595,6 +595,34 @@ body.page-services.theme-lumineux main#contenu {
     gap: 0.45rem 0.85rem;
 }
 
+/* Accueil — compteur | Catalogue de services | Panier */
+.catalogue-meta-row--with-hub {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: center;
+    column-gap: clamp(1rem, 3vw, 2rem);
+    row-gap: 0.65rem;
+}
+
+.catalogue-meta-row--with-hub .catalogue-meta {
+    justify-self: start;
+    min-width: 0;
+}
+
+.catalogue-hub-btn {
+    justify-self: center;
+    width: max-content;
+    max-width: 100%;
+    box-sizing: border-box;
+    text-align: center;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.catalogue-meta-row--with-hub .catalogue-cart-btn {
+    justify-self: end;
+}
+
 .catalogue-meta {
     display: flex;
     flex-wrap: wrap;
@@ -1199,4 +1227,87 @@ body.page-services.theme-lumineux main#contenu {
     margin-top: 0.25rem;
     color: var(--profond-soft);
     font-weight: 500;
+}
+
+/* ——— Catalogue de services — liste des 10 départements ——— */
+
+body.page-catalogue-hub.theme-lumineux main#contenu.departement-page {
+    width: min(var(--page), 100%);
+    margin: 0 auto;
+    padding: 1.15rem clamp(0.75rem, 2vw, 1.15rem) 3.25rem;
+    box-sizing: border-box;
+    gap: 1rem;
+}
+
+@media (max-width: 720px) {
+    body.page-catalogue-hub.theme-lumineux main#contenu.departement-page {
+        padding-left: var(--afm-read-inline, 1.6rem);
+        padding-right: var(--afm-read-inline, 1.6rem);
+    }
+}
+
+.catalogue-dept-list {
+    display: flex;
+    flex-direction: column;
+    margin: 0.35rem 0 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid rgba(54, 29, 50, 0.12);
+}
+
+.catalogue-dept-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.85rem 1.1rem;
+    min-height: 3.15rem;
+    padding: 0.95rem 0.15rem 0.95rem 0;
+    border-bottom: 1px solid rgba(54, 29, 50, 0.12);
+    color: var(--profond);
+    font-family: var(--display);
+    font-size: clamp(1.02rem, 2.2vw, 1.18rem);
+    font-weight: 600;
+    line-height: 1.35;
+    text-align: left;
+    text-decoration: none;
+    -webkit-tap-highlight-color: transparent;
+    transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+.catalogue-dept-row:hover,
+.catalogue-dept-row:focus-visible {
+    color: var(--azur-vif, #753b6b);
+}
+
+.catalogue-dept-row:focus:not(:focus-visible) {
+    outline: none;
+}
+
+.catalogue-dept-row:focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 2px;
+    border-radius: 0.35rem;
+}
+
+.catalogue-dept-row__label {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.catalogue-dept-row__chevron {
+    flex: 0 0 auto;
+    color: var(--azur-vif, #753b6b);
+    font-size: 1.35rem;
+    font-weight: 500;
+    line-height: 1;
+    opacity: 0.85;
+}
+
+@media (max-width: 720px) {
+    .catalogue-dept-row {
+        min-height: 3.35rem;
+        padding-top: 1.05rem;
+        padding-bottom: 1.05rem;
+        font-size: 1.06rem;
+    }
 }

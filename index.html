@@ -31,8 +31,8 @@
     <link rel="stylesheet" href="css/theme-lumineux.css?v=footer-clear-1">
     <link rel="stylesheet" href="css/accueil.css?v=circle3d-1">
     <link rel="stylesheet" href="css/afm-audio-nav.css?v=header-prop-1">
-    <link rel="stylesheet" href="css/services.css?v=aubergine-2">
-    <link rel="stylesheet" href="css/prototype-atelier.css?v=footer-clear-1">
+    <link rel="stylesheet" href="css/services.css?v=catalogue-hub-1">
+    <link rel="stylesheet" href="css/prototype-atelier.css?v=catalogue-hub-1">
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -179,6 +179,7 @@
         <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><span class="nav-toggle__bars" aria-hidden="true"><span></span><span></span><span></span></span></button>
         <nav class="site-nav" id="site-nav" data-root="" data-active="atelier" aria-label="Navigation principale">
             <a href="/" aria-current="page">L'Atelier</a>
+            <a href="/services/departements/">Catalogue</a>
             <a href="/evaluation/">Évaluation</a>
             <a href="/realisations/">Réalisations</a>
             <a href="/a-propos/">À propos</a>
@@ -264,10 +265,11 @@
                             </div>
                         </div>
                         <button type="button" class="catalogue-back" data-catalogue-back hidden>Retour au catalogue</button>
-                        <div class="catalogue-meta-row">
+                        <div class="catalogue-meta-row catalogue-meta-row--with-hub">
                             <div class="catalogue-meta" aria-live="polite">
                                 <span data-catalogue-count>Chargement…</span>
                             </div>
+                            <a class="btn btn-primary catalogue-hub-btn" href="/services/departements/">Catalogue de services</a>
                             <button
                                 type="button"
                                 class="catalogue-cart-btn"
@@ -435,7 +437,7 @@
     </footer>
 
     <script src="js/afm-audio.js?v=music-stats-1"></script>
-    <script src="js/nav.js?v=page-order-eval-1"></script>
+    <script src="js/nav.js?v=catalogue-hub-1"></script>
     <script src="js/catalogue-recherche.js?v=mobile-1" defer></script>
     <script src="js/services-catalogue.js?v=search-labels-2" defer></script>
     <script src="js/accueil-audio.js?v=audio-persist-3"></script>
