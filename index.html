@@ -32,7 +32,7 @@
     <link rel="stylesheet" href="css/accueil.css?v=circle3d-1">
     <link rel="stylesheet" href="css/afm-audio-nav.css?v=header-prop-1">
     <link rel="stylesheet" href="css/services.css?v=cart-count-promo-2">
-    <link rel="stylesheet" href="css/prototype-atelier.css?v=dept-afm-select-1">
+    <link rel="stylesheet" href="css/prototype-atelier.css?v=family-afm-select-1">
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -225,9 +225,11 @@
                                 </select>
                             </div>
                             <label class="accueil-recherche__sr" for="atelier-explore-famille">Sous-familles</label>
-                            <select id="atelier-explore-famille" class="accueil-recherche__select" name="sousFamille" aria-label="Sous-familles" data-atelier-famille disabled>
-                                <option value="">Sous-familles</option>
-                            </select>
+                            <div class="accueil-recherche__afm-select">
+                                <select id="atelier-explore-famille" class="accueil-recherche__select accueil-recherche__select--native" name="sousFamille" aria-label="Sous-familles" data-atelier-famille disabled>
+                                    <option value="">Sous-familles</option>
+                                </select>
+                            </div>
                         </div>
                     </form>
                 </div>
@@ -451,7 +453,7 @@
     <script src="js/promotions-config.js?v=promo-stat-1"></script>
     <script src="js/accueil-offre-config.js?v=promo-stat-1"></script>
     <script src="js/accueil-offre.js?v=promo-stat-1"></script>
-    <script src="js/prototype-atelier.js?v=dept-afm-select-1" defer></script>
+    <script src="js/prototype-atelier.js?v=family-afm-select-1" defer></script>
     <script src="js/consent-analytics.js?v=analytics-local-2" defer></script>
 </body>
 </html>

@@ -909,7 +909,7 @@ body.page-prototype-atelier .accueil-audio__vol {
     }
 }
 
-/* ——— Menu custom Départements (évite le picker natif Android) ——— */
+/* ——— Menus custom Départements / Sous-familles (évite le picker natif Android) ——— */
 .accueil-recherche__afm-select {
     position: relative;
     display: block;
@@ -970,6 +970,11 @@ body.page-prototype-atelier .accueil-audio__vol {
 
 .accueil-recherche__afm-trigger:focus:not(:focus-visible) {
     outline: none;
+}
+
+.accueil-recherche__afm-trigger:disabled {
+    cursor: not-allowed;
+    opacity: 0.62;
 }
 
 .accueil-recherche__afm-list {
