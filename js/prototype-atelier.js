@@ -25,6 +25,173 @@
     var catFilter = catalogueRoot.querySelector("[data-catalogue-filter]");
     var catFamily = catalogueRoot.querySelector("[data-catalogue-family]");
 
+    /* Menu custom Départements — évite le picker natif Android */
+    var deptSelectUi = null;
+
+    function closeDeptSelect() {
+        if (!deptSelectUi) return;
+        deptSelectUi.trigger.setAttribute("aria-expanded", "false");
+        deptSelectUi.list.hidden = true;
+        deptSelectUi.wrap.classList.remove("is-open", "is-drop-up");
+    }
+
+    function positionDeptList() {
+        if (!deptSelectUi || deptSelectUi.list.hidden) return;
+        var trigger = deptSelectUi.trigger;
+        var list = deptSelectUi.list;
+        var wrap = deptSelectUi.wrap;
+        var rect = trigger.getBoundingClientRect();
+        var gap = 8;
+        var spaceBelow = Math.max(0, window.innerHeight - rect.bottom - gap);
+        var spaceAbove = Math.max(0, rect.top - gap);
+        var preferUp = spaceAbove > spaceBelow && spaceBelow < 160;
+        var available = preferUp ? spaceAbove : spaceBelow;
+        var maxHeight = Math.max(120, Math.min(280, available));
+        list.style.maxHeight = maxHeight + "px";
+        wrap.classList.toggle("is-drop-up", preferUp);
+    }
+
+    function syncDeptSelect() {
+        if (!deptSelectUi || !exploreDept) return;
+        var trigger = deptSelectUi.trigger;
+        var list = deptSelectUi.list;
+        var selected = exploreDept.options[exploreDept.selectedIndex];
+        var label = selected ? String(selected.textContent || "").trim() : "";
+        var empty = !exploreDept.value;
+        trigger.textContent = label || "Départements";
+        trigger.setAttribute("data-placeholder", empty ? "true" : "false");
+        list.innerHTML = "";
+        Array.prototype.forEach.call(exploreDept.options, function (option, index) {
+            var item = document.createElement("li");
+            item.setAttribute("role", "none");
+            var choice = document.createElement("button");
+            choice.type = "button";
+            choice.className = "accueil-recherche__afm-option";
+            choice.setAttribute("role", "option");
+            choice.setAttribute("aria-selected", index === exploreDept.selectedIndex ? "true" : "false");
+            choice.id = exploreDept.id + "-opt-" + index;
+            choice.textContent = option.textContent;
+            choice.addEventListener("click", function () {
+                exploreDept.selectedIndex = index;
+                exploreDept.dispatchEvent(new Event("change", { bubbles: true }));
+                closeDeptSelect();
+                trigger.focus();
+            });
+            item.appendChild(choice);
+            list.appendChild(item);
+        });
+        var selectedOpt = list.querySelector('[aria-selected="true"]');
+        if (selectedOpt) trigger.setAttribute("aria-activedescendant", selectedOpt.id);
+        else trigger.removeAttribute("aria-activedescendant");
+    }
+
+    function initDeptSelect() {
+        if (!exploreDept || exploreDept.dataset.afmSelectReady === "1") return;
+        var wrap = exploreDept.closest(".accueil-recherche__afm-select");
+        if (!wrap) return;
+        exploreDept.dataset.afmSelectReady = "1";
+        exploreDept.setAttribute("tabindex", "-1");
+        exploreDept.setAttribute("aria-hidden", "true");
+
+        var trigger = document.createElement("button");
+        trigger.type = "button";
+        trigger.className = "accueil-recherche__afm-trigger";
+        trigger.id = exploreDept.id + "-trigger";
+        trigger.setAttribute("aria-haspopup", "listbox");
+        trigger.setAttribute("aria-expanded", "false");
+        trigger.setAttribute("aria-label", "Départements");
+
+        var list = document.createElement("ul");
+        list.className = "accueil-recherche__afm-list";
+        list.id = exploreDept.id + "-list";
+        list.setAttribute("role", "listbox");
+        list.setAttribute("aria-label", "Départements");
+        list.hidden = true;
+
+        trigger.setAttribute("aria-controls", list.id);
+        var labelEl = document.querySelector('label[for="' + exploreDept.id + '"]');
+        if (labelEl) {
+            if (!labelEl.id) labelEl.id = exploreDept.id + "-label";
+            trigger.setAttribute("aria-labelledby", labelEl.id);
+        }
+
+        wrap.appendChild(trigger);
+        wrap.appendChild(list);
+        deptSelectUi = { wrap: wrap, trigger: trigger, list: list };
+
+        trigger.addEventListener("click", function () {
+            var open = trigger.getAttribute("aria-expanded") === "true";
+            closeDeptSelect();
+            if (!open) {
+                trigger.setAttribute("aria-expanded", "true");
+                list.hidden = false;
+                wrap.classList.add("is-open");
+                positionDeptList();
+                var selected =
+                    list.querySelector('[aria-selected="true"]') ||
+                    list.querySelector(".accueil-recherche__afm-option");
+                if (selected) selected.focus();
+            }
+        });
+
+        trigger.addEventListener("keydown", function (event) {
+            if (event.key === "ArrowDown" || event.key === "Enter" || event.key === " ") {
+                event.preventDefault();
+                trigger.click();
+            }
+        });
+
+        list.addEventListener("keydown", function (event) {
+            var options = Array.prototype.slice.call(
+                list.querySelectorAll(".accueil-recherche__afm-option")
+            );
+            var index = options.indexOf(document.activeElement);
+            if (event.key === "Escape") {
+                event.preventDefault();
+                closeDeptSelect();
+                trigger.focus();
+            } else if (event.key === "ArrowDown") {
+                event.preventDefault();
+                (options[Math.min(options.length - 1, index + 1)] || options[0]).focus();
+            } else if (event.key === "ArrowUp") {
+                event.preventDefault();
+                (options[Math.max(0, index - 1)] || options[0]).focus();
+            } else if (event.key === "Home") {
+                event.preventDefault();
+                if (options[0]) options[0].focus();
+            } else if (event.key === "End") {
+                event.preventDefault();
+                if (options.length) options[options.length - 1].focus();
+            } else if (event.key === "Enter" || event.key === " ") {
+                event.preventDefault();
+                if (
+                    document.activeElement &&
+                    document.activeElement.classList.contains("accueil-recherche__afm-option")
+                ) {
+                    document.activeElement.click();
+                }
+            }
+        });
+
+        exploreDept.addEventListener("change", syncDeptSelect);
+        document.addEventListener("click", function (event) {
+            if (!event.target.closest || !event.target.closest(".accueil-recherche__afm-select")) {
+                closeDeptSelect();
+            }
+        });
+        document.addEventListener("keydown", function (event) {
+            if (event.key === "Escape") closeDeptSelect();
+        });
+        window.addEventListener("resize", function () {
+            if (trigger.getAttribute("aria-expanded") === "true") positionDeptList();
+        });
+        window.addEventListener("scroll", function () {
+            if (trigger.getAttribute("aria-expanded") === "true") positionDeptList();
+        }, true);
+
+        syncDeptSelect();
+    }
+
     function syncFamilyOptions() {
         if (!exploreFamily || !catFamily) return;
         var previous = exploreFamily.value;
@@ -58,6 +225,8 @@
             catFamily.dispatchEvent(new Event("change", { bubbles: true }));
         }
     }
+
+    initDeptSelect();
 
     if (exploreQ) {
         exploreQ.addEventListener("input", pushToCatalogue);
@@ -94,6 +263,7 @@
                     exploreDept.appendChild(clone);
                 });
                 exploreDept.value = keep || "";
+                syncDeptSelect();
             }
             syncFamilyOptions();
             return;
