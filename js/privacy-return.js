@@ -43,10 +43,14 @@
 
   function applyReturn(target) {
     var links = document.querySelectorAll("[data-afm-privacy-back]");
+    var label = String(target.label || "").trim();
+    if (label && label.charAt(0) !== "←") {
+      label = "← " + label;
+    }
     var i;
     for (i = 0; i < links.length; i++) {
       links[i].setAttribute("href", target.href);
-      links[i].textContent = target.label;
+      links[i].textContent = label;
     }
   }
 

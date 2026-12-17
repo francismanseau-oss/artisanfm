@@ -219,34 +219,10 @@
     margin: 1.75rem auto 0;
 }
 
-.privacy-back__link {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.35rem;
-    min-height: 2.5rem;
-    padding: 0.35rem 0.15rem;
-    color: var(--privacy-navy);
-    font-family: var(--display, "Segoe UI", sans-serif);
-    font-size: 0.95rem;
-    font-weight: 700;
-    text-decoration: underline;
-    text-underline-offset: 0.16em;
-}
-
-.privacy-back__link::before {
-    content: "←";
-    color: var(--privacy-cyan);
-    text-decoration: none;
-}
-
-.privacy-back__link:hover {
-    color: #482442;
-}
-
-.privacy-back__link:focus-visible {
-    outline: 3px solid var(--privacy-cyan);
-    outline-offset: 3px;
-    border-radius: 4px;
+/* Retour : mêmes boutons 3D aubergine que le reste du site (.btn.btn-primary) */
+.privacy-back .btn {
+    min-height: 44px;
+    box-sizing: border-box;
 }
 
 /* Vue lecture (iframe depuis le formulaire) */
