@@ -70,6 +70,50 @@ body.page-prototype-atelier.theme-lumineux main#contenu {
     );
 }
 
+/* Cadre de présentation — sous l’en-tête, avant Explorez */
+.atelier-intro-card {
+    margin: 0 0 0.75rem;
+    padding: 0.85rem 1.05rem 0.95rem;
+    border-radius: 1.05rem;
+    border: 1px solid var(--bordure, #e7dbe2);
+    background: var(--blanc, #ffffff);
+    box-shadow: 0 10px 24px rgba(54, 29, 50, 0.06);
+    box-sizing: border-box;
+    text-align: center;
+}
+
+.atelier-intro-card__titre {
+    margin: 0 0 0.5rem;
+    font-family: var(--display);
+    font-weight: 700;
+    /* Légèrement au-dessus de .atelier-proto__explore-titre (max 1.42rem) */
+    font-size: clamp(1.28rem, 2.35vw, 1.55rem);
+    line-height: 1.28;
+    color: var(--marine, #361d32);
+    text-wrap: balance;
+}
+
+/* Coupure guidée mobile : après la virgule ; PC = une ligne si possible */
+.atelier-intro-card__br {
+    display: none;
+}
+
+.atelier-intro-card__texte {
+    margin: 0 auto;
+    max-width: 52ch;
+    font-family: var(--font, inherit);
+    font-weight: 500;
+    font-size: clamp(0.92rem, 1.25vw, 1.02rem);
+    line-height: 1.5;
+    color: var(--profond-soft, #5e4b5b);
+}
+
+.atelier-intro-card__texte--close {
+    margin-top: 0.55rem;
+    font-weight: 600;
+    color: var(--profond, #361d32);
+}
+
 /* En-tête catalogue style « Explorez » (surtout mobile) */
 .atelier-proto__explore-head {
     margin: 0 0 0.85rem;
@@ -87,6 +131,7 @@ body.page-prototype-atelier.theme-lumineux main#contenu {
     font-size: clamp(1.2rem, 2.1vw, 1.42rem);
     line-height: 1.28;
     color: var(--marine, #361d32);
+    text-align: center;
 }
 
 .atelier-proto__explore-sous {
@@ -96,6 +141,13 @@ body.page-prototype-atelier.theme-lumineux main#contenu {
     font-size: clamp(0.95rem, 1.3vw, 1.05rem);
     line-height: 1.45;
     color: var(--profond-soft, #5e4b5b);
+    text-align: center;
+}
+
+/* Champs / filtres : texte à gauche (PC + mobile) */
+.atelier-proto__explore-form,
+body.page-prototype-atelier .catalogue-controls {
+    text-align: left;
 }
 
 body.page-prototype-atelier .services-catalogue__title,
@@ -132,6 +184,23 @@ body.page-prototype-atelier .catalogue-controls {
 
 body.page-prototype-atelier .catalogue-meta-row {
     margin-top: 0.15rem;
+}
+
+body.page-prototype-atelier .catalogue-meta-row--with-hub {
+    margin-top: 0.45rem;
+}
+
+/* Largeur intermédiaire : éviter le serrage compteur / bouton / panier */
+@media (min-width: 981px) and (max-width: 1180px) {
+    body.page-prototype-atelier .catalogue-meta-row--with-hub {
+        column-gap: 1.15rem;
+    }
+
+    body.page-prototype-atelier .catalogue-hub-btn {
+        font-size: 0.92rem;
+        padding-left: 0.95rem;
+        padding-right: 0.95rem;
+    }
 }
 
 /* 24 px entre pagination et « Besoin particulier ? » */
@@ -524,8 +593,17 @@ body.page-prototype-atelier .accueil-audio__vol {
     }
 
     .atelier-proto__explore-head {
-        padding: 0.85rem 0.95rem;
-        margin-bottom: 0.75rem;
+        padding: 0.85rem 0.95rem 0.7rem;
+        /* Rapproche titre/sous-titre de la rangée recherche + filtres */
+        margin-bottom: 0.4rem;
+    }
+
+    body.page-prototype-atelier .catalogue-toolbar {
+        margin-top: 0;
+    }
+
+    body.page-prototype-atelier .catalogue-controls {
+        margin-top: 0;
     }
 
     body.page-prototype-atelier .accueil-audio,
@@ -618,32 +696,70 @@ body.page-prototype-atelier .accueil-audio__vol {
         display: none;
     }
 
-    .atelier-proto__explore-head {
+    .atelier-intro-card {
         order: 1;
+        margin-bottom: 0.45rem;
+        padding: 0.65rem 0.85rem 0.7rem;
     }
 
-    #services-catalogue {
+    .atelier-intro-card__titre {
+        margin-bottom: 0.4rem;
+        font-size: 1.32rem;
+        line-height: 1.25;
+    }
+
+    /* Motorola / mobile courant : « sans accroc. » sur sa ligne */
+    .atelier-intro-card__br {
+        display: block;
+    }
+
+    .atelier-intro-card__texte {
+        max-width: none;
+        font-size: 0.9rem;
+        line-height: 1.45;
+    }
+
+    .atelier-intro-card__texte--close {
+        margin-top: 0.45rem;
+    }
+
+    /* Très étroit : laisser le titre se redistribuer sans forcer la coupure */
+    @media (max-width: 359px) {
+        .atelier-intro-card__br {
+            display: none;
+        }
+
+        .atelier-intro-card__titre {
+            font-size: 1.12rem;
+        }
+    }
+
+    .atelier-proto__explore-head {
         order: 2;
     }
 
-    #accueil-offre {
+    #services-catalogue {
         order: 3;
     }
 
-    body.page-prototype-atelier .accueil-audio {
+    #accueil-offre {
         order: 4;
     }
 
-    body.page-prototype-atelier .accueil-services {
+    body.page-prototype-atelier .accueil-audio {
         order: 5;
     }
 
-    body.page-prototype-atelier .accueil-approche {
+    body.page-prototype-atelier .accueil-services {
         order: 6;
     }
 
-    body.page-prototype-atelier .services-footer-cta {
+    body.page-prototype-atelier .accueil-approche {
         order: 7;
+    }
+
+    body.page-prototype-atelier .services-footer-cta {
+        order: 8;
         margin-top: 0.35rem;
     }
 
@@ -651,6 +767,58 @@ body.page-prototype-atelier .accueil-audio__vol {
     body.page-prototype-atelier .catalogue-search,
     body.page-prototype-atelier .catalogue-filter-wrap {
         display: none;
+    }
+
+    /* Bouton Catalogue : pleine largeur sous Sous-familles, puis compteur | trait | panier */
+    body.page-prototype-atelier .catalogue-meta-row--with-hub {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+        grid-template-areas:
+            "hub hub hub"
+            "meta sep cart";
+        align-items: center;
+        column-gap: 0.85rem;
+        row-gap: 0.75rem;
+        margin-top: 0.55rem;
+    }
+
+    body.page-prototype-atelier .catalogue-hub-btn {
+        grid-area: hub;
+        justify-self: stretch;
+        width: 100%;
+        max-width: none;
+        min-height: 2.95rem;
+        padding-top: 0.7rem;
+        padding-bottom: 0.7rem;
+        white-space: normal;
+    }
+
+    body.page-prototype-atelier .catalogue-meta-row--with-hub .catalogue-meta {
+        grid-area: meta;
+        justify-self: start;
+        text-align: left;
+    }
+
+    /* Trait vertical aubergine, centré entre compteur et Panier */
+    body.page-prototype-atelier .catalogue-meta-row--with-hub::before {
+        content: "";
+        grid-area: sep;
+        align-self: center;
+        justify-self: center;
+        width: 1px;
+        height: 16px;
+        background: rgba(117, 59, 107, 0.7);
+        pointer-events: none;
+    }
+
+    body.page-prototype-atelier .catalogue-meta-row--with-hub .catalogue-cart-btn {
+        grid-area: cart;
+        justify-self: end;
+    }
+
+    /* Séparateur au-dessus du 1er résultat — aubergine douce, un peu plus lisible */
+    body.page-prototype-atelier .catalogue-results {
+        border-top: 2px solid rgba(117, 59, 107, 0.48);
     }
 
     .atelier-proto__explore-form {

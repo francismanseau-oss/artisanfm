@@ -31,8 +31,8 @@
     <link rel="stylesheet" href="css/theme-lumineux.css?v=footer-clear-1">
     <link rel="stylesheet" href="css/accueil.css?v=circle3d-1">
     <link rel="stylesheet" href="css/afm-audio-nav.css?v=header-prop-1">
-    <link rel="stylesheet" href="css/services.css?v=aubergine-2">
-    <link rel="stylesheet" href="css/prototype-atelier.css?v=footer-clear-1">
+    <link rel="stylesheet" href="css/services.css?v=cart-count-promo-2">
+    <link rel="stylesheet" href="css/prototype-atelier.css?v=catalogue-vsep-1">
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -179,6 +179,7 @@
         <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><span class="nav-toggle__bars" aria-hidden="true"><span></span><span></span><span></span></span></button>
         <nav class="site-nav" id="site-nav" data-root="" data-active="atelier" aria-label="Navigation principale">
             <a href="/" aria-current="page">L'Atelier</a>
+            <a href="/services/departements/">Catalogue</a>
             <a href="/evaluation/">Évaluation</a>
             <a href="/realisations/">Réalisations</a>
             <a href="/a-propos/">À propos</a>
@@ -189,8 +190,13 @@
     <main id="contenu">
         <div class="atelier-proto" data-atelier-proto>
             <div class="atelier-proto__pane atelier-proto__pane--catalogue" aria-label="Catalogue de services">
+                <section class="atelier-intro-card" aria-labelledby="atelier-intro-titre">
+                    <h2 id="atelier-intro-titre" class="atelier-intro-card__titre">Votre écosystème numérique,<br class="atelier-intro-card__br" aria-hidden="true"> sans&nbsp;accroc.</h2>
+                    <p class="atelier-intro-card__texte">Que ce soit pour vos sites, vos applications, vos serveurs, vos logiciels ou vos automates d’IA, je m’occupe de la conception, de la connexion, de la maintenance et du dépannage.</p>
+                    <p class="atelier-intro-card__texte atelier-intro-card__texte--close">Sur place ou à distance, un seul interlocuteur pour tout piloter.</p>
+                </section>
                 <div class="atelier-proto__explore-head">
-                    <h1 class="atelier-proto__explore-titre">Explorez nos services</h1>
+                    <h1 class="atelier-proto__explore-titre">Explorez mes services numériques</h1>
                     <p class="atelier-proto__explore-sous">Trouvez rapidement la solution adaptée à votre entreprise.</p>
                     <form class="accueil-recherche__form atelier-proto__explore-form" action="/" method="get" role="search" data-atelier-explore>
                         <div class="accueil-recherche__row accueil-recherche__row--query">
@@ -226,7 +232,7 @@
 
                 <section class="services-catalogue" id="services-catalogue" aria-labelledby="catalogue-titre">
                     <h2 id="catalogue-titre" class="services-catalogue__title">Catalogue de services</h2>
-                    <p class="services-catalogue__lead">Un problème à résoudre, une idée à concrétiser ou un outil à améliorer&nbsp;? Explorez nos services ou décrivez simplement ce que vous recherchez.</p>
+                    <p class="services-catalogue__lead">Un problème à résoudre, une idée à concrétiser ou un outil à améliorer&nbsp;? Explorez mes services ou décrivez simplement ce que vous recherchez.</p>
                     <p class="services-catalogue__lead-dept"><a href="/services/departements/">Parcourir le catalogue par département</a></p>
 
                     <div class="catalogue-toolbar">
@@ -264,10 +270,11 @@
                             </div>
                         </div>
                         <button type="button" class="catalogue-back" data-catalogue-back hidden>Retour au catalogue</button>
-                        <div class="catalogue-meta-row">
+                        <div class="catalogue-meta-row catalogue-meta-row--with-hub">
                             <div class="catalogue-meta" aria-live="polite">
                                 <span data-catalogue-count>Chargement…</span>
                             </div>
+                            <a class="btn btn-primary catalogue-hub-btn" href="/services/departements/">Catalogue de services</a>
                             <button
                                 type="button"
                                 class="catalogue-cart-btn"
@@ -435,9 +442,9 @@
     </footer>
 
     <script src="js/afm-audio.js?v=music-stats-1"></script>
-    <script src="js/nav.js?v=page-order-eval-1"></script>
+    <script src="js/nav.js?v=cart-softnav-1"></script>
     <script src="js/catalogue-recherche.js?v=mobile-1" defer></script>
-    <script src="js/services-catalogue.js?v=search-labels-2" defer></script>
+    <script src="js/services-catalogue.js?v=cart-chrome-1" defer></script>
     <script src="js/accueil-audio.js?v=audio-persist-3"></script>
     <script src="js/promotions-config.js?v=promo-stat-1"></script>
     <script src="js/accueil-offre-config.js?v=promo-stat-1"></script>

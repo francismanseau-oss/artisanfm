@@ -1,0 +1,663 @@
+{
+  "source": {
+    "departements": "04-Stratégie-des-départements.csv",
+    "sousFamilles": "03-Stratégie-des-sous-familles.csv",
+    "syncedAt": "2026-12-17"
+  },
+  "departements": {
+    "depannage": {
+      "title": "Dépannage numérique pour PME | Artisan FM",
+      "description": "Un formulaire n’envoie plus ses messages ou votre site ne s’ouvre plus? Faites diagnostiquer le problème et corriger la fonction en cause."
+    },
+    "modifications": {
+      "title": "Modification de sites Web existants | Artisan FM",
+      "description": "Adaptez votre site existant aux appareils mobiles, révisez sa présentation ou ajoutez les pages et fonctions dont votre entreprise a besoin."
+    },
+    "modifications-code": {
+      "title": "Modification de logiciels et d’applications | Artisan FM",
+      "description": "Faites évoluer un logiciel ou une application existante, de l’interface et des fonctions aux adaptations de compatibilité."
+    },
+    "sites-web": {
+      "title": "Création de sites Web pour PME du Québec | Artisan FM",
+      "description": "Faites concevoir votre site Web, de ses pages et de ses contenus à sa mise en ligne, selon les besoins de votre entreprise."
+    },
+    "logiciels": {
+      "title": "Logiciels sur mesure pour PME | Artisan FM",
+      "description": "Développez un logiciel adapté à votre travail, qu’il s’agisse d’un outil de gestion, d’un utilitaire ou d’un logiciel spécialisé."
+    },
+    "applications": {
+      "title": "Applications Web et mobiles sur mesure | Artisan FM",
+      "description": "Faites développer une application pour le Web, le téléphone ou la tablette, selon les usages de votre équipe ou de vos clients."
+    },
+    "plateformes": {
+      "title": "Plateformes numériques sur mesure | Artisan FM",
+      "description": "Concevez ou faites évoluer un portail, un intranet ou une plateforme de réservation, de collaboration ou de commerce."
+    },
+    "interconnexion": {
+      "title": "Intégration de logiciels et de systèmes | Artisan FM",
+      "description": "Faites circuler les données entre vos logiciels, applications et équipements à l’aide de connexions adaptées à vos outils."
+    },
+    "automatisation": {
+      "title": "Automatisation des processus pour PME | Artisan FM",
+      "description": "Automatisez les tâches répétitives et les enchaînements de travail qui mobilisent votre équipe, des rappels aux validations et aux rapports."
+    },
+    "maintenance": {
+      "title": "Maintenance de sites, logiciels et applications | Artisan FM",
+      "description": "Faites entretenir vos sites, logiciels, applications et connexions pour suivre les mises à jour et vérifier leur fonctionnement."
+    }
+  },
+  "sousFamilles": {
+    "modifications::Adaptation aux appareils mobiles": {
+      "title": "Adaptation mobile de votre site Web | Artisan FM",
+      "description": "Votre site est difficile à utiliser sur téléphone ou tablette? Faites adapter l’ensemble du site ou une seule page, ou corriger le défilement horizontal."
+    },
+    "interconnexion::Systèmes locaux, distants et hors ligne": {
+      "title": "Reprise des échanges et connexion des systèmes | Artisan FM",
+      "description": "Reliez un système local à un service distant ou synchronisez les données recueillies ou modifiées pendant une coupure de réseau."
+    },
+    "maintenance::Maintenance de sites Web": {
+      "title": "Maintenance de sites Web | Artisan FM",
+      "description": "Faites vérifier vos pages, formulaires, extensions et sauvegardes à intervalles convenus. Suivez aussi les échéances du certificat HTTPS."
+    },
+    "maintenance::Maintenance de logiciels": {
+      "title": "Maintenance et entretien de logiciels | Artisan FM",
+      "description": "Faites vérifier les opérations de votre logiciel, suivre ses dépendances et planifier les correctifs mineurs et les sauvegardes."
+    },
+    "maintenance::Maintenance d’applications": {
+      "title": "Maintenance d’applications et suivi de publication | Artisan FM",
+      "description": "Faites vérifier les parcours, les notifications et les permissions de votre application sur les appareils retenus, et suivez ses exigences de publication."
+    },
+    "maintenance::Maintenance de plateformes numériques": {
+      "title": "Entretien de plateformes numériques | Artisan FM",
+      "description": "Suivez l’état de vos modules, des rôles et des accès. Planifiez les sauvegardes, les retouches légères et l’archivage des contenus."
+    },
+    "maintenance::Maintenance des interconnexions": {
+      "title": "Maintenance des intégrations entre outils | Artisan FM",
+      "description": "Vérifiez que les données atteignent leurs destinataires, renouvelez les clés d’accès et mettez à jour les adresses d’échange au besoin."
+    },
+    "maintenance::Maintenance des automatisations": {
+      "title": "Maintenance et suivi des automatisations | Artisan FM",
+      "description": "Vérifiez vos déclencheurs, quotas et accès. Faites examiner les échecs répétés ou ajuster les règles d’un scénario existant."
+    },
+    "maintenance::Maintenance et gestion des mises à jour": {
+      "title": "Préparation et validation des mises à jour | Artisan FM",
+      "description": "Planifiez les mises à jour de vos systèmes et composants, puis vérifiez les fonctions et les données concernées avant et après le changement."
+    },
+    "modifications-code::Modifications spécifiques aux logiciels": {
+      "title": "Adaptation de logiciels existants | Artisan FM",
+      "description": "Faites adapter un logiciel à plusieurs écrans ou à un autre système, revoir son installation ou modifier son démarrage et ses raccourcis."
+    },
+    "modifications-code::Modifications spécifiques aux applications": {
+      "title": "Adaptation d’applications existantes | Artisan FM",
+      "description": "Faites évoluer les écrans, permissions et fonctions de votre application, ou adaptez-la à une autre plateforme ou version d’Android ou d’iOS."
+    },
+    "modifications-code::Modifications communes aux logiciels et applications": {
+      "title": "Évolution de logiciels et d’applications | Artisan FM",
+      "description": "Faites corriger un bogue, ajouter une fonction ou revoir les données, les performances ou le code d’un outil que vous utilisez déjà."
+    },
+    "sites-web::Types de sites": {
+      "title": "Sites vitrines, boutiques et autres types de sites | Artisan FM",
+      "description": "Explorez les sites conçus pour présenter une entreprise ou des réalisations, mettre des produits en vente ou informer un public spécialisé."
+    },
+    "sites-web::Structure et modes de conception": {
+      "title": "Structure et conception de sites sur mesure | Artisan FM",
+      "description": "Choisissez entre une page, plusieurs pages, une gestion de contenu ou un site relié à une base de données."
+    },
+    "sites-web::Pages de présentation": {
+      "title": "Pages de services, de contact et d’équipe | Artisan FM",
+      "description": "Préparez les pages qui présentent votre équipe et vos services, facilitent le contact et expliquent les prochaines étapes après une demande."
+    },
+    "sites-web::Contenus, langues et rédaction": {
+      "title": "Rédaction, contenus et langues d’un site Web | Artisan FM",
+      "description": "Faites intégrer vos textes et vos images, rédiger les contenus convenus ou préparer un site en français, en anglais ou dans plusieurs langues."
+    },
+    "sites-web::Identité visuelle": {
+      "title": "Intégration de votre identité visuelle au site | Artisan FM",
+      "description": "Retrouvez vos couleurs, typographies et logo dans les pages de votre nouveau site."
+    },
+    "sites-web::Qualité de conception": {
+      "title": "Accessibilité, chargement et site Web adaptatif | Artisan FM",
+      "description": "Concevez un nouveau site lisible sur les principaux appareils, avec des commandes utilisables au clavier et une structure visant un chargement léger."
+    },
+    "sites-web::Référencement de départ": {
+      "title": "Bases du référencement d’un nouveau site | Artisan FM",
+      "description": "Préparez les titres, les liens et la structure de vos pages pour aider les moteurs de recherche à découvrir et comprendre le contenu public du site."
+    },
+    "sites-web::Interfaces Web spécialisées": {
+      "title": "Interface Web pour borne ou écran tactile | Artisan FM",
+      "description": "Concevez une interface Web adaptée à votre borne interactive, avec des zones à toucher adaptées à l’écran et aux gestes des utilisateurs."
+    },
+    "sites-web::Mise en ligne et accompagnement": {
+      "title": "Mise en ligne, transfert et prise en main du site | Artisan FM",
+      "description": "Préparez l’hébergement, le transfert des contenus et des anciennes adresses, puis guidez votre équipe dans la prise en main."
+    },
+    "interconnexion::Interfaces de programmation et événements": {
+      "title": "Intégration d’API et de webhooks | Artisan FM",
+      "description": "Reliez des outils par API ou par webhook à partir des interfaces compatibles et des accès autorisés."
+    },
+    "interconnexion::Synchronisation": {
+      "title": "Synchronisation de données entre logiciels | Artisan FM",
+      "description": "Faites circuler les changements de contacts, dossiers, stocks ou fichiers entre vos outils selon les données et les règles convenues."
+    },
+    "interconnexion::Échange de fichiers": {
+      "title": "Échange et transfert de fichiers entre outils | Artisan FM",
+      "description": "Organisez l’import, l’export et le transfert de fichiers entre vos logiciels selon les formats et les champs qu’ils prennent en charge."
+    },
+    "interconnexion::Interconnexion selon le type de produit": {
+      "title": "Interconnexion de sites, logiciels et applications | Artisan FM",
+      "description": "Reliez deux outils existants selon leur type et les données à transmettre."
+    },
+    "interconnexion::Communication entre appareils et systèmes": {
+      "title": "Communication entre appareils et systèmes | Artisan FM",
+      "description": "Faites communiquer ordinateurs, appareils mobiles et systèmes locaux ou distants selon les capacités des produits."
+    },
+    "interconnexion::Bases de données": {
+      "title": "Interconnexion de bases de données | Artisan FM",
+      "description": "Reliez des bases autorisées pour lire, écrire ou répliquer les données prévues selon leur structure et les droits accordés."
+    },
+    "interconnexion::Services commerciaux et paiement": {
+      "title": "Intégration de services commerciaux et de paiement | Artisan FM",
+      "description": "Reliez vos outils de vente, de facturation ou de stock et transmettez les avis provenant d’une solution de paiement compatible."
+    },
+    "interconnexion::Services commerciaux compatibles": {
+      "title": "Interconnexion de services et logiciels compatibles | Artisan FM",
+      "description": "Faites communiquer un service que vous utilisez déjà avec un autre outil compatible, selon les accès et opérations disponibles."
+    },
+    "interconnexion::Liaisons métier": {
+      "title": "Intégration d’outils métier | Artisan FM",
+      "description": "Transmettez les demandes, rendez-vous, alertes ou renseignements de suivi entre les outils compatibles de votre équipe."
+    },
+    "interconnexion::Équipements, objets connectés et bornes": {
+      "title": "Interconnexion d’équipements et d’objets connectés | Artisan FM",
+      "description": "Reliez des équipements autorisés, des capteurs, des bornes ou un écran d’information à vos outils selon les interfaces disponibles."
+    },
+    "interconnexion::Applications compagnons": {
+      "title": "Liaison d’applications compagnons | Artisan FM",
+      "description": "Reliez une application compagnon à votre logiciel ou à votre plateforme pour échanger ou synchroniser les données prévues."
+    },
+    "interconnexion::Passerelles, adaptateurs et connecteurs": {
+      "title": "Création de passerelles et connecteurs | Artisan FM",
+      "description": "Faites préparer une passerelle, un adaptateur ou un connecteur selon les interfaces et fichiers autorisés de vos outils."
+    },
+    "interconnexion::Protocoles documentés et autorisés": {
+      "title": "Interconnexion par protocoles documentés | Artisan FM",
+      "description": "Utilisez un protocole documenté et autorisé pour relier vos outils ou transférer les données prévues entre eux."
+    },
+    "interconnexion::Protocoles et technologies de communication": {
+      "title": "Technologies de communication entre outils | Artisan FM",
+      "description": "Reliez vos outils au moyen d’une technologie documentée compatible avec le type d’échange et les restrictions du projet."
+    },
+    "interconnexion::Intelligence artificielle": {
+      "title": "Interconnexion d’outils d’intelligence artificielle | Artisan FM",
+      "description": "Reliez des modèles ou agents d’IA à des sources et services autorisés, selon le contexte et les fonctions à échanger."
+    },
+    "interconnexion::Architectures et fiabilité des échanges": {
+      "title": "Architecture et fiabilité des interconnexions | Artisan FM",
+      "description": "Concevez les contrôles d’une liaison, de l’environnement d’essai au signalement des échecs et à la gestion des conflits de synchronisation."
+    },
+    "interconnexion::Autres échanges": {
+      "title": "Échanges et interventions sur les interconnexions | Artisan FM",
+      "description": "Faites documenter, tester, diagnostiquer ou ajuster un échange, ou reliez deux outils pour un besoin précis."
+    },
+    "modifications::Mise en page et présentation": {
+      "title": "Modernisation et mise en page d’un site Web | Artisan FM",
+      "description": "Rafraîchissez la présentation de votre site, ajustez ses marges et ses couleurs ou améliorez la vitesse d’affichage de ses pages."
+    },
+    "modifications::Pages et sections": {
+      "title": "Ajout et refonte de pages d’un site existant | Artisan FM",
+      "description": "Ajoutez, retirez ou remaniez une page ou une section sans reconstruire l’ensemble du site."
+    },
+    "modifications::Navigation": {
+      "title": "Modification du menu, des liens et des redirections | Artisan FM",
+      "description": "Faites réorganiser le menu, ajouter un bouton ou orienter les anciennes adresses vers les pages correspondantes."
+    },
+    "modifications::Contenus": {
+      "title": "Mise à jour des contenus, langues et blogue | Artisan FM",
+      "description": "Actualisez les textes ou les coordonnées de votre site et faites ajouter une langue, une FAQ, un blogue ou des témoignages selon vos besoins."
+    },
+    "modifications::Accessibilité": {
+      "title": "Accessibilité d’un site Web existant | Artisan FM",
+      "description": "Faites améliorer les contrastes, la navigation au clavier ou la structure utilisée par les lecteurs d’écran sur votre site existant."
+    },
+    "modifications::Images et médias": {
+      "title": "Optimisation d’images et intégration de médias | Artisan FM",
+      "description": "Allégez ou remplacez les images du site. Intégrez une vidéo, un lecteur audio, une icône d’onglet ou une image d’aperçu adaptée au partage."
+    },
+    "modifications::Formulaires": {
+      "title": "Création et modification de formulaires Web | Artisan FM",
+      "description": "Ajoutez un formulaire, révisez les renseignements demandés ou changez la boîte qui reçoit les messages."
+    },
+    "modifications::Paiements et transactions": {
+      "title": "Panier et paiement en ligne sur un site existant | Artisan FM",
+      "description": "Ajoutez un panier de sélection ou reliez la sélection du visiteur à une solution de paiement adaptée à votre site."
+    },
+    "modifications::Référencement": {
+      "title": "Titres SEO, balisage et indexation | Artisan FM",
+      "description": "Faites revoir les titres et résumés de vos pages, préparer le plan du site ou configurer le suivi de l’indexation."
+    },
+    "modifications::Communication": {
+      "title": "Clavardage, infolettre et échanges sur un site Web | Artisan FM",
+      "description": "Ajoutez un clavardage, des commentaires ou une inscription à une infolettre, et prévoyez les options de partage ou de modération nécessaires."
+    },
+    "modifications::Statistiques et promotion": {
+      "title": "Statistiques Web, événements et promotions | Artisan FM",
+      "description": "Faites configurer les outils statistiques, choisir les interactions à mesurer ou afficher vos promotions selon les dates et règles définies."
+    },
+    "modifications::Maintenance": {
+      "title": "Sauvegardes et vérifications de modifications Web | Artisan FM",
+      "description": "Préparez la reprise ou la modification du site avec une sauvegarde, puis vérifiez les fonctions touchées et nettoyez les éléments inutilisés."
+    },
+    "modifications::Médias et composants interactifs": {
+      "title": "Carte, galerie et composants interactifs Web | Artisan FM",
+      "description": "Ajoutez une carte, une galerie ou un composant de page qui aide vos visiteurs à consulter des renseignements ou à suivre leur progression."
+    },
+    "modifications::Domaine, accès et hébergement": {
+      "title": "Configuration de domaine, HTTPS et hébergement | Artisan FM",
+      "description": "Reliez votre domaine au site, configurez la connexion HTTPS ou transférez le site vers un nouvel hébergement."
+    },
+    "modifications::Comptes et authentification": {
+      "title": "Comptes, connexion et espace membre sur un site | Artisan FM",
+      "description": "Ajoutez une inscription, une connexion ou un espace membre. Définissez les accès, les préférences et les fonctions de profil selon vos besoins."
+    },
+    "modifications::Gestion des données": {
+      "title": "Recherche, données et documents sur un site Web | Artisan FM",
+      "description": "Ajoutez une recherche interne, des filtres, un dépôt de fichiers ou un export de données selon les besoins de votre site."
+    },
+    "modifications::Fonctionnalités avancées": {
+      "title": "Ajout de fonctionnalités à un site Web | Artisan FM",
+      "description": "Faites ajouter une réservation, un calculateur, un questionnaire ou un autre module adapté au parcours de vos visiteurs."
+    },
+    "automatisation::Planification selon le système": {
+      "title": "Planification de tâches sur Windows, Linux et macOS | Artisan FM",
+      "description": "Planifiez l’exécution de tâches sur Windows, Linux ou macOS avec les accès, les conditions de lancement ou le suivi adaptés au système."
+    },
+    "automatisation::Notifications et rappels": {
+      "title": "Rappels et notifications automatiques | Artisan FM",
+      "description": "Ajoutez des rappels de rendez-vous, de paiement ou de validation, ainsi que des avis de fin de traitement ou d’erreur."
+    },
+    "automatisation::Processus de validation": {
+      "title": "Circuits d’approbation automatisés | Artisan FM",
+      "description": "Faites acheminer les dossiers aux approbateurs, consigner les décisions et déclencher les suites prévues en cas d’approbation ou de refus."
+    },
+    "automatisation::Livraison numérique": {
+      "title": "Livraison et archivage automatisés de fichiers | Artisan FM",
+      "description": "Préparez les fichiers à remettre, déposez la version prévue, avisez les destinataires et conservez une trace de la livraison."
+    },
+    "automatisation::Tâches répétitives": {
+      "title": "Automatisation des tâches répétitives de bureau | Artisan FM",
+      "description": "Automatisez les gestes qui se répètent sur le poste, de l’ouverture des outils à la préparation des dossiers et à la mise à jour de listes."
+    },
+    "automatisation::Automatisation administrative": {
+      "title": "Automatisation des dossiers et tâches administratives | Artisan FM",
+      "description": "Faites classer vos demandes, préparer les pièces d’un dossier ou signaler les échéances et documents manquants selon vos règles."
+    },
+    "automatisation::Importations et exportations": {
+      "title": "Importation et exportation automatisées de données | Artisan FM",
+      "description": "Intégrez les données admissibles d’un fichier ou produisez un export à un moment ou après un événement convenu."
+    },
+    "automatisation::Rapports": {
+      "title": "Rapports et relevés automatisés | Artisan FM",
+      "description": "Produisez les rapports attendus selon vos modèles et préparez leur export ou leur diffusion une fois la validation consignée."
+    },
+    "automatisation::Déclencheurs et enchaînements": {
+      "title": "Déclencheurs et enchaînements d’automatisation | Artisan FM",
+      "description": "Définissez quand lancer, suspendre ou reprendre un traitement et comment transmettre les résultats d’une étape à la suivante."
+    },
+    "automatisation::Communications": {
+      "title": "Automatisation des courriels et messages | Artisan FM",
+      "description": "Préparez vos messages à partir de modèles, envoyez-les après validation ou répartissez les messages entrants selon vos règles."
+    },
+    "automatisation::Automatisation locale": {
+      "title": "Scripts et automatisations locales | Artisan FM",
+      "description": "Exécutez des traitements sur votre poste à partir de fichiers et de sources locales, avec des scripts adaptés aux opérations prévues."
+    },
+    "automatisation::Automatisation documentaire": {
+      "title": "Génération et traitement automatisés de documents | Artisan FM",
+      "description": "Générez des documents à partir de modèles, classez les pièces, repérez ce qui manque ou préparez un dossier PDF."
+    },
+    "automatisation::Traitements de données": {
+      "title": "Nettoyage et traitement automatisés de données | Artisan FM",
+      "description": "Comparez, nettoyez ou transformez plusieurs fichiers selon des règles établies. Faites ressortir les écarts avant de poursuivre le traitement."
+    },
+    "automatisation::Publications de contenus": {
+      "title": "Publication de contenus après validation | Artisan FM",
+      "description": "Préparez vos brouillons, diffusez les versions approuvées et retirez les contenus arrivés à échéance selon les règles prévues."
+    },
+    "automatisation::Gestion des fichiers": {
+      "title": "Automatisation du classement et du traitement de fichiers | Artisan FM",
+      "description": "Classez ou renommez vos fichiers par lot, créez des archives et repérez les doublons ou les fichiers qui échouent aux contrôles."
+    },
+    "automatisation::Sauvegardes de produits numériques": {
+      "title": "Sauvegardes et restaurations automatisées | Artisan FM",
+      "description": "Planifiez les copies de votre site, logiciel, application ou plateforme. Définissez les contrôles et la procédure de reprise prévue."
+    },
+    "automatisation::Automatisation commerciale": {
+      "title": "Automatisation des soumissions, factures et suivis | Artisan FM",
+      "description": "Préparez vos soumissions et projets de facture ou faites remonter les commandes, retours et renouvellements qui demandent une action."
+    },
+    "automatisation::Contenu et multimédia": {
+      "title": "Conversion et préparation automatisées de contenus | Artisan FM",
+      "description": "Convertissez vos fichiers par lot, préparez des sous-titres à vérifier ou générez des propositions de textes et des visuels à partir de données fournies."
+    },
+    "automatisation::Essais logiciels": {
+      "title": "Automatisation des essais logiciels | Artisan FM",
+      "description": "Exécutez des scénarios convenus, relevez les écarts et conservez un rapport des résultats sur un site, un logiciel ou une application."
+    },
+    "automatisation::Tâches de développement": {
+      "title": "Automatisation de la construction et des contrôles de projet | Artisan FM",
+      "description": "Préparez vos environnements, lancez les contrôles attendus et produisez la documentation ou le produit compilé à partir des sources du projet."
+    },
+    "automatisation::Automatisation technique": {
+      "title": "Préparation de versions et suivi technique automatisé | Artisan FM",
+      "description": "Préparez vos versions et paquets ou suivez la disponibilité, les temps de réponse et les échéances techniques de vos produits numériques."
+    },
+    "automatisation::Automatisation avancée": {
+      "title": "Automatisation de processus à plusieurs étapes | Artisan FM",
+      "description": "Organisez les branches et tâches parallèles, définissez les priorités et limites, puis simulez les actions avant l’exécution si nécessaire."
+    },
+    "automatisation::Contrôle, essais et suivi": {
+      "title": "Contrôle, diagnostic et reprise des automatisations | Artisan FM",
+      "description": "Rendez les traitements vérifiables avec des traces et des essais. Faites diagnostiquer les écarts ou définissez les règles de reprise et d’arrêt."
+    },
+    "automatisation::Intelligence artificielle": {
+      "title": "Automatisation assistée par intelligence artificielle | Artisan FM",
+      "description": "Utilisez l’IA pour proposer des résumés, classer des contenus ou préparer des brouillons, avec les contrôles adaptés à chaque tâche."
+    },
+    "automatisation::Orchestration d’agents": {
+      "title": "Coordination et contrôle d’agents d’IA | Artisan FM",
+      "description": "Répartissez les tâches entre agents, définissez les données qu’ils peuvent transmettre et prévoyez les contrôles et l’arrêt du processus."
+    },
+    "automatisation::Autres automatisations": {
+      "title": "Automatisation de tâches numériques ciblées | Artisan FM",
+      "description": "Faites automatiser une opération précise, comme la préparation d’étiquettes, le contrôle de pièces jointes ou la consolidation de données."
+    },
+    "logiciels::Utilitaires": {
+      "title": "Utilitaire sur mesure | Artisan FM",
+      "description": "Faites créer un utilitaire pour une opération définie dans votre travail."
+    },
+    "logiciels::Utilitaires spécialisés": {
+      "title": "Logiciels utilitaires spécialisés | Artisan FM",
+      "description": "Faites créer un outil ciblé pour convertir, préparer ou retrouver les fichiers et renseignements nécessaires."
+    },
+    "logiciels::Logiciels de gestion": {
+      "title": "Logiciels de gestion sur mesure | Artisan FM",
+      "description": "Organisez un suivi d’activités, de rendez-vous, d’équipements ou de demandes dans un logiciel adapté à vos opérations."
+    },
+    "logiciels::Gestion commerciale": {
+      "title": "Logiciels de gestion commerciale | Artisan FM",
+      "description": "Faites concevoir un logiciel pour suivre vos soumissions, dépenses, livraisons ou autres opérations commerciales définies."
+    },
+    "logiciels::Logiciels administratifs": {
+      "title": "Logiciels administratifs internes | Artisan FM",
+      "description": "Structurez les dossiers internes, les registres ou les échéances à l’aide d’un logiciel conçu pour les besoins établis."
+    },
+    "logiciels::Outils de productivité": {
+      "title": "Outils de productivité sur mesure | Artisan FM",
+      "description": "Faites créer un outil pour les listes, la prise de notes ou la planification du travail de votre équipe."
+    },
+    "logiciels::Logiciels par secteur": {
+      "title": "Logiciels sur mesure par secteur | Artisan FM",
+      "description": "Faites développer un logiciel adapté aux opérations de votre secteur, à partir des fonctions et des données prévues."
+    },
+    "logiciels::Communication et multimédia": {
+      "title": "Logiciels de communication et multimédia | Artisan FM",
+      "description": "Faites créer un logiciel pour échanger des messages, manipuler des médias ou présenter du contenu selon les fonctions prévues."
+    },
+    "logiciels::Gestion documentaire": {
+      "title": "Logiciels de gestion documentaire | Artisan FM",
+      "description": "Organisez, recherchez ou suivez les versions de vos documents dans un logiciel adapté à vos dossiers."
+    },
+    "logiciels::Calcul et simulation": {
+      "title": "Logiciels de calcul et de simulation | Artisan FM",
+      "description": "Créez un outil de calcul ou de simulation à partir de règles définies et de scénarios à comparer."
+    },
+    "logiciels::Visualisation de données": {
+      "title": "Logiciels de visualisation de données | Artisan FM",
+      "description": "Présentez vos données sous une forme consultable à partir des sources et des exports prévus."
+    },
+    "logiciels::Fonctionnement local": {
+      "title": "Logiciels locaux et hors ligne | Artisan FM",
+      "description": "Faites concevoir un logiciel pour votre poste, avec le mode local, les écrans ou le comportement en arrière-plan prévus."
+    },
+    "logiciels::Interfaces et architectures": {
+      "title": "Interfaces et architectures logicielles | Artisan FM",
+      "description": "Choisissez une interface ou une architecture qui répond au contexte d’utilisation du logiciel, du poste autonome au serveur local."
+    },
+    "logiciels::Interfaces homme-machine et logiciels embarqués": {
+      "title": "Interfaces d’affichage et logiciels embarqués | Artisan FM",
+      "description": "Préparez une interface d’affichage ou un logiciel embarqué selon les fonctions et le matériel prévus."
+    },
+    "logiciels::Compatibilité des systèmes": {
+      "title": "Logiciels pour Windows, Linux et macOS | Artisan FM",
+      "description": "Faites développer un logiciel pour le système d’exploitation ou l’ensemble de systèmes définis au départ."
+    },
+    "logiciels::Diagnostic numérique autorisé": {
+      "title": "Outils de diagnostic numérique autorisé | Artisan FM",
+      "description": "Faites concevoir un outil de validation ou de diagnostic dans le périmètre autorisé et avec les données prévues."
+    },
+    "logiciels::Intelligence artificielle": {
+      "title": "Logiciels sur mesure avec intelligence artificielle | Artisan FM",
+      "description": "Faites développer un outil d’IA pour un usage défini, comme la recherche dans vos documents, la transcription ou la préparation de résumés."
+    },
+    "logiciels::Création et traitement de contenu": {
+      "title": "Logiciels de préparation de contenus | Artisan FM",
+      "description": "Faites créer un outil qui prépare vos rapports, étiquettes ou autres contenus selon les formats de travail définis."
+    },
+    "logiciels::Livraison et accompagnement": {
+      "title": "Livraison et prise en main d’un logiciel | Artisan FM",
+      "description": "Préparez un prototype, une démonstration ou la prise en main du logiciel, selon l’étape de votre projet."
+    },
+    "applications::Applications Web": {
+      "title": "Applications Web internes et installables | Artisan FM",
+      "description": "Faites concevoir une application utilisable dans un navigateur ou installable lorsque le projet s’y prête."
+    },
+    "applications::Applications mobiles": {
+      "title": "Interfaces d’applications mobiles | Artisan FM",
+      "description": "Faites concevoir une interface adaptée aux interactions sur téléphone."
+    },
+    "applications::Applications pour tablette": {
+      "title": "Interfaces d’applications pour tablette | Artisan FM",
+      "description": "Préparez une interface pensée pour la taille de l’écran et l’usage sur tablette."
+    },
+    "applications::Types d’applications": {
+      "title": "Développement d’applications selon l’usage | Artisan FM",
+      "description": "Choisissez le type d’application selon les appareils visés et le travail qu’elle doit permettre d’accomplir."
+    },
+    "applications::Applications internes et de terrain": {
+      "title": "Applications internes et de terrain | Artisan FM",
+      "description": "Faites concevoir un outil pour les demandes, la saisie de terrain ou la planification de vos équipes."
+    },
+    "applications::Applications personnelles et quotidiennes": {
+      "title": "Applications pour les usages du quotidien | Artisan FM",
+      "description": "Créez une application centrée sur un usage quotidien, comme les listes, les rappels ou la planification des repas."
+    },
+    "applications::Applications professionnelles": {
+      "title": "Applications professionnelles sur mesure | Artisan FM",
+      "description": "Faites concevoir une application pour préparer vos soumissions, suivre les interventions ou gérer les opérations prévues."
+    },
+    "applications::Applications par secteur": {
+      "title": "Applications sur mesure par secteur | Artisan FM",
+      "description": "Définissez une application à partir des opérations réelles de votre secteur et des personnes qui l’utiliseront."
+    },
+    "applications::Applications spécialisées": {
+      "title": "Applications de suivi pour les clients | Artisan FM",
+      "description": "Faites concevoir un espace de suivi où le client peut consulter les renseignements qui le concernent."
+    },
+    "applications::Applications multimédias": {
+      "title": "Applications multimédias sur mesure | Artisan FM",
+      "description": "Faites créer une application pour écouter, lire, enregistrer ou présenter les médias prévus."
+    },
+    "applications::Applications éducatives et récréatives": {
+      "title": "Applications éducatives et récréatives | Artisan FM",
+      "description": "Faites créer une application d’apprentissage, de simulation ou de jeu selon les activités prévues."
+    },
+    "applications::Fonctions de l’appareil": {
+      "title": "Accès à une application par code QR | Artisan FM",
+      "description": "Donnez accès au parcours prévu dans une application au moyen d’un code QR."
+    },
+    "applications::Fonctions spécialisées": {
+      "title": "Fonctions intégrées à une application | Artisan FM",
+      "description": "Intégrez les fonctions nécessaires à votre application, du partage de fichiers aux notifications ou à la lecture de documents."
+    },
+    "applications::Fonctionnalités spécialisées": {
+      "title": "Fonctions liées aux appareils et accessoires | Artisan FM",
+      "description": "Prévoyez une fonction adaptée aux accessoires ou capacités de l’appareil, comme un widget ou une connexion Bluetooth."
+    },
+    "applications::Présentation de l’application": {
+      "title": "Parcours d’accueil d’une application | Artisan FM",
+      "description": "Préparez le parcours d’accueil qui guide l’utilisateur lors de la première utilisation."
+    },
+    "applications::Données et fonctionnement": {
+      "title": "Données et fonctionnement d’une application | Artisan FM",
+      "description": "Définissez les documents, réglages, rapports ou services externes nécessaires au fonctionnement de votre application."
+    },
+    "applications::Intelligence artificielle": {
+      "title": "Applications sur mesure avec IA | Artisan FM",
+      "description": "Faites concevoir une application qui intègre une fonction d’IA précise, avec les sources et résultats convenus."
+    },
+    "applications::Livraison et essais": {
+      "title": "Essais, livraison et prise en main d’une application | Artisan FM",
+      "description": "Préparez une démonstration, vérifiez les appareils ciblés ou rassemblez les éléments requis pour la publication."
+    },
+    "plateformes::Plateformes communautaires": {
+      "title": "Plateformes communautaires sur mesure | Artisan FM",
+      "description": "Créez un espace pour organiser les échanges, les adhésions ou la participation de votre communauté."
+    },
+    "plateformes::Plateformes collaboratives": {
+      "title": "Plateformes de collaboration d’équipe | Artisan FM",
+      "description": "Regroupez les tâches, les validations et les ressources d’une équipe dans un espace de travail partagé."
+    },
+    "plateformes::Plateformes sociales et récréatives": {
+      "title": "Plateformes sociales et récréatives | Artisan FM",
+      "description": "Concevez un espace où les participants peuvent se rencontrer, partager des créations ou prendre part à une activité."
+    },
+    "plateformes::Formation en ligne": {
+      "title": "Plateformes de formation en ligne | Artisan FM",
+      "description": "Faites concevoir une plateforme qui organise les inscriptions, les parcours ou le suivi des apprentissages selon vos besoins."
+    },
+    "plateformes::Gestion documentaire": {
+      "title": "Plateformes de gestion documentaire | Artisan FM",
+      "description": "Organisez l’accès, le classement et le partage des documents selon les rôles et règles convenus."
+    },
+    "plateformes::Réservation et disponibilités": {
+      "title": "Plateformes de réservation et de disponibilités | Artisan FM",
+      "description": "Partagez des disponibilités et organisez les demandes de réservation de salles, équipements ou rendez-vous."
+    },
+    "plateformes::Plateformes transactionnelles et commerce": {
+      "title": "Plateformes transactionnelles sur mesure | Artisan FM",
+      "description": "Concevez un parcours partagé pour les commandes, dons, ventes ou demandes de soumission, selon les opérations prévues."
+    },
+    "plateformes::Plateformes commerciales": {
+      "title": "Plateformes de gestion commerciale | Artisan FM",
+      "description": "Faites concevoir un espace pour gérer vos promotions, renouvellements ou opérations de distribution."
+    },
+    "plateformes::Abonnements et membres": {
+      "title": "Plateformes d’abonnements et espaces membres | Artisan FM",
+      "description": "Organisez les adhésions, les accès réservés et le suivi des renouvellements dans un espace adapté à vos membres."
+    },
+    "plateformes::Gestion administrative": {
+      "title": "Plateformes de gestion administrative | Artisan FM",
+      "description": "Faites concevoir un espace partagé pour traiter vos dossiers, demandes ou opérations administratives."
+    },
+    "plateformes::Gestion de projets": {
+      "title": "Plateformes de gestion et de suivi de projets | Artisan FM",
+      "description": "Suivez l’avancement, les responsabilités et les livrables des projets dans un espace partagé."
+    },
+    "plateformes::Communication": {
+      "title": "Plateformes de communication interne et avec les membres | Artisan FM",
+      "description": "Faites concevoir un espace pour les échanges internes, les annonces ou la communication avec les membres."
+    },
+    "plateformes::Mise en relation et petites annonces": {
+      "title": "Plateformes de mise en relation et d’annonces | Artisan FM",
+      "description": "Créez un espace où les participants peuvent publier une offre ou trouver une personne, un service ou un bien."
+    },
+    "plateformes::Portails": {
+      "title": "Portails clients, employés et partenaires | Artisan FM",
+      "description": "Donnez à chaque public un accès aux documents, demandes ou renseignements qui le concernent."
+    },
+    "plateformes::Intranets et extranets": {
+      "title": "Intranets et extranets sur mesure | Artisan FM",
+      "description": "Préparez un espace interne ou un accès réservé aux partenaires, clients ou fournisseurs prévus."
+    },
+    "plateformes::Gestion multiborne, multisite et contenus": {
+      "title": "Gestion centralisée de sites, bornes et contenus | Artisan FM",
+      "description": "Gérez les contenus destinés à plusieurs sites, bornes ou canaux à partir d’un espace partagé."
+    },
+    "plateformes::Données ouvertes et indicateurs": {
+      "title": "Plateformes de données ouvertes et d’indicateurs | Artisan FM",
+      "description": "Faites concevoir des vues de consultation ou de suivi à partir de données ouvertes ou de sources autorisées."
+    },
+    "plateformes::Plateformes par secteur": {
+      "title": "Plateformes numériques sur mesure par secteur | Artisan FM",
+      "description": "Concevez une plateforme autour des opérations réelles de votre secteur et des publics qui l’utiliseront."
+    },
+    "plateformes::Plateformes professionnelles spécialisées": {
+      "title": "Plateformes de gestion métier spécialisées | Artisan FM",
+      "description": "Faites concevoir un espace partagé pour suivre les opérations d’un métier, de l’inspection à la gestion des achats."
+    },
+    "plateformes::Architectures spécialisées": {
+      "title": "Architectures de plateformes numériques | Artisan FM",
+      "description": "Choisissez une architecture qui convient à vos accès, à vos appareils et aux espaces que vous devez séparer."
+    },
+    "plateformes::Intelligence artificielle": {
+      "title": "Plateformes avec intelligence artificielle | Artisan FM",
+      "description": "Concevez un espace partagé pour utiliser des assistants, comparer des modèles ou organiser des fonctions d’IA définies."
+    },
+    "plateformes::Autres plateformes": {
+      "title": "Plateformes pour processus ciblés | Artisan FM",
+      "description": "Faites créer un espace pour un parcours précis, comme le suivi d’une candidature ou la gestion de demandes de soutien."
+    },
+    "plateformes::Évolution, livraison et essais": {
+      "title": "Évolution et mise en service de plateformes | Artisan FM",
+      "description": "Faites évoluer une plateforme, préparez sa mise en service ou vérifiez un nouveau parcours avant livraison."
+    },
+    "depannage::Boutons et actions": {
+      "title": "Bouton qui ne répond plus | Artisan FM",
+      "description": "Un bouton qui ne réagit plus au clic ou au toucher? Faites vérifier ce qui empêche l’action prévue de se déclencher."
+    },
+    "depannage::Formulaires": {
+      "title": "Dépannage de formulaires Web | Artisan FM",
+      "description": "Retrouvez un formulaire qui transmet les messages, conserve les valeurs saisies et signale clairement les erreurs aux visiteurs."
+    },
+    "depannage::Navigation et menus": {
+      "title": "Dépannage des menus d’un site Web | Artisan FM",
+      "description": "Faites corriger un menu mobile bloqué, un menu qui recouvre du contenu ou un repère de page active manquant."
+    },
+    "depannage::Liens et accès": {
+      "title": "Liens brisés et problèmes d’accès au site | Artisan FM",
+      "description": "Corrigez les liens brisés, les redirections en boucle ou les problèmes qui empêchent d’ouvrir un site, une page ou son tableau de bord."
+    },
+    "depannage::Médias": {
+      "title": "Dépannage des médias et des transferts de fichiers | Artisan FM",
+      "description": "Retrouvez vos images, vidéos et galeries dans la page. Faites vérifier les téléchargements ou les envois de fichiers qui échouent."
+    },
+    "depannage::Affichage et mise en page": {
+      "title": "Problèmes d’affichage d’un site Web | Artisan FM",
+      "description": "Corrigez une page blanche, une mise en page déformée, une version périmée ou un affichage différent selon le navigateur."
+    },
+    "depannage::Composants de page": {
+      "title": "Dépannage des composants d’une page Web | Artisan FM",
+      "description": "Rétablissez les fenêtres, onglets, alertes, cartes et bandeaux qui se bloquent ou n’affichent plus le contenu attendu."
+    },
+    "depannage::Listes, recherche et documents": {
+      "title": "Dépannage de la recherche, des listes et des exports | Artisan FM",
+      "description": "Rétablissez les filtres, le tri ou la recherche interne du site, l’accès aux pages suivantes d’une liste ou la génération d’un export."
+    },
+    "depannage::Comptes et accès au contenu": {
+      "title": "Dépannage de la connexion aux comptes | Artisan FM",
+      "description": "Faites vérifier un compte auquel on ne peut plus se connecter, une session qui se ferme ou un lien de réinitialisation qui échoue."
+    },
+    "depannage::Paiement, réservation et communication du produit": {
+      "title": "Pannes de paiement, de réservation et de communication | Artisan FM",
+      "description": "Faites diagnostiquer les échecs de commande, de prise de rendez-vous, de calendrier, de clavardage ou de courriels générés par votre site."
+    },
+    "depannage::Accessibilité": {
+      "title": "Correction de problèmes d’accessibilité Web | Artisan FM",
+      "description": "Faites corriger un élément inutilisable au clavier ou un contraste insuffisant entre le texte et le fond."
+    },
+    "depannage::Continuité du produit": {
+      "title": "Remise en service après une panne | Artisan FM",
+      "description": "Faites diagnostiquer un site bloqué après une mise à jour ou restaurer le produit à partir d’une sauvegarde exploitable."
+    }
+  }
+}
