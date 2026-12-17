@@ -15,9 +15,9 @@ const seoMetaPath = path.join(root, "data", "seo-catalogue-meta.json");
 const sitemapPath = path.join(root, "sitemap.xml");
 const outDir = path.join(root, "services", "departements");
 
-const CSS_V = "search-mark-2";
+const CSS_V = "retour-footer-1";
 const NAV_V = "cart-softnav-1";
-const CART_V = "cart-chrome-2";
+const CART_V = "retour-footer-1";
 const SUBFAM_JS_V = "search-mark-1";
 const BRAND_V = "brand-share-1";
 

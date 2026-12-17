@@ -77,6 +77,44 @@
 
     ensureCatalogueCartChrome();
 
+    /** Mobile : largeur du Retour bas = largeur mesurée du Retour haut (même page). */
+    function syncCatalogueBackFooterWidth() {
+        var topBtn = root.querySelector(".catalogue-back--in-head .catalogue-back__btn");
+        var footWrap = root.querySelector(".catalogue-back--footer");
+        if (!topBtn || !footWrap) return;
+        var mobile = false;
+        try {
+            mobile = !!(window.matchMedia && window.matchMedia(PAGE_SIZE_MQ).matches);
+        } catch (e) {
+            mobile = false;
+        }
+        if (!mobile) {
+            footWrap.style.removeProperty("--catalogue-back-btn-width");
+            return;
+        }
+        var w = topBtn.getBoundingClientRect().width;
+        if (w > 0) {
+            footWrap.style.setProperty("--catalogue-back-btn-width", w.toFixed(2) + "px");
+        }
+    }
+
+    function scheduleSyncCatalogueBackFooterWidth() {
+        syncCatalogueBackFooterWidth();
+        window.requestAnimationFrame(syncCatalogueBackFooterWidth);
+    }
+
+    scheduleSyncCatalogueBackFooterWidth();
+    window.addEventListener("resize", scheduleSyncCatalogueBackFooterWidth);
+    window.addEventListener("orientationchange", scheduleSyncCatalogueBackFooterWidth);
+    if (document.fonts && document.fonts.ready && typeof document.fonts.ready.then === "function") {
+        document.fonts.ready.then(scheduleSyncCatalogueBackFooterWidth);
+    }
+    window.AFM_CLEANUPS = window.AFM_CLEANUPS || [];
+    window.AFM_CLEANUPS.push(function () {
+        window.removeEventListener("resize", scheduleSyncCatalogueBackFooterWidth);
+        window.removeEventListener("orientationchange", scheduleSyncCatalogueBackFooterWidth);
+    });
+
     var searchInput = root.querySelector("[data-catalogue-search]");
     var clearBtn = root.querySelector("[data-catalogue-clear]");
     var filterSelect = root.querySelector("[data-catalogue-filter]");

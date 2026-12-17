@@ -1,7 +1,7 @@
 (function () {
     var PAGE_ORDER = [
-        { id: "atelier", file: "index.html", label: "L'Atelier", scripts: ["js/catalogue-recherche.js?v=mobile-1", "js/services-catalogue.js?v=cart-chrome-2", "js/accueil-audio.js?v=audio-persist-3", "js/promotions-config.js?v=promo-40-1", "js/accueil-offre-config.js?v=promo-vedette-1", "js/accueil-offre.js?v=promo-vedette-1", "js/prototype-atelier.js?v=approche-teaser-1"] },
-        { id: "catalogue", file: "services/departements/index.html", label: "Catalogue", scripts: ["js/services-catalogue.js?v=cart-chrome-2"] },
+        { id: "atelier", file: "index.html", label: "L'Atelier", scripts: ["js/catalogue-recherche.js?v=mobile-1", "js/services-catalogue.js?v=retour-footer-1", "js/accueil-audio.js?v=audio-persist-3", "js/promotions-config.js?v=promo-40-1", "js/accueil-offre-config.js?v=promo-vedette-1", "js/accueil-offre.js?v=promo-vedette-1", "js/prototype-atelier.js?v=approche-teaser-1"] },
+        { id: "catalogue", file: "services/departements/index.html", label: "Catalogue", scripts: ["js/services-catalogue.js?v=retour-footer-1"] },
         { id: "projet", file: "evaluation/index.html", label: "Évaluation", scripts: ["js/soumission-config.js?v=worker-1", "js/soumission-mail-html.js?v=mail-restructure-1", "js/soumission.js?v=confirm-msg-1"] },
         { id: "realisations", file: "realisations/index.html", label: "Réalisations", scripts: ["js/realisations-data.js", "js/realisations.js?v=seo-content-1"] },
         { id: "apropos", file: "a-propos/index.html", label: "À propos", scripts: [] },

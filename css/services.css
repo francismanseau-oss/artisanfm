@@ -1403,6 +1403,7 @@ body.page-catalogue-hub.theme-lumineux main#contenu.departement-page {
 
 .catalogue-back--footer {
     margin: 1.75rem 0 0;
+    text-decoration: none;
 }
 
 .catalogue-back__btn {
@@ -1411,6 +1412,11 @@ body.page-catalogue-hub.theme-lumineux main#contenu.departement-page {
     max-width: 100%;
     white-space: normal;
     text-align: left;
+    text-decoration: none;
+}
+
+.catalogue-back--footer .catalogue-back__btn {
+    text-decoration: none !important;
 }
 
 @media (max-width: 980px) {
@@ -1419,6 +1425,33 @@ body.page-catalogue-hub.theme-lumineux main#contenu.departement-page {
         justify-content: center;
         width: 100%;
         box-sizing: border-box;
+    }
+
+    /*
+     * Retour bas = même largeur / padding / wrap 2 lignes que Retour haut (référence),
+     * tout en restant centré. Largeur synchronisée via --catalogue-back-btn-width (JS).
+     */
+    body.page-catalogue-dept .catalogue-back--footer,
+    body.page-catalogue-subfam .catalogue-back--footer {
+        display: flex !important;
+        justify-content: center;
+        width: 100%;
+        box-sizing: border-box;
+        text-decoration: none;
+        padding: 0;
+    }
+
+    body.page-catalogue-dept .catalogue-back--footer .catalogue-back__btn,
+    body.page-catalogue-subfam .catalogue-back--footer .catalogue-back__btn {
+        box-sizing: border-box;
+        width: var(--catalogue-back-btn-width, max-content);
+        max-width: 100%;
+        white-space: normal;
+        text-align: left;
+        text-decoration: none !important;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
     }
 }
 
