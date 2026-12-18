@@ -6,9 +6,9 @@ Site statique pour [artisanfm.ca](https://artisanfm.ca/) — L'Artisan du numér
 
 | Section | Chemin |
 |---|---|
-| L'Atelier | `/` |
+| Accueil | `/` |
 | Mes réalisations | `/realisations/` |
-| L'Atelier (catalogue) | `/` |
+| Accueil (catalogue) | `/` |
 | Évaluation | `/evaluation/` |
 | Contact | `/contact/` |
 

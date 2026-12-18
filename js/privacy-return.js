@@ -6,11 +6,11 @@
   "use strict";
 
   var ALLOWED = {
-    atelier: { href: "/", label: "Retour à l’Atelier" },
+    atelier: { href: "/", label: "Retour à l’accueil" },
     evaluation: { href: "/evaluation/", label: "Retour à ma demande" },
     soumission: { href: "/evaluation/", label: "Retour à ma demande" },
     services: { href: "/#services-catalogue", label: "Retour au catalogue" },
-    atelier: { href: "/", label: "Retour à L'Atelier" },
+    atelier: { href: "/", label: "Retour à l’accueil" },
     realisations: { href: "/realisations/", label: "Retour aux Réalisations" },
     contact: { href: "/contact/", label: "Retour à la page Contact" },
     "a-propos": { href: "/a-propos/", label: "Retour à À propos" },

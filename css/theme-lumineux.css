@@ -376,27 +376,58 @@ body.theme-lumineux .site-nav::before {
     display: none;
 }
 
-/* Navigation texte — épurée, sans pastilles */
+/* Navigation — icône 24 px au-dessus du libellé, centrée */
 body.theme-lumineux .site-nav a {
     position: relative;
     z-index: 1;
     display: inline-flex;
+    flex-direction: column;
     align-items: center;
+    justify-content: center;
+    gap: 0.28rem;
+    min-width: 4.35rem;
     color: var(--marine);
     text-decoration: none;
     font-family: var(--font);
-    font-size: 0.92rem;
+    font-size: 0.82rem;
     font-weight: 600;
     letter-spacing: 0.01em;
-    line-height: 1.25;
+    line-height: 1.2;
     white-space: nowrap;
-    padding: 0.2rem 0.05rem;
+    padding: 0.2rem 0.2rem 0.28rem;
     border: none;
     border-radius: 0;
     border-bottom: 2px solid transparent;
     background: none;
     box-shadow: none;
+    text-align: center;
     transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+body.theme-lumineux .site-nav__icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    color: var(--marine);
+    flex: 0 0 auto;
+}
+
+body.theme-lumineux .site-nav__svg {
+    display: block;
+    width: 24px;
+    height: 24px;
+}
+
+body.theme-lumineux .site-nav__label {
+    display: block;
+    text-align: center;
+}
+
+body.theme-lumineux .site-nav a:focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 3px;
 }
 
 body.theme-lumineux .site-nav a:hover {
@@ -407,11 +438,21 @@ body.theme-lumineux .site-nav a:hover {
     transform: none;
 }
 
-body.theme-lumineux .site-nav a[aria-current="page"] {
+body.theme-lumineux .site-nav a:hover .site-nav__icon {
+    color: var(--azur-vif);
+}
+
+body.theme-lumineux .site-nav a[aria-current="page"],
+body.theme-lumineux .site-nav a[aria-current="page"]:hover {
     color: var(--marine);
     border-bottom-color: var(--cyan);
     background: none;
     box-shadow: none;
+}
+
+body.theme-lumineux .site-nav a[aria-current="page"] .site-nav__icon,
+body.theme-lumineux .site-nav a[aria-current="page"]:hover .site-nav__icon {
+    color: var(--marine);
 }
 
 body.theme-lumineux .site-nav a[aria-current="page"]::after {
@@ -598,7 +639,8 @@ body.theme-lumineux .btn-ghost:hover {
     }
 
     body.theme-lumineux .site-nav a {
-        font-size: 0.88rem;
+        font-size: 0.78rem;
+        min-width: 4.1rem;
     }
 
     body.theme-lumineux .brand-logo {
@@ -716,6 +758,7 @@ body.theme-lumineux .btn-ghost:hover {
 
     body.theme-lumineux .site-nav a {
         width: 100%;
+        min-width: 0;
         justify-content: center;
         white-space: normal;
         text-align: center;

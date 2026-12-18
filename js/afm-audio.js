@@ -262,7 +262,9 @@
         var contact = null;
         var links = nav.querySelectorAll("a");
         for (var i = 0; i < links.length; i++) {
-            if ((links[i].textContent || "").trim() === "Contact") {
+            var navLabel = links[i].querySelector(".site-nav__label");
+            var navText = ((navLabel && navLabel.textContent) || links[i].textContent || "").trim();
+            if (navText === "Contact") {
                 contact = links[i];
             }
         }
