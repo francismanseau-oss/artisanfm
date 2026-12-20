@@ -290,6 +290,12 @@ body.page-realisations.theme-lumineux main#contenu {
     padding: 0.75rem;
 }
 
+/* Quatre cadres principaux : au moins 16 px visibles sur les quatre côtés, bordure de 1 px comprise.
+   Le cadre garde la hauteur de la photo la plus haute du carrousel ; les photos plus courtes restent centrées. */
+.real-liste > .real-bandeau > .real-bandeau__haut > .real-bandeau__media .real-carrousel__viewport > .real-carrousel__track > .real-carrousel__slide {
+    padding: 15px;
+}
+
 .real-carrousel__zoom {
     appearance: none;
     border: 0;
