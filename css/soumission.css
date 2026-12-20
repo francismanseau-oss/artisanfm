@@ -1936,3 +1936,57 @@ body.page-soumission.theme-lumineux .site-footer::before {
         padding-left: calc((var(--afm-container-gap, 8px) - 1px) / 2);
     }
 }
+
+/*
+ * Évaluation — étape 1 seulement, ordinateur et tablette lorsque le formulaire
+ * et les conditions sont côte à côte (à partir de 981 px).
+ * Les deux colonnes s'étirent à la hauteur de la plus grande : le bas du
+ * formulaire et le bas des conditions de facturation sont au même niveau.
+ * Le bouton « Continuer vers Projet » reste en bas du formulaire.
+ * Aucune hauteur fixe. Sous 981 px (mobile et colonnes empilées), rien ne change.
+ * Les étapes suivantes ne sont pas concernées : la règle exige que #stepNeeds soit visible.
+ */
+@media (min-width: 981px) {
+    .soumission-layout:has(#stepNeeds:not([hidden])) {
+        align-items: stretch;
+    }
+
+    .soumission-layout:has(#stepNeeds:not([hidden])) > .soumission-main,
+    .soumission-layout:has(#stepNeeds:not([hidden])) .soumission-form {
+        display: flex;
+        flex-direction: column;
+        flex: 1 1 auto;
+    }
+
+    .soumission-layout:has(#stepNeeds:not([hidden])) #stepNeeds:not([hidden]) {
+        display: flex;
+        flex-direction: column;
+        flex: 1 1 auto;
+        box-sizing: border-box;
+    }
+
+    /* Espace libre reporté juste avant le bouton, qui reste ainsi en bas. */
+    .soumission-layout:has(#stepNeeds:not([hidden])) #stepNeeds:not([hidden])::before {
+        content: "";
+        order: 1;
+        flex: 1 1 auto;
+    }
+
+    .soumission-layout:has(#stepNeeds:not([hidden])) #stepNeeds:not([hidden]) > .form-actions {
+        order: 2;
+        /* En flex, les marges ne fusionnent plus : conserver l'écart actuel de 0,85rem
+           donné par la marge basse de « Information sur la collecte ». */
+        margin-top: 0;
+    }
+
+    /* Même raison : conserver les écarts actuels entre les blocs de l'étape 1. */
+    .soumission-layout:has(#stepNeeds:not([hidden])) #stepNeeds .attach-panel--inline {
+        margin-top: 0;
+        margin-bottom: 0;
+    }
+
+    /* La carte des conditions s'allonge jusqu'au bas de la colonne si le formulaire est plus haut. */
+    .soumission-layout:has(#stepNeeds:not([hidden])) > .soumission-aside {
+        grid-template-rows: auto 1fr;
+    }
+}
