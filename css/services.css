@@ -1850,6 +1850,22 @@ body.page-catalogue-subfam .catalogue-subfam-search {
     margin-top: var(--afm-container-gap, 8px);
 }
 
+/*
+ * Règle permanente du catalogue : le bouton de retour inférieur est masqué tant que
+ * le bouton supérieur est visible. services-catalogue.js ajoute .is-available
+ * quand le bouton supérieur sort de l'écran (IntersectionObserver).
+ * Sur les pages courtes, où son apparition serait visible dans l'écran ou dans la
+ * marge de sécurité de 24 px sous la zone visible, le bouton inférieur reste
+ * masqué (.is-short-page) et n'occupe aucune place.
+ * Détails de la règle : commentaire en tête de initCatalogueBackVisibility
+ * dans js/services-catalogue.js.
+ * Sans JavaScript, .afm-catalogue-js est absente : le bouton inférieur reste visible.
+ */
+html.afm-catalogue-js body.page-catalogue-dept .catalogue-back--footer:not(.is-available),
+html.afm-catalogue-js body.page-catalogue-subfam .catalogue-back--footer:not(.is-available) {
+    display: none !important;
+}
+
 /* Icônes des 10 départements — uniquement /services/departements/ */
 body.page-catalogue-hub:not(.page-catalogue-dept):not(.page-catalogue-subfam) .catalogue-dept-row {
     justify-content: flex-start;

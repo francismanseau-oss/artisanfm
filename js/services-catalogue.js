@@ -105,6 +105,200 @@
 
     scheduleSyncCatalogueBackFooterWidth();
     window.addEventListener("resize", scheduleSyncCatalogueBackFooterWidth);
+
+    /*
+     * RÈGLE PERMANENTE DU CATALOGUE — affichage des boutons de retour
+     * (pages de départements et de sous-familles, ordinateur, tablette et mobile)
+     *
+     * 1. Le bouton de retour supérieur (.catalogue-back--in-head) reste toujours présent.
+     * 2. Tant que le bouton supérieur est visible à l'écran, le bouton inférieur
+     *    (.catalogue-back--footer) est masqué.
+     * 3. Dès que le bouton supérieur sort entièrement de la zone visible, le bouton
+     *    inférieur devient disponible à son emplacement habituel, en bas de page.
+     * 4. Quand le bouton supérieur redevient visible, le bouton inférieur est masqué.
+     * 5. Pages courtes : si, au moment où le bouton supérieur quitte la zone visible,
+     *    l'emplacement du bouton inférieur se trouve dans l'écran ou dans la marge
+     *    de sécurité de 24 px située sous la zone visible, son apparition serait
+     *    visible ou déplacerait le contenu proche du bas de l'écran. Sur ces pages,
+     *    le bouton inférieur reste masqué : seuls le bouton supérieur et la flèche
+     *    « Remonter en haut » sont conservés.
+     *    Pages longues : le comportement dynamique des points 2 à 4 s'applique.
+     *
+     * Marge de sécurité : 24 px sous le bas de l'écran (SAFETY_MARGIN). Une page est
+     * courte lorsque le haut de l'emplacement du bouton inférieur, mesuré sans ce
+     * bouton, est situé au-dessus de : défilement de sortie du bouton supérieur
+     * + hauteur de l'écran + 24 px. Cette marge s'applique à toutes les pages du
+     * catalogue, sans exception propre à une page.
+     *
+     * Le classement page courte / page longue dépend des dimensions réelles de la
+     * page et de l'écran, jamais du nombre de services. Il est recalculé au
+     * chargement, au changement de taille ou d'orientation, et quand la hauteur du
+     * contenu change. La mesure utilise la hauteur de la page sans le bouton
+     * inférieur, pour que le classement ne change pas selon son affichage.
+     *
+     * La visibilité est détectée avec IntersectionObserver. La zone visible commence
+     * sous l'en-tête fixe (position: sticky), pour qu'un bouton caché derrière
+     * l'en-tête compte comme sorti de l'écran.
+     * Le bouton inférieur est masqué par display: none. Il n'apparaît que lorsqu'il est
+     * encore hors de l'écran (le bouton supérieur vient de sortir par le haut), donc
+     * sans déplacer le contenu affiché.
+     * Sans JavaScript, la classe afm-catalogue-js est absente et le bouton inférieur
+     * reste visible.
+     * Cette règle remplace toute condition fondée sur le nombre de services.
+     *
+     * La flèche « Remonter en haut » (#site-back-top) est présente sur toutes les pages
+     * du catalogue ; elle apparaît après 280 px de défilement.
+     */
+    (function initCatalogueBackVisibility() {
+        var topWrap = root.querySelector(".catalogue-back--in-head");
+        var topBtn = topWrap && (topWrap.querySelector(".catalogue-back__btn") || topWrap);
+        var footWrap = root.querySelector(".catalogue-back--footer");
+        if (!topBtn || !footWrap || typeof window.IntersectionObserver !== "function") return;
+
+        var header = document.querySelector(".site-header");
+        var observer = null;
+        var AVAILABLE = "is-available";
+
+        function headerOffset() {
+            if (!header) return 0;
+            var pos = window.getComputedStyle(header).position;
+            if (pos !== "sticky" && pos !== "fixed") return 0;
+            return Math.max(0, Math.round(header.getBoundingClientRect().height));
+        }
+
+        var shortPage = false;
+        var topVisibleNow = true;
+
+        function topExitScroll() {
+            var rect = topBtn.getBoundingClientRect();
+            return rect.bottom + window.scrollY - headerOffset();
+        }
+
+        var SAFETY_MARGIN = 24;
+
+        /* Haut de l'emplacement où le bouton inférieur apparaîtrait, sans tenir compte de son affichage. */
+        function bottomButtonTopWithoutButton() {
+            if (footWrap.classList.contains(AVAILABLE) && window.getComputedStyle(footWrap).display !== "none") {
+                return footWrap.getBoundingClientRect().top + window.scrollY;
+            }
+            var marginTop = parseFloat(window.getComputedStyle(footWrap).marginTop) || 0;
+            var prev = footWrap.previousElementSibling;
+            while (prev && window.getComputedStyle(prev).display === "none") prev = prev.previousElementSibling;
+            if (prev) {
+                var prevBottom = prev.getBoundingClientRect().bottom + window.scrollY;
+                var prevMargin = Math.max(0, parseFloat(window.getComputedStyle(prev).marginBottom) || 0);
+                return prevBottom + Math.max(prevMargin, marginTop);
+            }
+            var parent = footWrap.parentElement;
+            var pcs = window.getComputedStyle(parent);
+            return parent.getBoundingClientRect().top + window.scrollY +
+                (parseFloat(pcs.paddingTop) || 0) + (parseFloat(pcs.borderTopWidth) || 0) + marginTop;
+        }
+
+        function classify() {
+            var exit = Math.max(0, topExitScroll());
+            shortPage = bottomButtonTopWithoutButton() < exit + window.innerHeight + SAFETY_MARGIN;
+            footWrap.classList.toggle("is-short-page", shortPage);
+        }
+
+        function setFooter(topVisible) {
+            topVisibleNow = topVisible;
+            if (topVisible || shortPage) {
+                footWrap.classList.remove(AVAILABLE);
+                footWrap.setAttribute("aria-hidden", "true");
+            } else {
+                footWrap.classList.add(AVAILABLE);
+                footWrap.removeAttribute("aria-hidden");
+            }
+        }
+
+        function observe() {
+            if (observer) observer.disconnect();
+            observer = new IntersectionObserver(
+                function (entries) {
+                    var entry = entries[entries.length - 1];
+                    classify();
+                    setFooter(entry.isIntersecting);
+                },
+                { root: null, rootMargin: "-" + headerOffset() + "px 0px 0px 0px", threshold: 0 }
+            );
+            observer.observe(topBtn);
+        }
+
+        document.documentElement.classList.add("afm-catalogue-js");
+        classify();
+        setFooter(true);
+        observe();
+
+        var offsetNow = headerOffset();
+        function currentTopVisible() {
+            var rect = topBtn.getBoundingClientRect();
+            return rect.bottom > offsetNow && rect.top < window.innerHeight && rect.width > 0;
+        }
+        function refresh() {
+            var next = headerOffset();
+            if (next !== offsetNow) {
+                offsetNow = next;
+                observe();
+            }
+            classify();
+            setFooter(currentTopVisible());
+        }
+        var refreshFrame = 0;
+        function scheduleRefresh() {
+            if (refreshFrame) return;
+            refreshFrame = window.requestAnimationFrame(function () {
+                refreshFrame = 0;
+                refresh();
+            });
+        }
+        window.addEventListener("resize", scheduleRefresh);
+        window.addEventListener("orientationchange", scheduleRefresh);
+        window.addEventListener("load", scheduleRefresh);
+        if (document.fonts && document.fonts.ready && typeof document.fonts.ready.then === "function") {
+            document.fonts.ready.then(scheduleRefresh);
+        }
+        var sizeObserver = null;
+        if (typeof window.ResizeObserver === "function") {
+            sizeObserver = new ResizeObserver(scheduleRefresh);
+            sizeObserver.observe(document.body);
+            var main = document.getElementById("contenu");
+            if (main) sizeObserver.observe(main);
+        }
+
+        window.AFM_CLEANUPS = window.AFM_CLEANUPS || [];
+        window.AFM_CLEANUPS.push(function () {
+            if (observer) observer.disconnect();
+            if (sizeObserver) sizeObserver.disconnect();
+            window.removeEventListener("resize", scheduleRefresh);
+            window.removeEventListener("orientationchange", scheduleRefresh);
+            window.removeEventListener("load", scheduleRefresh);
+        });
+    })();
+
+    /* Flèche « Remonter en haut » des pages du catalogue qui ne sont pas gérées par la navigation principale. */
+    (function initCatalogueBackTop() {
+        if (!document.body.classList.contains("page-catalogue-dept") &&
+            !document.body.classList.contains("page-catalogue-hub")) return;
+        if (document.body.classList.contains("page-catalogue-subfam")) return;
+        var backTop = document.getElementById("site-back-top");
+        if (!backTop || document.getElementById("site-page-chrome")) return;
+        var showAfter = 280;
+        function syncBackTop() {
+            if (window.scrollY > showAfter) backTop.removeAttribute("hidden");
+            else backTop.setAttribute("hidden", "");
+        }
+        backTop.addEventListener("click", function () {
+            var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+            window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
+        });
+        window.addEventListener("scroll", syncBackTop, { passive: true });
+        syncBackTop();
+        window.AFM_CLEANUPS = window.AFM_CLEANUPS || [];
+        window.AFM_CLEANUPS.push(function () {
+            window.removeEventListener("scroll", syncBackTop);
+        });
+    })();
     window.addEventListener("orientationchange", scheduleSyncCatalogueBackFooterWidth);
     if (document.fonts && document.fonts.ready && typeof document.fonts.ready.then === "function") {
         document.fonts.ready.then(scheduleSyncCatalogueBackFooterWidth);
