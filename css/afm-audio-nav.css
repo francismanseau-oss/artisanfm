@@ -64,6 +64,56 @@
         linear-gradient(currentColor, currentColor) right / 0.18rem 100% no-repeat;
 }
 
+/* Visualiseur audio — six barres pilotées par l'analyse fréquentielle (js/afm-audio.js) */
+.afm-eq-host {
+    position: relative;
+}
+
+.afm-eq {
+    position: absolute;
+    left: 50%;
+    bottom: calc(100% + 3px);
+    transform: translateX(-50%);
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 2px;
+    width: 22px;
+    height: 12px;
+    pointer-events: none;
+    z-index: 3;
+}
+
+.afm-eq__bar {
+    display: block;
+    flex: 0 0 2px;
+    width: 2px;
+    height: 100%;
+    border-radius: 2px;
+    background: var(--marine, #361d32);
+    transform: scaleY(0.16);
+    transform-origin: center bottom;
+    will-change: transform;
+}
+
+.accueil-audio__play > .afm-eq {
+    width: 26px;
+    height: 13px;
+    bottom: calc(100% + 4px);
+}
+
+.accueil-audio__play > .afm-eq .afm-eq__bar {
+    flex-basis: 2.5px;
+    width: 2.5px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .afm-eq__bar {
+        transform: scaleY(0.16) !important;
+        will-change: auto;
+    }
+}
+
 #afm-audio-host {
     position: absolute;
     width: 1px;

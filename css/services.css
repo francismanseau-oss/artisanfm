@@ -1601,13 +1601,22 @@ body.page-catalogue-subfam .catalogue-subfam-service .catalogue-row__add {
         overflow-wrap: anywhere;
     }
 
-    body.page-catalogue-hub .catalogue-dept-row__label,
-    body.page-catalogue-subfam .catalogue-subfam-service__title {
+    body.page-catalogue-hub .catalogue-dept-row__label {
         display: -webkit-box;
         -webkit-box-orient: vertical;
         -webkit-line-clamp: 2;
         line-clamp: 2;
         overflow: hidden;
+    }
+
+    /* Titres de services : texte intégral, hauteur de ligne automatique */
+    body.page-catalogue-subfam .catalogue-subfam-service__title {
+        display: block;
+        -webkit-line-clamp: unset;
+        line-clamp: unset;
+        overflow: visible;
+        white-space: normal;
+        overflow-wrap: anywhere;
     }
 
     body.page-catalogue-subfam .catalogue-subfam-service {
@@ -1813,4 +1822,30 @@ body.page-catalogue-subfam .catalogue-subfam-service .catalogue-row__add {
 body.page-catalogue-subfam .site-back-top {
     /* Pages hors soft-nav : flèche remonter visible PC + mobile */
     display: grid;
+}
+
+/* Écart commun entre les blocs principaux du catalogue.
+   Les écarts entre cases de départements, sous-familles et lignes de services restent inchangés. */
+body.page-catalogue-hub .catalogue-browse-head,
+body.page-catalogue-dept .catalogue-browse-head,
+body.page-catalogue-subfam .catalogue-browse-head {
+    margin-bottom: var(--afm-container-gap, 8px);
+}
+body.page-catalogue-hub .departement-page__lead,
+body.page-catalogue-dept .departement-page__lead,
+body.page-catalogue-subfam .departement-page__lead {
+    margin-top: var(--afm-container-gap, 8px);
+    margin-bottom: var(--afm-container-gap, 8px);
+}
+body.page-catalogue-hub .catalogue-dept-list,
+body.page-catalogue-dept .catalogue-dept-list,
+body.page-catalogue-subfam .catalogue-subfam-services {
+    margin-top: var(--afm-container-gap, 8px);
+}
+body.page-catalogue-subfam .catalogue-subfam-search {
+    margin-top: var(--afm-container-gap, 8px);
+    margin-bottom: var(--afm-container-gap, 8px);
+}
+.departement-page .catalogue-back--footer {
+    margin-top: var(--afm-container-gap, 8px);
 }

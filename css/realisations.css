@@ -21,7 +21,7 @@ body.page-realisations.theme-lumineux main#contenu {
 .real-intro {
     width: 100%;
     max-width: none;
-    margin: 0 0 2rem;
+    margin: 0 0 var(--afm-container-gap, 8px);
     padding: 1.25rem 1.35rem 1.4rem;
     border-radius: 1.5rem;
     background: linear-gradient(155deg, rgba(255, 255, 255, 0.78), rgba(255, 255, 255, 0.96));
@@ -69,8 +69,12 @@ body.page-realisations.theme-lumineux main#contenu {
 
 .real-liste {
     display: grid;
-    gap: 1.5rem;
-    margin: 0 0 1.5rem;
+    gap: var(--afm-container-gap, 8px);
+    margin: 0 0 var(--afm-container-gap, 8px);
+}
+
+.real-detail.is-open {
+    margin-top: var(--afm-container-gap, 8px);
 }
 
 .real-bandeau {

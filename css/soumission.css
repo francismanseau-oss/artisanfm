@@ -1907,3 +1907,32 @@ body.page-soumission.theme-lumineux .site-footer::before {
     background: var(--cyan, #753b6b);
     pointer-events: none;
 }
+
+/* Écart commun entre les principaux conteneurs — Évaluation */
+.soumission-head--compact {
+    margin-bottom: var(--afm-container-gap, 8px);
+}
+.soumission-progress {
+    margin-bottom: var(--afm-container-gap, 8px);
+}
+.soumission-layout {
+    gap: var(--afm-container-gap, 8px);
+}
+.soumission-aside {
+    gap: var(--afm-container-gap, 8px);
+}
+.soumission-main {
+    gap: var(--afm-container-gap, 8px);
+}
+@media (min-width: 981px) {
+    .soumission-layout {
+        row-gap: var(--afm-container-gap, 8px);
+        column-gap: 1px;
+    }
+    .soumission-main {
+        padding-right: calc((var(--afm-container-gap, 8px) - 1px) / 2);
+    }
+    .soumission-aside {
+        padding-left: calc((var(--afm-container-gap, 8px) - 1px) / 2);
+    }
+}

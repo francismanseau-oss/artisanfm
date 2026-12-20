@@ -8,13 +8,29 @@
         );
     }
 
+    /* Variante active : silhouette pleine aubergine, détails découpés en blanc */
+    function navIconPair(inactiveInner, activeInner) {
+        var inactive = navIcon(inactiveInner).replace(
+            'class="site-nav__svg"',
+            'class="site-nav__svg site-nav__svg--inactive"'
+        );
+        var active =
+            '<svg class="site-nav__svg site-nav__svg--active" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="#361D32" stroke="#361D32" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' +
+            activeInner +
+            "</svg>";
+        return inactive + active;
+    }
+
+    var CUT = ' class="site-nav__cut" fill="#ffffff" stroke="#ffffff"';
+    var CUT_LINE = ' class="site-nav__cut site-nav__cut--line" fill="none" stroke="#ffffff"';
+
     var PAGE_ORDER = [
-        { id: "atelier", file: "index.html", label: "Accueil", icon: navIcon('<path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>'), scripts: ["js/catalogue-recherche.js?v=mobile-1", "js/services-catalogue.js?v=retour-footer-1", "js/accueil-audio.js?v=audio-persist-3", "js/promotions-config.js?v=promo-40-1", "js/accueil-offre-config.js?v=promo-vedette-1", "js/accueil-offre.js?v=promo-vedette-1", "js/prototype-atelier.js?v=approche-teaser-1"] },
-        { id: "catalogue", file: "services/departements/index.html", label: "Catalogue", icon: navIcon('<path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/>'), scripts: ["js/services-catalogue.js?v=retour-footer-1"] },
-        { id: "projet", file: "evaluation/index.html", label: "Évaluation", icon: navIcon('<rect width="16" height="20" x="4" y="2" rx="2"/><line x1="8" x2="16" y1="6" y2="6"/><line x1="16" x2="16" y1="14" y2="18"/><path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M12 18h.01"/><path d="M8 18h.01"/>'), scripts: ["js/soumission-config.js?v=worker-1", "js/soumission-mail-html.js?v=mail-restructure-1", "js/soumission.js?v=confirm-msg-1"] },
-        { id: "realisations", file: "realisations/index.html", label: "Réalisations", icon: navIcon('<path d="M12 12h.01"/><path d="M16 6V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><path d="M22 13a18.15 18.15 0 0 1-20 0"/><rect width="20" height="14" x="2" y="6" rx="2"/>'), scripts: ["js/realisations-data.js", "js/realisations.js?v=seo-content-1"] },
+        { id: "atelier", file: "index.html", label: "Accueil", icon: navIconPair('<path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>', '<path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path' + CUT + ' d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/>'), scripts: ["js/catalogue-recherche.js?v=mobile-1", "js/services-catalogue.js?v=retour-footer-1", "js/accueil-audio.js?v=audio-persist-3", "js/promotions-config.js?v=promo-40-1", "js/accueil-offre-config.js?v=promo-vedette-1", "js/accueil-offre.js?v=promo-vedette-1", "js/prototype-atelier.js?v=recherche-explore-1"] },
+        { id: "catalogue", file: "services/departements/index.html", label: "Catalogue", icon: navIconPair('<path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/>', '<path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/><path' + CUT_LINE + ' d="M12 7v14"/>'), scripts: ["js/services-catalogue.js?v=retour-footer-1"] },
+        { id: "projet", file: "evaluation/index.html", label: "Évaluation", icon: navIcon('<rect width="16" height="20" x="4" y="2" rx="2"/><line class="site-nav__detail" x1="8" x2="16" y1="6" y2="6"/><line class="site-nav__detail" x1="16" x2="16" y1="14" y2="18"/><path class="site-nav__detail" d="M16 10h.01"/><path class="site-nav__detail" d="M12 10h.01"/><path class="site-nav__detail" d="M8 10h.01"/><path class="site-nav__detail" d="M12 14h.01"/><path class="site-nav__detail" d="M8 14h.01"/><path class="site-nav__detail" d="M12 18h.01"/><path class="site-nav__detail" d="M8 18h.01"/>'), scripts: ["js/soumission-config.js?v=worker-1", "js/soumission-mail-html.js?v=mail-restructure-1", "js/soumission.js?v=confirm-msg-1"] },
+        { id: "realisations", file: "realisations/index.html", label: "Réalisations", icon: navIconPair('<path d="M12 12h.01"/><path d="M16 6V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><path d="M22 13a18.15 18.15 0 0 1-20 0"/><rect width="20" height="14" x="2" y="6" rx="2"/>', '<path d="M16 6V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><rect width="20" height="14" x="2" y="6" rx="2"/><path' + CUT_LINE + ' d="M22 13a18.15 18.15 0 0 1-20 0"/><path' + CUT_LINE + ' d="M12 12h.01"/>'), scripts: ["js/realisations-data.js", "js/realisations.js?v=seo-content-1"] },
         { id: "apropos", file: "a-propos/index.html", label: "À propos", icon: navIcon('<circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/>'), scripts: [] },
-        { id: "contact", file: "contact/index.html", label: "Contact", icon: navIcon('<rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>'), scripts: [] }
+        { id: "contact", file: "contact/index.html", label: "Contact", icon: navIconPair('<rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>', '<rect width="20" height="16" x="2" y="4" rx="2"/><path' + CUT_LINE + ' d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>'), scripts: [] }
     ];
 
     var CHEV_PREV =

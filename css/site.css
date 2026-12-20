@@ -2653,3 +2653,14 @@ body.livre-photo-overlay-actif {
     color: #361d32;
     border-color: rgba(231, 219, 226, 0.65);
 }
+
+/* Fiches de réalisations : écart commun entre les captures et autour du bloc de valeur */
+.shot-grid {
+    gap: var(--afm-container-gap, 8px);
+}
+.value {
+    margin-top: var(--afm-container-gap, 8px);
+}
+:has(+ .value) {
+    margin-bottom: 0;
+}

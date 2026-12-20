@@ -15,6 +15,177 @@
     var softNavGuard = false;
     var resumeAfterSoftNav = false;
 
+    /* Visualiseur : analyse FFT réelle du signal, six bandes des basses aux aigus */
+    var EQ_BARS = 6;
+    var EQ_BANDS = [
+        [30, 120],
+        [120, 300],
+        [300, 800],
+        [800, 2000],
+        [2000, 5000],
+        [5000, 12000]
+    ];
+    var EQ_MIN = 0.16;
+    var audioCtx = null;
+    var analyser = null;
+    var freqData = null;
+    var sourceNode = null;
+    var eqLevels = [EQ_MIN, EQ_MIN, EQ_MIN, EQ_MIN, EQ_MIN, EQ_MIN];
+    var eqFrame = 0;
+    var eqFailed = false;
+    var reduceMotion = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
+
+    function eqMarkup() {
+        var bars = "";
+        for (var i = 0; i < EQ_BARS; i++) {
+            bars += '<span class="afm-eq__bar"></span>';
+        }
+        return '<span class="afm-eq" aria-hidden="true">' + bars + "</span>";
+    }
+
+    function ensureEqualizer(container) {
+        if (!container) return;
+        if (!container.querySelector(":scope > .afm-eq")) {
+            container.insertAdjacentHTML("afterbegin", eqMarkup());
+        }
+        container.classList.add("afm-eq-host");
+    }
+
+    function motionReduced() {
+        return !!(reduceMotion && reduceMotion.matches);
+    }
+
+    function setupAnalyser() {
+        if (analyser || eqFailed || !audio) return analyser;
+        var Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) {
+            eqFailed = true;
+            console.warn("Visualiseur audio indisponible : Web Audio API absente de ce navigateur.");
+            return null;
+        }
+        try {
+            audioCtx = new Ctx();
+            sourceNode = audioCtx.createMediaElementSource(audio);
+            analyser = audioCtx.createAnalyser();
+            analyser.fftSize = 2048;
+            analyser.smoothingTimeConstant = 0.72;
+            analyser.minDecibels = -90;
+            analyser.maxDecibels = -18;
+            sourceNode.connect(analyser);
+            analyser.connect(audioCtx.destination);
+            freqData = new Uint8Array(analyser.frequencyBinCount);
+        } catch (err) {
+            eqFailed = true;
+            analyser = null;
+            console.warn("Visualiseur audio indisponible : " + (err && err.message ? err.message : err));
+            /* Si le graphe a capté l'élément sans atteindre la sortie, rétablir le son */
+            try {
+                if (sourceNode && audioCtx) sourceNode.connect(audioCtx.destination);
+            } catch (err2) {
+                /* ignore */
+            }
+            return null;
+        }
+        return analyser;
+    }
+
+    function resumeContext() {
+        if (audioCtx && audioCtx.state === "suspended") {
+            audioCtx.resume().catch(function () {
+                /* geste utilisateur requis */
+            });
+        }
+    }
+
+    function paintEqualizers() {
+        var eqs = document.querySelectorAll(".afm-eq");
+        for (var e = 0; e < eqs.length; e++) {
+            var bars = eqs[e].children;
+            for (var b = 0; b < bars.length && b < EQ_BARS; b++) {
+                bars[b].style.transform = "scaleY(" + eqLevels[b].toFixed(3) + ")";
+            }
+        }
+    }
+
+    function readBands() {
+        analyser.getByteFrequencyData(freqData);
+        var binHz = audioCtx.sampleRate / analyser.fftSize;
+        for (var i = 0; i < EQ_BARS; i++) {
+            var from = Math.max(1, Math.floor(EQ_BANDS[i][0] / binHz));
+            var to = Math.min(freqData.length - 1, Math.ceil(EQ_BANDS[i][1] / binHz));
+            var sum = 0;
+            var count = 0;
+            for (var k = from; k <= to; k++) {
+                sum += freqData[k];
+                count++;
+            }
+            var level = count ? sum / count / 255 : 0;
+            /* Les aigus portent moins d'énergie : légère compensation */
+            level = Math.min(1, level * (1 + i * 0.08));
+            var target = EQ_MIN + (1 - EQ_MIN) * level;
+            var current = eqLevels[i];
+            var rate = target > current ? 0.45 : 0.16;
+            eqLevels[i] = current + (target - current) * rate;
+        }
+    }
+
+    function eqLoop() {
+        eqFrame = 0;
+        if (!audio || audio.paused || audio.ended || motionReduced() || document.hidden || !analyser) {
+            return;
+        }
+        readBands();
+        paintEqualizers();
+        eqFrame = window.requestAnimationFrame(eqLoop);
+    }
+
+    function startEqualizer() {
+        if (motionReduced()) {
+            stopEqualizer(true);
+            return;
+        }
+        if (!setupAnalyser()) return;
+        resumeContext();
+        if (!eqFrame) eqFrame = window.requestAnimationFrame(eqLoop);
+    }
+
+    function stopEqualizer(reset) {
+        if (eqFrame) {
+            window.cancelAnimationFrame(eqFrame);
+            eqFrame = 0;
+        }
+        if (reset) {
+            for (var i = 0; i < EQ_BARS; i++) eqLevels[i] = EQ_MIN;
+            paintEqualizers();
+        }
+    }
+
+    function syncEqualizers() {
+        ensureEqualizer(document.querySelector(".accueil-audio__play"));
+        var mini = document.getElementById("afm-nav-audio-btn");
+        if (mini) ensureEqualizer(mini);
+        if (audio && !audio.paused && !audio.ended) {
+            startEqualizer();
+        } else {
+            /* Pause : barres immobilisées à leur dernière hauteur */
+            stopEqualizer(false);
+        }
+    }
+
+    document.addEventListener("visibilitychange", function () {
+        if (document.hidden) {
+            stopEqualizer(false);
+        } else if (audio && !audio.paused) {
+            startEqualizer();
+        }
+    });
+
+    if (reduceMotion && typeof reduceMotion.addEventListener === "function") {
+        reduceMotion.addEventListener("change", function () {
+            syncEqualizers();
+        });
+    }
+
     function readState() {
         try {
             return JSON.parse(sessionStorage.getItem(STORAGE_KEY) || "{}") || {};
@@ -296,7 +467,8 @@
             btn.type = "button";
             btn.id = "afm-nav-audio-btn";
             btn.className = "afm-nav-audio";
-            btn.innerHTML = '<span class="afm-nav-audio__icon" aria-hidden="true"></span>';
+            btn.innerHTML = eqMarkup() + '<span class="afm-nav-audio__icon" aria-hidden="true"></span>';
+            btn.classList.add("afm-eq-host");
             btn.addEventListener("click", function (e) {
                 e.preventDefault();
                 e.stopPropagation();
@@ -307,6 +479,7 @@
             btn.textContent = "";
             btn.innerHTML = '<span class="afm-nav-audio__icon" aria-hidden="true"></span>';
         }
+        ensureEqualizer(btn);
 
         placeMiniButton(btn);
 
@@ -413,6 +586,7 @@
     function syncUI() {
         syncFullPlayerUI();
         syncMiniButton();
+        syncEqualizers();
     }
 
     function onAudioEvents() {
@@ -443,6 +617,7 @@
             persistNow();
         });
         audio.addEventListener("ended", function () {
+            stopEqualizer(true);
             var state = listenState();
             state.completed = true;
             writeListen(state);

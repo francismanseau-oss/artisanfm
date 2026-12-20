@@ -280,7 +280,8 @@
         exploreForm.addEventListener("submit", function (event) {
             event.preventDefault();
             pushToCatalogue();
-            if (catSearch) catSearch.focus();
+            if (exploreQ && exploreQ.getClientRects().length) exploreQ.focus();
+            else if (catSearch) catSearch.focus();
         });
     }
 

@@ -44,7 +44,7 @@ body.page-prototype-atelier.theme-lumineux main#contenu {
     padding: var(--atelier-pane-pad-y) var(--atelier-pane-pad-outer) 0 var(--atelier-pane-pad-inner);
     display: flex;
     flex-direction: column;
-    gap: var(--afm-accueil-stack-gap, 1rem);
+    gap: var(--afm-container-gap, 8px);
 }
 
 /* Empêche le flex d’écraser les stores (overflow:hidden → min-size 0) :
@@ -72,7 +72,7 @@ body.page-prototype-atelier.theme-lumineux main#contenu {
 
 /* Cadre de présentation — sous l’en-tête, avant Explorez */
 .atelier-intro-card {
-    margin: 0 0 0.75rem;
+    margin: 0 0 var(--afm-container-gap, 8px);
     padding: 0.85rem 1.05rem 0.95rem;
     border-radius: 1.05rem;
     border: 1px solid var(--bordure, #e7dbe2);
@@ -116,7 +116,7 @@ body.page-prototype-atelier.theme-lumineux main#contenu {
 
 /* En-tête catalogue style « Explorez » (surtout mobile) */
 .atelier-proto__explore-head {
-    margin: 0 0 0.85rem;
+    margin: 0 0 var(--afm-container-gap, 8px);
     padding: 1rem 1.05rem 0.85rem;
     border-radius: 1.05rem;
     border: 1px solid var(--bordure, #e7dbe2);
@@ -203,9 +203,9 @@ body.page-prototype-atelier .catalogue-meta-row--with-hub {
     }
 }
 
-/* 24 px entre pagination et « Besoin particulier ? » */
+/* 8 px entre la pagination et « Besoin particulier ? » */
 body.page-prototype-atelier .services-footer-cta {
-    margin-top: 24px;
+    margin-top: var(--afm-container-gap, 8px);
 }
 
 body.page-prototype-atelier .accueil-approche__grille {
@@ -589,13 +589,47 @@ body.page-prototype-atelier .accueil-audio__vol {
     }
 
     .atelier-proto__pane--aside {
-        gap: 1rem;
+        gap: var(--afm-container-gap, 8px);
     }
 
     .atelier-proto__explore-head {
         padding: 0.85rem 0.95rem 0.7rem;
-        /* Rapproche titre/sous-titre de la rangée recherche + filtres */
-        margin-bottom: 0.4rem;
+        margin-bottom: var(--afm-container-gap, 8px);
+    }
+
+    /* 8 px entre les conteneurs des deux colonnes */
+    .atelier-proto__pane--catalogue {
+        padding-right: calc((var(--afm-container-gap, 8px) - 1px) / 2);
+    }
+
+    .atelier-proto__pane--aside {
+        padding-left: calc((var(--afm-container-gap, 8px) - 1px) / 2);
+    }
+
+    /* Ordinateur : les trois champs rejoignent le conteneur du titre « Explorez » */
+    .atelier-proto__explore-form {
+        display: grid;
+        grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1fr);
+        gap: 0.65rem;
+        align-items: stretch;
+        margin-top: 0.75rem;
+    }
+
+    .atelier-proto__explore-form .accueil-recherche__row {
+        display: contents;
+    }
+
+    body.theme-lumineux .atelier-proto__explore-form .accueil-recherche__submit {
+        display: none;
+    }
+
+    body.page-prototype-atelier .catalogue-search,
+    body.page-prototype-atelier .catalogue-filter-wrap {
+        display: none;
+    }
+
+    body.page-prototype-atelier .catalogue-controls {
+        display: none;
     }
 
     body.page-prototype-atelier .catalogue-toolbar {
@@ -610,11 +644,6 @@ body.page-prototype-atelier .accueil-audio__vol {
     body.page-prototype-atelier #accueil-offre .accueil-offre,
     body.page-prototype-atelier .atelier-aside-block {
         margin: 0;
-    }
-
-    /* Desktop : recherche native du catalogue ; en-tête Explorez = titre seulement */
-    .atelier-proto__explore-form {
-        display: none;
     }
 
     /* Ordinateur : présentation toujours déployée (pas de store) */
@@ -677,7 +706,7 @@ body.page-prototype-atelier .accueil-audio__vol {
     .atelier-proto {
         display: flex;
         flex-direction: column;
-        gap: 1rem;
+        gap: var(--afm-container-gap, 8px);
     }
 
     .atelier-proto__pane {
@@ -698,7 +727,7 @@ body.page-prototype-atelier .accueil-audio__vol {
 
     .atelier-intro-card {
         order: 1;
-        margin-bottom: 0.45rem;
+        margin-bottom: 0;
         padding: 0.65rem 0.85rem 0.7rem;
     }
 
@@ -736,6 +765,7 @@ body.page-prototype-atelier .accueil-audio__vol {
 
     .atelier-proto__explore-head {
         order: 2;
+        margin-bottom: 0;
     }
 
     #services-catalogue {
@@ -760,7 +790,7 @@ body.page-prototype-atelier .accueil-audio__vol {
 
     body.page-prototype-atelier .services-footer-cta {
         order: 8;
-        margin-top: 0.35rem;
+        margin-top: 0;
     }
 
     /* Un seul moteur : le formulaire Explorez pilote le catalogue */

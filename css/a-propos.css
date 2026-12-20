@@ -20,7 +20,7 @@ body.page-apropos.theme-lumineux main#contenu {
 
 .apropos-intro {
     max-width: 42rem;
-    margin: 0 auto 1.5rem;
+    margin: 0 auto var(--afm-container-gap, 8px);
     padding: 1.2rem 1.4rem 1.35rem;
     text-align: center;
     border-radius: 1.35rem;
@@ -58,7 +58,7 @@ body.page-apropos.theme-lumineux main#contenu {
 }
 
 .apropos-panel {
-    margin: 0 0 1.15rem;
+    margin: 0 0 var(--afm-container-gap, 8px);
     padding: 1.25rem 1.4rem 1.35rem;
     border-radius: 1.25rem;
     background: var(--blanc, #ffffff);
@@ -167,11 +167,19 @@ body.page-apropos.theme-lumineux main#contenu {
 }
 
 .apropos-philo {
-    margin: 0 0 1.15rem;
+    margin: 0 0 var(--afm-container-gap, 8px);
+    padding: 1.25rem 1.4rem 1.35rem;
+    border-radius: 1.25rem;
+    background: var(--blanc, #ffffff);
+    border: 1px solid var(--bordure, #e7dbe2);
+    box-shadow:
+        0 14px 34px rgba(54, 29, 50, 0.07),
+        0 0 0 1px rgba(255, 255, 255, 0.8) inset;
+    box-sizing: border-box;
 }
 
 .apropos-philo__heading {
-    margin: 0 0 0.85rem;
+    margin: 0 0 var(--afm-container-gap, 8px);
     font-family: var(--display);
     font-weight: 700;
     font-size: clamp(1.15rem, 2.2vw, 1.35rem);
@@ -185,7 +193,7 @@ body.page-apropos.theme-lumineux main#contenu {
     padding: 0;
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1rem;
+    gap: var(--afm-container-gap, 8px);
 }
 
 .apropos-philo__card {
@@ -193,8 +201,8 @@ body.page-apropos.theme-lumineux main#contenu {
     padding: 1.15rem 1.15rem 1.25rem;
     text-align: center;
     border-radius: 1.15rem;
-    background: #ffffff;
-    border: 1px solid var(--bord-tech-soft);
+    background: var(--creme, #fffdf9);
+    border: 1px solid var(--bordure, #e7dbe2);
     box-shadow:
         0 12px 28px rgba(54, 29, 50, 0.06),
         0 0 0 1px rgba(255, 255, 255, 0.85) inset;
@@ -228,7 +236,7 @@ body.page-apropos.theme-lumineux main#contenu {
     flex-direction: column;
     align-items: center;
     gap: 1rem;
-    margin: 1.75rem 0 0.5rem;
+    margin: var(--afm-container-gap, 8px) 0 0.5rem;
     text-align: center;
 }
 
@@ -267,7 +275,7 @@ body.page-apropos.theme-lumineux main#contenu {
 
     .apropos-philo__grid {
         grid-template-columns: 1fr;
-        gap: 0.85rem;
+        gap: var(--afm-container-gap, 8px);
     }
 
     .apropos-philo__card {
@@ -287,7 +295,7 @@ body.page-apropos.theme-lumineux main#contenu {
 
 @media (min-width: 821px) and (max-width: 980px) {
     .apropos-philo__grid {
-        gap: 0.9rem;
+        gap: var(--afm-container-gap, 8px);
     }
 
     .apropos-philo__card {
@@ -297,7 +305,8 @@ body.page-apropos.theme-lumineux main#contenu {
 
 @media (max-width: 520px) {
     .apropos-intro,
-    .apropos-panel {
+    .apropos-panel,
+    .apropos-philo {
         padding-inline: 1.1rem;
     }
 

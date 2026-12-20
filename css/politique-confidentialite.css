@@ -352,3 +352,22 @@ html.privacy-lecture .privacy-doc [id^="appel-"] {
         height: 2.35rem;
     }
 }
+
+/* Écart commun entre les blocs principaux de la page.
+   Les espacements du texte à l'intérieur du document restent inchangés. */
+.privacy-hero {
+    margin-bottom: var(--afm-container-gap, 8px);
+}
+.privacy-back {
+    margin-bottom: var(--afm-container-gap, 8px);
+}
+.privacy-closing {
+    margin-top: 0;
+}
+.privacy-doc > section:last-of-type,
+.privacy-doc > section:last-of-type > :last-child {
+    margin-bottom: var(--afm-container-gap, 8px);
+}
+.privacy-back--bottom {
+    margin-top: var(--afm-container-gap, 8px);
+}
