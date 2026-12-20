@@ -136,7 +136,7 @@ body.page-realisations.theme-lumineux main#contenu {
     padding: 0.55rem;
     border-radius: 1.1rem;
     border: 1px solid var(--bord-tech-soft);
-    background: linear-gradient(160deg, rgba(255, 255, 255, 0.92), rgba(255, 255, 255, 0.92));
+    background: var(--aide, #efe8ee);
 }
 
 .real-accordeon__circuit img {
@@ -270,7 +270,8 @@ body.page-realisations.theme-lumineux main#contenu {
     overflow: hidden;
     border-radius: 1rem;
     border: 1px solid var(--bord-tech-soft);
-    background: var(--blanc);
+    /* Même aubergine pâle que « Information sur la collecte » de la page Évaluation */
+    background: var(--aide, #efe8ee);
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
 }
 
@@ -604,7 +605,7 @@ body.is-lightbox {
     padding: 0.85rem 0.9rem 1rem;
     border-radius: 1.1rem;
     border: 1px solid var(--bord-tech-soft);
-    background: linear-gradient(160deg, rgba(255, 255, 255, 0.92), rgba(255, 255, 255, 0.92));
+    background: var(--aide, #efe8ee);
     overflow-x: auto;
 }
 
@@ -721,7 +722,7 @@ body.is-lightbox {
 }
 
 .real-section__media .real-carrousel__viewport {
-    background: var(--blanc);
+    background: var(--aide, #efe8ee);
 }
 
 .real-detail__actions {

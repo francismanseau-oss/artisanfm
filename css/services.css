@@ -1849,3 +1849,84 @@ body.page-catalogue-subfam .catalogue-subfam-search {
 .departement-page .catalogue-back--footer {
     margin-top: var(--afm-container-gap, 8px);
 }
+
+/* Icônes des 10 départements — uniquement /services/departements/ */
+body.page-catalogue-hub:not(.page-catalogue-dept):not(.page-catalogue-subfam) .catalogue-dept-row {
+    justify-content: flex-start;
+    gap: 0.85rem;
+    transition: color 0.15s ease, background-color 0.18s ease;
+}
+
+body.page-catalogue-hub:not(.page-catalogue-dept):not(.page-catalogue-subfam) .catalogue-dept-row__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: var(--aide, #efe8ee);
+    color: var(--marine, #361d32);
+    box-sizing: border-box;
+}
+
+body.page-catalogue-hub:not(.page-catalogue-dept):not(.page-catalogue-subfam) .catalogue-dept-row__icon svg {
+    display: block;
+    width: 21px;
+    height: 21px;
+}
+
+body.page-catalogue-hub:not(.page-catalogue-dept):not(.page-catalogue-subfam) .catalogue-dept-row__chevron {
+    margin-left: auto;
+    transition: transform 0.18s ease;
+}
+
+/* Titres complets sur mobile : l'icône réduit la largeur disponible */
+@media (max-width: 980px) {
+    body.page-catalogue-hub:not(.page-catalogue-dept):not(.page-catalogue-subfam) .catalogue-dept-row__label {
+        display: block;
+        -webkit-box-orient: initial;
+        -webkit-line-clamp: none;
+        line-clamp: none;
+        overflow: visible;
+    }
+}
+
+@media (hover: hover) {
+    body.page-catalogue-hub:not(.page-catalogue-dept):not(.page-catalogue-subfam) a.catalogue-dept-row:hover {
+        background: color-mix(in srgb, var(--aide, #efe8ee) 45%, #ffffff);
+    }
+
+    body.page-catalogue-hub:not(.page-catalogue-dept):not(.page-catalogue-subfam) a.catalogue-dept-row:hover .catalogue-dept-row__chevron {
+        transform: translateX(4px);
+    }
+}
+
+body.page-catalogue-hub:not(.page-catalogue-dept):not(.page-catalogue-subfam) a.catalogue-dept-row:focus-visible,
+body.page-catalogue-hub:not(.page-catalogue-dept):not(.page-catalogue-subfam) a.catalogue-dept-row:active {
+    background: color-mix(in srgb, var(--aide, #efe8ee) 45%, #ffffff);
+}
+
+body.page-catalogue-hub:not(.page-catalogue-dept):not(.page-catalogue-subfam) a.catalogue-dept-row:focus-visible .catalogue-dept-row__chevron,
+body.page-catalogue-hub:not(.page-catalogue-dept):not(.page-catalogue-subfam) a.catalogue-dept-row:active .catalogue-dept-row__chevron {
+    transform: translateX(4px);
+}
+
+@supports not (background: color-mix(in srgb, #fff 50%, #000 50%)) {
+    body.page-catalogue-hub:not(.page-catalogue-dept):not(.page-catalogue-subfam) a.catalogue-dept-row:focus-visible,
+    body.page-catalogue-hub:not(.page-catalogue-dept):not(.page-catalogue-subfam) a.catalogue-dept-row:active {
+        background: #f7f3f6;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body.page-catalogue-hub:not(.page-catalogue-dept):not(.page-catalogue-subfam) .catalogue-dept-row__chevron {
+        transition: none;
+    }
+
+    body.page-catalogue-hub:not(.page-catalogue-dept):not(.page-catalogue-subfam) a.catalogue-dept-row:hover .catalogue-dept-row__chevron,
+    body.page-catalogue-hub:not(.page-catalogue-dept):not(.page-catalogue-subfam) a.catalogue-dept-row:focus-visible .catalogue-dept-row__chevron,
+    body.page-catalogue-hub:not(.page-catalogue-dept):not(.page-catalogue-subfam) a.catalogue-dept-row:active .catalogue-dept-row__chevron {
+        transform: none;
+    }
+}
