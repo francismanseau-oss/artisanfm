@@ -203,9 +203,17 @@ body.page-prototype-atelier .catalogue-meta-row--with-hub {
     }
 }
 
-/* 8 px entre la pagination et « Besoin particulier ? » */
+/* Ordinateur : même espace sous la pagination qu'au-dessus (marge haute de .catalogue-pager : 1rem) */
 body.page-prototype-atelier .services-footer-cta {
-    margin-top: var(--afm-container-gap, 8px);
+    margin-top: 1rem;
+}
+
+/* Tablette et mobile : sous la pagination, « Offre en vedette » suit après l'écart de 8 px du conteneur.
+   Cette marge complète l'écart pour égaler la marge haute de la pagination (1rem). */
+@media (max-width: 980px) {
+    body.page-prototype-atelier .catalogue-pager {
+        margin-bottom: calc(1rem - var(--afm-container-gap, 8px));
+    }
 }
 
 body.page-prototype-atelier .accueil-approche__grille {
