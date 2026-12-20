@@ -296,6 +296,16 @@ body.page-realisations.theme-lumineux main#contenu {
     padding: 15px;
 }
 
+/* Cadres supplémentaires de Nexus : schéma, Nexus Mobile, Nexus PC et WSAI.
+   Au moins 16 px visibles sur les quatre côtés, bordure de 1 px comprise. */
+#accordeon-nexus .real-accordeon__circuit {
+    padding: 15px;
+}
+
+#accordeon-nexus .real-carrousel__viewport > .real-carrousel__track > .real-carrousel__slide {
+    padding: 15px;
+}
+
 .real-carrousel__zoom {
     appearance: none;
     border: 0;
