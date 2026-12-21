@@ -9,7 +9,7 @@ Tarif : 95 $ CA / heure (tous services)
 
 ## Pages principales
 
-- [Accueil](https://artisanfm.ca/) : présentation d'Artisan FM et du noyau numérique.
+- [L'Atelier (accueil)](https://artisanfm.ca/) : présentation d'Artisan FM et du noyau numérique.
 - [Services](https://artisanfm.ca/services/) : catalogue interactif des services numériques.
 - [Départements](https://artisanfm.ca/services/departements/) : catalogue public classé par département.
 - [Réalisations](https://artisanfm.ca/realisations/) : projets (sites, applications, logiciels).
