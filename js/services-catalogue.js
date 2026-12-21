@@ -769,7 +769,7 @@
         var category = filterSelect ? filterSelect.value : "";
         var counts = familyNameCounts();
         var labels = departmentLabels();
-        familySelect.innerHTML = '<option value="">Sous-familles</option>';
+        familySelect.innerHTML = '<option value="">Catégories</option>';
         (data.sousFamilles || []).forEach(function (family) {
             if (category && family.category !== category) return;
             var opt = document.createElement("option");

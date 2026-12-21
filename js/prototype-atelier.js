@@ -232,7 +232,7 @@
         Array.prototype.forEach.call(catFamily.options, function (opt) {
             var clone = document.createElement("option");
             clone.value = opt.value;
-            clone.textContent = opt.value ? opt.textContent : "Sous-familles";
+            clone.textContent = opt.value ? opt.textContent : "Catégories";
             exploreFamily.appendChild(clone);
         });
         exploreFamily.disabled = catFamily.disabled;
@@ -261,7 +261,7 @@
     }
 
     var deptSelectUi = initAfmSelect(exploreDept, "Départements");
-    var familySelectUi = initAfmSelect(exploreFamily, "Sous-familles");
+    var familySelectUi = initAfmSelect(exploreFamily, "Catégories");
     bindAfmSelectDoc();
 
     if (exploreQ) {

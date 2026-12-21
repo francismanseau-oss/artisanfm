@@ -31,25 +31,25 @@ const SUBFAM_SEO = SEO_META.sousFamilles || {};
 
 const DEPT_LEAD = {
   depannage:
-    "Quand un outil déjà en service ne répond plus — menu bloqué, formulaire muet, page inaccessible — choisissez la sous-famille qui décrit le mieux la panne.",
+    "Quand un outil déjà en service ne répond plus — menu bloqué, formulaire muet, page inaccessible — choisissez la catégorie qui décrit le mieux la panne.",
   modifications:
-    "Pour faire évoluer un site qui fonctionne déjà — contenu, navigation, formulaires ou mobile — choisissez la sous-famille qui décrit le mieux la modification.",
+    "Pour faire évoluer un site qui fonctionne déjà — contenu, navigation, formulaires ou mobile — choisissez la catégorie qui décrit le mieux la modification.",
   "modifications-code":
-    "Pour modifier un logiciel ou une application existants lorsque le code et les autorisations le permettent, choisissez la sous-famille qui décrit le mieux le besoin.",
+    "Pour modifier un logiciel ou une application existants lorsque le code et les autorisations le permettent, choisissez la catégorie qui décrit le mieux le besoin.",
   "sites-web":
-    "Pour créer une présence web adaptée à votre activité, choisissez la sous-famille qui décrit le mieux le type de site ou d’accompagnement.",
+    "Pour créer une présence web adaptée à votre activité, choisissez la catégorie qui décrit le mieux le type de site ou d’accompagnement.",
   logiciels:
-    "Pour concevoir un logiciel métier sur mesure, choisissez la sous-famille qui décrit le mieux l’outil recherché.",
+    "Pour concevoir un logiciel métier sur mesure, choisissez la catégorie qui décrit le mieux l’outil recherché.",
   applications:
-    "Pour concevoir une application web, mobile ou de terrain, choisissez la sous-famille qui décrit le mieux l’usage prévu.",
+    "Pour concevoir une application web, mobile ou de terrain, choisissez la catégorie qui décrit le mieux l’usage prévu.",
   plateformes:
-    "Pour concevoir ou faire évoluer une plateforme multi-rôles, choisissez la sous-famille qui décrit le mieux le portail ou le service recherché.",
+    "Pour concevoir ou faire évoluer une plateforme multi-rôles, choisissez la catégorie qui décrit le mieux le portail ou le service recherché.",
   interconnexion:
-    "Pour faire circuler l’information entre des outils déjà en place, choisissez la sous-famille qui décrit le mieux le type d’échange.",
+    "Pour faire circuler l’information entre des outils déjà en place, choisissez la catégorie qui décrit le mieux le type d’échange.",
   automatisation:
-    "Pour automatiser des tâches et des suivis répétitifs, choisissez la sous-famille qui décrit le mieux le processus à simplifier.",
+    "Pour automatiser des tâches et des suivis répétitifs, choisissez la catégorie qui décrit le mieux le processus à simplifier.",
   maintenance:
-    "Pour l’entretien planifié et les mises à jour de vos outils numériques, choisissez la sous-famille qui décrit le mieux le produit concerné."
+    "Pour l’entretien planifié et les mises à jour de vos outils numériques, choisissez la catégorie qui décrit le mieux le produit concerné."
 };
 
 /** Contextualisation d’affichage seulement ; les noms JSON restent inchangés. */
@@ -441,7 +441,7 @@ function renderDeptPage(category, families, familyServicesByKey) {
     throw new Error(`SEO département manquant ou vide: ${category.id}`);
   }
   const seo = { title: seoRaw.title.trim(), description: seoRaw.description.trim() };
-  const lead = DEPT_LEAD[category.id] || `Choisissez la sous-famille qui décrit le mieux votre besoin dans « ${category.label} ».`;
+  const lead = DEPT_LEAD[category.id] || `Choisissez la catégorie qui décrit le mieux votre besoin dans « ${category.label} ».`;
   const prefix = "../../../";
   const canonical = `https://artisanfm.ca/services/departements/${category.id}/`;
   const rows = families
@@ -530,7 +530,7 @@ function renderDeptPage(category, families, familyServicesByKey) {
             </div>
         </div>
         <p class="departement-page__lead">${esc(lead)}</p>
-        <nav class="catalogue-dept-list" aria-label="Sous-familles — ${esc(category.label)}">
+        <nav class="catalogue-dept-list" aria-label="Catégories — ${esc(category.label)}">
 ${rows}
         </nav>
         <p class="catalogue-back catalogue-back--footer">

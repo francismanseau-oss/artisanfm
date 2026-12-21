@@ -463,7 +463,7 @@ for (const category of categories) {
     `        <h1>${esc(category.label)}</h1>`,
     `        <p class="departement-page__lead">${esc(INTROS[category.id] || category.label)} Les services ci-dessous peuvent être ajoutés à une demande d’évaluation depuis le catalogue.</p>`,
     departmentNav(categories, category.id),
-    `        <nav class="departement-toc" aria-label="Sous-familles">\n            ${toc}\n        </nav>`,
+    `        <nav class="departement-toc" aria-label="Catégories">\n            ${toc}\n        </nav>`,
     `        <p class="departement-page__mandate-note">${esc(GENERIC_CONDITION)}</p>`,
     sections,
     relatedLinks(categories, category.id),
