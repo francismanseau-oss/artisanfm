@@ -2001,3 +2001,88 @@ body.page-catalogue-hub:not(.page-catalogue-dept):not(.page-catalogue-subfam) a.
         justify-content: flex-start;
     }
 }
+
+.catalogue-back__label-test-mobile {
+    display: none;
+}
+
+/*
+ * TEST MOBILE — uniquement la page du département « Dépannage numérique »
+ * (classe page-test-depannage-boutons sur <body> de cette seule page).
+ * Mobile : 720 px et moins. « ← Retour au catalogue » et « Panier » sont
+ * côte à côte sur la première ligne. La largeur disponible, moins l'espace
+ * entre les deux boutons, est répartie en 2/3 pour le retour et 1/3 pour le panier.
+ * Les deux boutons ont la même hauteur et vont d'une marge latérale du contenu
+ * à l'autre. Le titre reste en dessous, sur toute la largeur.
+ * La colonne du panier dépend uniquement de la largeur du contenu et de l'espace
+ * entre les boutons : elle pourra garder les mêmes dimensions sur les autres
+ * pages du catalogue si ce test est généralisé.
+ */
+@media (max-width: 720px) {
+    body.page-test-depannage-boutons .catalogue-browse-head {
+        grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+        grid-template-rows: auto auto;
+        align-items: stretch;
+        column-gap: 0.85rem;
+    }
+
+    body.page-test-depannage-boutons .catalogue-browse-head__main {
+        display: contents;
+    }
+
+    body.page-test-depannage-boutons .catalogue-back--in-head {
+        grid-column: 1;
+        grid-row: 1;
+        width: 100% !important;
+        max-width: none;
+        display: flex !important;
+    }
+
+    body.page-test-depannage-boutons .catalogue-back--in-head .catalogue-back__btn {
+        width: 100%;
+        max-width: none;
+        height: 100%;
+        box-sizing: border-box;
+        justify-content: center;
+        text-align: center;
+    }
+
+    body.page-test-depannage-boutons .catalogue-browse-head > .catalogue-cart-btn {
+        grid-column: 2;
+        grid-row: 1;
+        justify-self: stretch;
+        align-self: stretch;
+        width: 100%;
+        height: auto;
+        box-sizing: border-box;
+        justify-content: center;
+    }
+
+    body.page-test-depannage-boutons .catalogue-browse-head h1 {
+        grid-column: 1 / -1;
+        grid-row: 2;
+        width: 100%;
+    }
+
+    /* Libellé mobile du retour supérieur : « ← Catalogue ». */
+    body.page-test-depannage-boutons .catalogue-back--in-head .catalogue-back__label-default {
+        display: none;
+    }
+
+    body.page-test-depannage-boutons .catalogue-back--in-head .catalogue-back__label-test-mobile {
+        display: inline;
+    }
+
+    /* Libellé « Panier » masqué visuellement ; icône, compteur et aria-label conservés. */
+    body.page-test-depannage-boutons .catalogue-browse-head > .catalogue-cart-btn .catalogue-cart-btn__label {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        margin: -1px;
+        padding: 0;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+        white-space: nowrap;
+        border: 0;
+    }
+}
