@@ -2150,3 +2150,56 @@ body.page-catalogue-hub:not(.page-catalogue-dept):not(.page-catalogue-subfam) a.
         border: 0;
     }
 }
+
+/*
+ * PANIER MOBILE — uniquement la page principale « Catalogue de services »
+ * (/services/departements/ : body.page-catalogue-hub sans page-catalogue-dept
+ * ni page-catalogue-subfam). Mobile : 720 px et moins.
+ * Le bouton reprend celui validé sur « Dépannage numérique » :
+ * largeur égale au tiers de la largeur disponible, moins l'espace de 0.85rem
+ * entre les colonnes ; hauteur égale à celle des boutons de retour ;
+ * icône de 28 px ; libellé « Panier » masqué visuellement, libellé accessible conservé.
+ * Le bouton reste en haut à droite. Le titre reste en dessous, sur toute la largeur.
+ */
+@media (max-width: 720px) {
+    body.page-catalogue-hub:not(.page-catalogue-dept):not(.page-catalogue-subfam) .catalogue-browse-head {
+        grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+        grid-template-rows: auto auto;
+        column-gap: 0.85rem;
+    }
+
+    body.page-catalogue-hub:not(.page-catalogue-dept):not(.page-catalogue-subfam) .catalogue-browse-head > .catalogue-cart-btn {
+        grid-column: 2;
+        grid-row: 1;
+        justify-self: stretch;
+        align-self: start;
+        width: 100%;
+        /* Même hauteur que le bouton de retour : padding vertical 0.7rem × 2, ligne 0.95rem × 1.6, bordure 1px × 2. */
+        height: calc(1.4rem + 1.52rem + 2px);
+        box-sizing: border-box;
+        justify-content: center;
+    }
+
+    body.page-catalogue-hub:not(.page-catalogue-dept):not(.page-catalogue-subfam) .catalogue-browse-head__main {
+        grid-column: 1 / -1;
+        grid-row: 2;
+        width: 100%;
+    }
+
+    body.page-catalogue-hub:not(.page-catalogue-dept):not(.page-catalogue-subfam) .catalogue-browse-head > .catalogue-cart-btn .catalogue-cart-btn__icon {
+        width: 28px;
+        height: 28px;
+    }
+
+    body.page-catalogue-hub:not(.page-catalogue-dept):not(.page-catalogue-subfam) .catalogue-browse-head > .catalogue-cart-btn .catalogue-cart-btn__label {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        margin: -1px;
+        padding: 0;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+        white-space: nowrap;
+        border: 0;
+    }
+}
