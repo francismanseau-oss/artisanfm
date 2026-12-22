@@ -1498,14 +1498,14 @@ body.theme-lumineux .site-header {
 }
 
 /*
- * Flèches gauche et droite de la barre de pagination — page principale
- * « Catalogue de services » (/services/departements/).
+ * Flèches gauche et droite de la barre de pagination — toutes les pages
+ * qui affichent la barre.
  * Dimensions visuelles réduites de 20 %, proportionnellement, épaisseur du trait comprise.
  * La réduction porte sur le dessin de la flèche : la zone tactile du lien,
  * son centrage, la hauteur et le dégradé de la barre ainsi que les indicateurs
  * ronds restent inchangés.
  */
-body.page-catalogue-hub:not(.page-catalogue-dept):not(.page-catalogue-subfam) .site-page-dock .site-page-arrow__svg {
+.site-page-dock .site-page-arrow__svg {
     transform: scale(0.8);
     transform-origin: center;
 }
