@@ -1382,6 +1382,18 @@ body.page-catalogue-hub.theme-lumineux main#contenu.departement-page {
     letter-spacing: 0.06em;
 }
 
+/*
+ * Identifiants numériques des en-têtes : masqués dans le titre principal
+ * des pages de départements (« 01 ») et des pages de catégories (« 01-001 »),
+ * sur mobile, tablette et ordinateur. Le titre n'affiche que son intitulé.
+ * Les numéros restent dans le code de la page et dans les cartes des
+ * catégories et des services.
+ */
+body.page-catalogue-dept .catalogue-browse-head h1.catalogue-page-title > .catalogue-code--dept,
+body.page-catalogue-subfam .catalogue-browse-head h1.catalogue-page-title > .catalogue-code--subfam {
+    display: none;
+}
+
 .catalogue-code--service {
     margin: 0 0 0.2rem;
 }
