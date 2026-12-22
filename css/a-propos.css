@@ -303,6 +303,17 @@ body.page-apropos.theme-lumineux main#contenu {
     }
 }
 
+/* Retour à la ligne du titre principal sur mobile uniquement : « À propos » / « d'Artisan FM ». */
+.apropos-intro__mobile-break {
+    display: none;
+}
+
+@media (max-width: 720px) {
+    .apropos-intro__mobile-break {
+        display: inline;
+    }
+}
+
 @media (max-width: 520px) {
     .apropos-intro,
     .apropos-panel,
