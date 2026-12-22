@@ -2073,6 +2073,43 @@ body.page-catalogue-hub:not(.page-catalogue-dept):not(.page-catalogue-subfam) a.
         display: inline;
     }
 
+    /* Icône du panier agrandie de 15 % (20 px → 23 px). Compteur et cercle inchangés. */
+    body.page-test-depannage-boutons .catalogue-browse-head > .catalogue-cart-btn .catalogue-cart-btn__icon {
+        width: 23px;
+        height: 23px;
+    }
+
+    /* Aucun soulignement sur « ← Catalogue ».
+       Le soulignement vient du conteneur .catalogue-back { text-decoration: underline; }
+       et se propage au texte du lien, même si le lien lui-même a text-decoration: none. */
+    body.page-test-depannage-boutons .catalogue-back--in-head,
+    body.page-test-depannage-boutons .catalogue-back--footer,
+    body.page-test-depannage-boutons .catalogue-back--in-head .catalogue-back__btn,
+    body.page-test-depannage-boutons .catalogue-back--in-head .catalogue-back__btn:hover,
+    body.page-test-depannage-boutons .catalogue-back--in-head .catalogue-back__btn:focus,
+    body.page-test-depannage-boutons .catalogue-back--in-head .catalogue-back__btn:active,
+    body.page-test-depannage-boutons .catalogue-back--in-head .catalogue-back__btn *,
+    body.page-test-depannage-boutons .catalogue-back--footer .catalogue-back__btn,
+    body.page-test-depannage-boutons .catalogue-back--footer .catalogue-back__btn * {
+        text-decoration: none !important;
+        text-decoration-line: none !important;
+    }
+
+    /* Bouton du bas : même libellé « ← Catalogue », centré horizontalement. */
+    body.page-test-depannage-boutons .catalogue-back--footer .catalogue-back__label-default {
+        display: none;
+    }
+
+    body.page-test-depannage-boutons .catalogue-back--footer .catalogue-back__label-test-mobile {
+        display: inline;
+    }
+
+    body.page-test-depannage-boutons.page-catalogue-dept .catalogue-back--footer {
+        justify-content: center;
+        /* Même espacement qu'entre les cartes (.catalogue-dept-list : gap 0.75rem jusqu'à 980 px). */
+        margin-top: 0.75rem;
+    }
+
     /* Libellé « Panier » masqué visuellement ; icône, compteur et aria-label conservés. */
     body.page-test-depannage-boutons .catalogue-browse-head > .catalogue-cart-btn .catalogue-cart-btn__label {
         position: absolute;
