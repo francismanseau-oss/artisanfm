@@ -2073,10 +2073,25 @@ body.page-catalogue-hub:not(.page-catalogue-dept):not(.page-catalogue-subfam) a.
         display: inline;
     }
 
-    /* Icône du panier agrandie de 15 % (20 px → 23 px). Compteur et cercle inchangés. */
+    /* Icône du panier : 28 px. Compteur et cercle inchangés. */
     body.page-test-depannage-boutons .catalogue-browse-head > .catalogue-cart-btn .catalogue-cart-btn__icon {
-        width: 23px;
-        height: 23px;
+        width: 28px;
+        height: 28px;
+    }
+
+    /* Numéro « 01 » directement devant le titre, sur la même ligne. Taille et couleur du numéro inchangées. */
+    body.page-test-depannage-boutons .catalogue-browse-head .catalogue-page-title {
+        flex-direction: row;
+        align-items: baseline;
+        gap: 0.45rem;
+    }
+
+    body.page-test-depannage-boutons .catalogue-browse-head .catalogue-page-title .catalogue-code--dept {
+        flex: 0 0 auto;
+    }
+
+    body.page-test-depannage-boutons .catalogue-browse-head .catalogue-page-title__text {
+        min-width: 0;
     }
 
     /* Aucun soulignement sur « ← Catalogue ».
