@@ -1946,3 +1946,58 @@ body.page-catalogue-hub:not(.page-catalogue-dept):not(.page-catalogue-subfam) a.
         transform: none;
     }
 }
+
+/*
+ * Mobile uniquement (720 px et moins) — disposition commune du haut du catalogue :
+ * hub /services/departements/, pages de départements et pages de catégories.
+ * 1. Le bouton « Panier » occupe seul la première ligne, aligné à droite,
+ *    au même emplacement sur toutes ces pages.
+ * 2. Le bouton de retour supérieur, lorsqu'il est présent, suit sur la ligne
+ *    suivante, aligné à gauche.
+ * 3. Le titre dispose de toute la largeur disponible.
+ * Les boutons restent sur une seule ligne. Au-delà de 720 px, la disposition
+ * en deux colonnes (titre et retour à gauche, Panier à droite) reste inchangée.
+ */
+@media (max-width: 720px) {
+    .catalogue-browse-head,
+    .catalogue-subfam-top {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: auto auto;
+    }
+
+    .catalogue-browse-head > .catalogue-cart-btn,
+    .catalogue-subfam-top > .catalogue-cart-btn {
+        grid-column: 1;
+        grid-row: 1;
+        justify-self: end;
+        white-space: nowrap;
+    }
+
+    .catalogue-browse-head__main {
+        grid-column: 1;
+        grid-row: 2;
+        width: 100%;
+        align-items: flex-start;
+    }
+
+    .catalogue-browse-head .catalogue-page-title,
+    .catalogue-subfam-top .catalogue-page-title,
+    .catalogue-browse-head h1 {
+        width: 100%;
+    }
+
+    .catalogue-back--in-head {
+        align-self: flex-start;
+    }
+
+    .catalogue-back--in-head .catalogue-back__btn,
+    body.page-catalogue-dept .catalogue-back--footer .catalogue-back__btn,
+    body.page-catalogue-subfam .catalogue-back--footer .catalogue-back__btn {
+        white-space: nowrap;
+    }
+
+    body.page-catalogue-dept .catalogue-back--footer,
+    body.page-catalogue-subfam .catalogue-back--footer {
+        justify-content: flex-start;
+    }
+}
