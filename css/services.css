@@ -2203,3 +2203,139 @@ body.page-catalogue-hub:not(.page-catalogue-dept):not(.page-catalogue-subfam) a.
         border: 0;
     }
 }
+
+.catalogue-back__label-mobile {
+    display: none;
+}
+
+/*
+ * DISPOSITION MOBILE VALIDÉE — ensemble du catalogue de services
+ * (page principale, 10 départements, 153 catégories). Mobile : 720 px et moins.
+ * Reprend la disposition approuvée sur la page test « Dépannage numérique »
+ * et le bouton du panier de la page principale.
+ *
+ * - Bouton du panier identique sur toutes les pages : icône de 28 px,
+ *   compteur inchangé, libellé « Panier » masqué visuellement,
+ *   libellé accessible « Ouvrir le panier de services » conservé.
+ * - Panier toujours en haut à droite.
+ * - Pages avec bouton de retour : retour et panier côte à côte, largeur
+ *   disponible moins l'espace entre les boutons répartie en 2/3 pour le
+ *   retour et 1/3 pour le panier, hauteur identique.
+ * - Libellés de retour sur mobile : « ← Catalogue » ou « ← Département »,
+ *   identiques en haut et en bas. À partir de 721 px, les libellés
+ *   « ← Retour au catalogue » et « ← Retour au département » restent affichés.
+ * - Aucun soulignement sur les boutons de retour.
+ * - Bouton de retour du bas centré horizontalement.
+ * - Entre la dernière carte et le bouton du bas : même espacement
+ *   qu'entre les cartes (0.75rem jusqu'à 980 px).
+ * Au-delà de 720 px, aucune de ces règles ne s'applique.
+ */
+@media (max-width: 720px) {
+    body.page-catalogue-dept .catalogue-browse-head,
+    body.page-catalogue-subfam .catalogue-browse-head {
+        grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+        grid-template-rows: auto auto;
+        align-items: stretch;
+        column-gap: 0.85rem;
+    }
+
+    body.page-catalogue-dept .catalogue-browse-head__main,
+    body.page-catalogue-subfam .catalogue-browse-head__main {
+        display: contents;
+    }
+
+    body.page-catalogue-dept .catalogue-back--in-head,
+    body.page-catalogue-subfam .catalogue-back--in-head {
+        grid-column: 1;
+        grid-row: 1;
+        width: 100% !important;
+        max-width: none;
+        display: flex !important;
+    }
+
+    body.page-catalogue-dept .catalogue-back--in-head .catalogue-back__btn,
+    body.page-catalogue-subfam .catalogue-back--in-head .catalogue-back__btn {
+        width: 100%;
+        max-width: none;
+        height: 100%;
+        box-sizing: border-box;
+        justify-content: center;
+        text-align: center;
+        white-space: nowrap;
+    }
+
+    body.page-catalogue-hub .catalogue-browse-head > .catalogue-cart-btn {
+        grid-column: 2;
+        grid-row: 1;
+        justify-self: stretch;
+        width: 100%;
+        box-sizing: border-box;
+        justify-content: center;
+    }
+
+    body.page-catalogue-dept .catalogue-browse-head > .catalogue-cart-btn,
+    body.page-catalogue-subfam .catalogue-browse-head > .catalogue-cart-btn {
+        align-self: stretch;
+        height: auto;
+    }
+
+    body.page-catalogue-dept .catalogue-browse-head h1,
+    body.page-catalogue-subfam .catalogue-browse-head h1 {
+        grid-column: 1 / -1;
+        grid-row: 2;
+        width: 100%;
+    }
+
+    body.page-catalogue-hub .catalogue-browse-head > .catalogue-cart-btn .catalogue-cart-btn__icon {
+        width: 28px;
+        height: 28px;
+    }
+
+    body.page-catalogue-hub .catalogue-browse-head > .catalogue-cart-btn .catalogue-cart-btn__label {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        margin: -1px;
+        padding: 0;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+        white-space: nowrap;
+        border: 0;
+    }
+
+    body.page-catalogue-dept .catalogue-back__label-default,
+    body.page-catalogue-subfam .catalogue-back__label-default {
+        display: none;
+    }
+
+    body.page-catalogue-dept .catalogue-back__label-mobile,
+    body.page-catalogue-subfam .catalogue-back__label-mobile {
+        display: inline;
+    }
+
+    /* Le soulignement vient du conteneur .catalogue-back { text-decoration: underline; }. */
+    body.page-catalogue-dept .catalogue-back--in-head,
+    body.page-catalogue-subfam .catalogue-back--in-head,
+    body.page-catalogue-dept .catalogue-back--footer,
+    body.page-catalogue-subfam .catalogue-back--footer,
+    body.page-catalogue-dept .catalogue-back .catalogue-back__btn,
+    body.page-catalogue-subfam .catalogue-back .catalogue-back__btn,
+    body.page-catalogue-dept .catalogue-back .catalogue-back__btn:hover,
+    body.page-catalogue-subfam .catalogue-back .catalogue-back__btn:hover,
+    body.page-catalogue-dept .catalogue-back .catalogue-back__btn:focus,
+    body.page-catalogue-subfam .catalogue-back .catalogue-back__btn:focus,
+    body.page-catalogue-dept .catalogue-back .catalogue-back__btn:active,
+    body.page-catalogue-subfam .catalogue-back .catalogue-back__btn:active,
+    body.page-catalogue-dept .catalogue-back .catalogue-back__btn *,
+    body.page-catalogue-subfam .catalogue-back .catalogue-back__btn * {
+        text-decoration: none !important;
+        text-decoration-line: none !important;
+    }
+
+    body.page-catalogue-dept.page-catalogue-hub .catalogue-back--footer,
+    body.page-catalogue-subfam.page-catalogue-hub .catalogue-back--footer {
+        justify-content: center;
+        /* Même espacement qu'entre les cartes : gap 0.75rem jusqu'à 980 px. */
+        margin-top: 0.75rem;
+    }
+}
