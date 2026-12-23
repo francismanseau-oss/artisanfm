@@ -45,7 +45,7 @@ window.AFM_REALISATIONS = (function () {
             boutonFermer: "Réduire Nexus",
             url: null,
             circuit: {
-                src: assetBase + "nexus/ecosysteme-nexus-circuit-complet.jpg",
+                src: assetBase + "nexus/ecosysteme-nexus-circuit-complet.webp",
                 alt: "Schéma de l'écosystème Nexus montrant les connexions entre Nexus Mobile, WSAI, Nexus PC, l'IA codeur locale, Git et le Web."
             },
             /* Ordre obligatoire dans l'accordéon : Mobile → PC → WSAI */
